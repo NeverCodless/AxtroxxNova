@@ -9,6 +9,7 @@ import com.alan.clients.module.impl.player.Scaffold;
 import com.alan.clients.newevent.Listener;
 import com.alan.clients.newevent.annotations.EventLink;
 import com.alan.clients.newevent.impl.motion.PreUpdateEvent;
+import com.alan.clients.newevent.impl.other.WorldChangeEvent;
 import com.alan.clients.util.rotation.RotationUtil;
 import com.alan.clients.util.vector.Vector2f;
 import com.alan.clients.util.vector.Vector3d;
@@ -118,6 +119,9 @@ public final class AntiFireballRavenB4 extends Module {
         Vector2f rotations = RotationUtil.c(eyes, new Vector3d(this.target.posX, this.target.posY, this.target.posZ));
         RotationComponent.setRotations(rotations, 360.0F, MovementFix.NORMAL);
     }
+
+    @EventLink
+    public final Listener<WorldChangeEvent> onWorldChange = event -> this.fireballs.clear();
 
     @Override
     public void onDisable() {

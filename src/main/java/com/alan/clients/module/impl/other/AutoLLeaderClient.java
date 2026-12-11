@@ -6,6 +6,7 @@ import com.alan.clients.module.api.ModuleInfo;
 import com.alan.clients.newevent.Listener;
 import com.alan.clients.newevent.annotations.EventLink;
 import com.alan.clients.newevent.impl.motion.PreUpdateEvent;
+import com.alan.clients.newevent.impl.other.WorldChangeEvent;
 import com.alan.clients.newevent.impl.other.AttackEvent;
 import com.alan.clients.value.impl.BooleanValue;
 import com.alan.clients.value.impl.ModeValue;
@@ -94,6 +95,9 @@ public final class AutoLLeaderClient extends Module {
     public void onEnable() {
         this.attacked.clear();
     }
+
+    @EventLink
+    public final Listener<WorldChangeEvent> onWorldChange = event -> this.attacked.clear();
 
     @Override
     public void onDisable() {
