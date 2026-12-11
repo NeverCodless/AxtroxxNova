@@ -152,7 +152,8 @@ public final class AutoPotAugustus extends Module {
         if (id == Potion.moveSpeed.id) {
             return this.speed.wo() && !aEg.thePlayer.isPotionActive(Potion.moveSpeed);
         }
-        return this.allPositive.wo() && Potion.potionTypes[id] != null && !Potion.potionTypes[id].isBadEffect()
+        return this.allPositive.wo() && id >= 0 && id < Potion.potionTypes.length
+                && Potion.potionTypes[id] != null && !Potion.potionTypes[id].isBadEffect()
                 && !aEg.thePlayer.isPotionActive(id);
     }
 

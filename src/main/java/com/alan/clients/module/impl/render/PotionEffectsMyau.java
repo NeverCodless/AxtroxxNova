@@ -79,7 +79,12 @@ public final class PotionEffectsMyau extends Module {
         Font font = FontManager.MAIN.a(14, FontWeight.REGULAR);
         int rowHeight = this.text.wo() ? Math.max(ICON_SIZE, font.height() > 0 ? (int) font.height() : 9) + PADDING : ICON_SIZE + PADDING;
         for (PotionEffect effect : effects) {
-            Potion potion = Potion.potionTypes[effect.getPotionID()];
+            // 服务端可发任意 id 的 S1E，potionTypes 长度固定，越界直接跳过
+            int potionId = effect.getPotionID();
+            if (potionId < 0 || potionId >= Potion.potionTypes.length) {
+                continue;
+            }
+            Potion potion = Potion.potionTypes[potionId];
             if (potion == null) {
                 continue;
             }
