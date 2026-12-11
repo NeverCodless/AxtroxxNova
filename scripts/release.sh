@@ -11,8 +11,12 @@ NOTES="dist/release-notes.md"
 
 [ -f "$JAR" ] || { echo "缺少 $JAR，请先构建并复制到 dist/"; exit 1; }
 [ -f "$NOTES" ] || { echo "缺少 $NOTES"; exit 1; }
-command -v gh >/dev/null || { echo "未安装 gh：先安装 GitHub CLI"; exit 1; }
-gh auth status >/dev/null 2>&1 || { echo "未登录：先执行 gh auth login"; exit 1; }
+if ! command -v gh >/dev/null || ! gh auth status >/dev/null 2>&1; then
+  if [ -n "${GITHUB_TOKEN:-}${GH_TOKEN:-}" ]; then
+    exec python3 scripts/release.py
+  fi
+  echo "gh 不可用且未设置 GITHUB_TOKEN：要么 gh auth login，要么导出 PAT 后重试"; exit 1
+fi
 
 if gh release view "$TAG" >/dev/null 2>&1; then
   gh release edit "$TAG" --title "$TITLE" --notes-file "$NOTES"
