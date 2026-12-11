@@ -145,7 +145,8 @@ public final class TntESPAugustus extends Module {
 
     @EventLink
     public final Listener<Render2DEvent> onRender2D = event -> {
-        if (!this.displayDamage.wo() || this.damageText == null || aEg.thePlayer == null) {
+        if (!this.displayDamage.wo() || this.damageText == null || aEg.thePlayer == null
+                || aEg.gameSettings == null || aEg.gameSettings.hideGUI) {
             return;
         }
         ScaledResolution sr = event.getScaledResolution();
