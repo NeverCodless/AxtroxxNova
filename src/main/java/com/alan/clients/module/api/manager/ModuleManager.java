@@ -600,6 +600,7 @@ import com.alan.clients.module.impl.player.AutoWhoRavenB4;
 import com.alan.clients.module.impl.player.LimboRavenB4;
 import com.alan.clients.module.impl.player.NotificationRavenB4;
 import com.alan.clients.module.impl.render.OldNotificationAugustus;
+import com.alan.clients.module.impl.render.PotionEffectsMyau;
 import com.alan.clients.module.impl.player.TowerRavenB4;
 import com.alan.clients.module.impl.player.VpnStatusRavenB4;
 import com.alan.clients.module.impl.player.DeathNotify;
@@ -1295,6 +1296,7 @@ public class ModuleManager {
         this.register(LimboRavenB4.class, new LimboRavenB4());
         this.register(NotificationRavenB4.class, new NotificationRavenB4());
         this.register(OldNotificationAugustus.class, new OldNotificationAugustus());
+        this.register(PotionEffectsMyau.class, new PotionEffectsMyau());
         this.register(TowerRavenB4.class, new TowerRavenB4());
         this.register(VpnStatusRavenB4.class, new VpnStatusRavenB4());
         this.register(AntiShuffleRavenB4.class, new AntiShuffleRavenB4());

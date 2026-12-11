@@ -5,12 +5,18 @@
 | 项 | 值 |
 |---|---|
 | 版本 | B20.0（Nova）/ B20.0-forge.1（Forge） |
-| 注册模块 | 635（Forge；Nova 已冻结在 633） |
+| 注册模块 | 636（Forge；Nova 已冻结在 633） |
 | Nova 构建 | `./gradlew compileJava`（JDK21 / Gradle 9.6）通过 |
 | Forge 构建 | `./gradlew bundleForgeJar`（JDK17 / Gradle 7.6.4）通过 |
-| 产物 | `AxtroxxForge/build/libs/AxtroxxForge-B20.0-forge.1.jar`（86,459,053 B） |
-| JVM 校验 | 全部 class 加载 ok=5611，VERIFY_ERR=0；LINK_ERR=35 均为外部平台 API（launchwrapper/Nashorn/Bukkit/Bungee/Sponge），无 `com.alan` 链接错误 |
+| 产物 | `AxtroxxForge/build/libs/AxtroxxForge-B20.0-forge.1.jar`（86,463,913 B） |
+| JVM 校验 | 全部 class 加载 ok=5613，VERIFY_ERR=0；LINK_ERR=35 均为外部平台 API（launchwrapper/Nashorn/Bukkit/Bungee/Sponge），无 `com.alan` 链接错误 |
 | 未验证 | 无图形环境，未跑真实 Forge 客户端 / Android(Pojav) / Windows / Linux |
+
+## 2026-12-12 — 新增移植 PotionEffects（Myau）
+
+- `PotionEffects - Myau`（`render/PotionEffectsMyau`，Category.RENDER）：药水效果列表 HUD，图标（普通/喷溅）+ 名称与等级 +
+  剩余时间，支持背景不透明度、X/Y 偏移、文本/图标开关；文本与图标每 tick 缓存，Modern 字体模式无等价实现未复刻。
+- 注册 636（Forge 单栈）；构建通过，产物 86,463,913 B；校验 ok=5613 / VERIFY_ERR=0 / LINK_ERR=35。
 
 ## 2026-12-12 — 深度检查优化：PartySpammer 每 tick 列表复制
 
