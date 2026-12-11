@@ -15,7 +15,8 @@ import net.minecraft.network.Packet;
 import net.minecraft.network.play.server.S12PacketEntityVelocity;
 
 public final class MMCVelocity extends Mode<Velocity> {
-    private boolean receivedVelocity;
+    /** Netty 线程写、主线程 PreMotionEvent 读，volatile 即可可见。 */
+    private volatile boolean receivedVelocity;
     @EventLink
     public final Listener<PacketReceiveEvent> onPacketReceiveEvent = var1x -> {
         if (aEg.thePlayer == null) {

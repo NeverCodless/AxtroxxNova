@@ -45,11 +45,12 @@ public final class GrimVelocity extends Mode<Velocity> {
     private final BooleanValue smartCombatForHighPing = new BooleanValue("Smart Combat (for High Ping)", this, false);
     private final BooleanValue rotations = new BooleanValue("Rotate", this, true);
     private int tN;
-    private boolean movementFrozen = false;
-    public static boolean dk;
-    public static boolean dj = false;
-    public static boolean flushing;
-    public static boolean rotating = false;
+    /** Netty 线程写（收到 S12）、主线程 MoveEvent/StrafeEvent/JumpEvent/TickEvent 读，必须 volatile 可见。 */
+    private volatile boolean movementFrozen = false;
+    public static volatile boolean dk;
+    public static volatile boolean dj = false;
+    public static volatile boolean flushing;
+    public static volatile boolean rotating = false;
     public static float strafe;
     public static float forward;
     private int tR;

@@ -8,7 +8,7 @@
 | 注册模块 | 640（Forge；Nova 已冻结在 633） |
 | Nova 构建 | `./gradlew compileJava`（JDK21 / Gradle 9.6）通过 |
 | Forge 构建 | `./gradlew bundleForgeJar`（JDK17 / Gradle 7.6.4）通过 |
-| 产物 | `AxtroxxForge/build/libs/AxtroxxForge-B20.0-forge.1.jar`（86,484,788 B） |
+| 产物 | `AxtroxxForge/build/libs/AxtroxxForge-B20.0-forge.1.jar`（86,485,102 B） |
 | JVM 校验 | 全部 class 加载 ok=5617，VERIFY_ERR=0；LINK_ERR=35 均为外部平台 API（launchwrapper/Nashorn/Bukkit/Bungee/Sponge），无 `com.alan` 链接错误 |
 | 未验证 | 无图形环境，未跑真实 Forge 客户端 / Android(Pojav) / Windows / Linux |
 
@@ -17,6 +17,15 @@
 - 审计 6 个 HUD/战斗模块的 Render2D/Render3D 监听器，发现 `SpeedometerAugustus`、`BreakIndicatorAugustus`、`BridgeInfoRavenB4`、`AutoBlockInMyau`、`TargetHUDBased`、`DamageNumbers` 在每帧渲染里调用 `String.format` 或 `EntityLivingBase.getName() + "xxx"`；
 - 已统一改为按“百分位/十分位/整数值”缓存格式化结果（值不变则复用）；`DamageNumbers` 把伤害文本移到 `Popup` 构造时一次性生成；
 - 构建通过，产物 86,483,591 B；`scripts/check_jar.py` 仍 640 注册 / 0 别名冲突 / 0 越界 / 0 非法默认值 / 0 缺失 @ModuleInfo。
+
+## 2026-12-12 — 深度检查修复：Netty→主线程状态同步（WTap + Grim/MMC Velocity）
+
+- 紧跟上一轮 Netty 线程写玩家字段，继续扫“同一模块字段被 Netty 线程写、主线程读”的竞争点：
+  - `combat/WtapMyau`：PacketSendEvent（Netty）原来直接写 `active / stopForward / delayTicks / durationTicks / lastAttack`，MoveInputEvent（主线程）读/写同一批字段；全部迁到 `MainThreadUtil.run`，Netty 线程只抓 `entityId / now / currentlyActive / gap` 标量。
+  - `combat/velocity/MMCVelocity`：`receivedVelocity` 在 Netty 写、主线程 PreMotionEvent 读，加 `volatile`。
+  - `combat/velocity/GrimVelocity`：`movementFrozen / dj / flushing / rotating / dk` 全部加 `volatile`；heldPackets 本来用 ConcurrentLinkedQueue 已经安全。
+- 构建通过，产物 86,485,102 B；`scripts/check_jar.py` 仍 640 注册 / 0 错误。
+- 剩余同类风险：`VelocityReverseAugustus/CustomAugustus/WaterAugustus` 在 Netty 线程里直接改 packet 字段（motionX/Y/Z），这是协议包对象跨线程写但 packet 只在同一 Netty pipeline 上被后续事件看到，竞态窗口极低；暂保留。
 
 ## 2026-12-12 — 深度检查修复：Netty 线程写玩家位置/速度（Tower + Flight）
 
