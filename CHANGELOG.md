@@ -12,6 +12,11 @@
 | JVM 校验 | 全部 class 加载 ok=5613，VERIFY_ERR=0；LINK_ERR=35 均为外部平台 API（launchwrapper/Nashorn/Bukkit/Bungee/Sponge），无 `com.alan` 链接错误 |
 | 未验证 | 无图形环境，未跑真实 Forge 客户端 / Android(Pojav) / Windows / Linux |
 
+## 2026-12-12 — 工具：免 gh 的 Release 直传
+
+- 新增 `scripts/release.py`：用 `GITHUB_TOKEN` 直接调 API 创建/刷新 Release，并上传 `dist/` 里的 jar 与 CHANGELOG；
+  `scripts/release.sh` 在 gh 不可用时自动回退到它。README 已补充说明。无代码/产物变更。
+
 ## 2026-12-12 — 深度检查优化：PotionEffects 重建频率
 
 - `PotionEffects - Myau`：文本含倒计时，但每 tick 重建整表没必要；改为每 5 tick（250ms）刷新一次并复用缓冲列表，
