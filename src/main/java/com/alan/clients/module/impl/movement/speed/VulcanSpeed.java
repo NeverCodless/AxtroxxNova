@@ -346,7 +346,7 @@ public final class VulcanSpeed extends Mode<Speed> {
                     return;
                 }
 
-                if ((aEg.thePlayer.hurtTime > 0 || aEg.thePlayer.ae < 40) && this.e(Velocity.class).mode.wo().getName() == "Vulcan") {
+                if ((aEg.thePlayer.hurtTime > 0 || aEg.thePlayer.ae < 40) && "Vulcan".equals(this.e(Velocity.class).mode.wo().getName())) {
                     MoveUtil.strafe();
                 }
 

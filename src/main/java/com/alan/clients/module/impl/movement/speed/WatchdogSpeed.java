@@ -78,7 +78,7 @@ public class WatchdogSpeed extends Mode<Speed> {
         if (aEg.thePlayer == null) {
             return;
         }
-        if (!this.e(Velocity.class).isEnabled() && this.mode.wo().getName() == "Low Strafe") {
+        if (!this.e(Velocity.class).isEnabled() && "Low Strafe".equals(this.mode.wo().getName())) {
             Packet packet = var1x.getPacket();
             if (packet instanceof S12PacketEntityVelocity
                 && ((S12PacketEntityVelocity)packet).getEntityID() == aEg.thePlayer.getEntityId()
@@ -133,7 +133,7 @@ public class WatchdogSpeed extends Mode<Speed> {
                 this.suppressBoost = false;
             }
 
-            if (aEg.thePlayer.isCollidedVertically && !aEg.thePlayer.onGround && this.mode.wo().getName() == "Low Strafe" && PlayerUtil.b(2.0, true)) {
+            if (aEg.thePlayer.isCollidedVertically && !aEg.thePlayer.onGround && "Low Strafe".equals(this.mode.wo().getName()) && PlayerUtil.b(2.0, true)) {
                 this.suppressBoost = true;
             }
 
@@ -189,7 +189,7 @@ public class WatchdogSpeed extends Mode<Speed> {
         if (aEg.thePlayer.cqL > 1 && this.e(Scaffold.class).isEnabled() && aEg.thePlayer.ticksExisted % 3 == 1) {
             MoveUtil.stop();
         } else {
-            if (aEg.thePlayer.ae < 2 && this.damageStrafeHypixelFlyDisabler.wo() && this.mode.wo().getName() != "Strafe") {
+            if (aEg.thePlayer.ae < 2 && this.damageStrafeHypixelFlyDisabler.wo() && !"Strafe".equals(this.mode.wo().getName())) {
                 this.suppressBoost = true;
             }
 
@@ -207,7 +207,7 @@ public class WatchdogSpeed extends Mode<Speed> {
 
                 double d0 = MathHelper.wrapAngleTo180_double(Math.toDegrees(MoveUtil.direction()));
                 double d1 = MathHelper.wrapAngleTo180_double(Math.toDegrees(Math.atan2(aEg.thePlayer.motionZ, aEg.thePlayer.motionX)) - 90.0);
-                if ((!(aEg.currentScreen instanceof GuiChest) || this.mode.wo().getName() == "Strafe" || !this.e(InventoryMove.class).isEnabled())
+                if ((!(aEg.currentScreen instanceof GuiChest) || "Strafe".equals(this.mode.wo().getName()) || !this.e(InventoryMove.class).isEnabled())
                     && !WatchdogBypass.inventoryClicking) {
                     if (aEg.currentScreen instanceof GuiChest && this.e(InventoryMove.class).isEnabled() || WatchdogBypass.inventoryClicking) {
                         return;
@@ -794,7 +794,7 @@ public class WatchdogSpeed extends Mode<Speed> {
                         aEg.thePlayer.motionZ *= 1.15;
                     }
 
-                    if (this.onIce && aEg.thePlayer.tR > 1 && !this.suppressBoost && this.mode.wo().getName() == "Low Strafe") {
+                    if (this.onIce && aEg.thePlayer.tR > 1 && !this.suppressBoost && "Low Strafe".equals(this.mode.wo().getName())) {
                         aEg.thePlayer.motionX *= 1.015;
                         aEg.thePlayer.motionZ *= 1.015;
                     }
@@ -826,9 +826,9 @@ public class WatchdogSpeed extends Mode<Speed> {
             var1x.setCancelled();
         }
 
-        if (!this.suppressBoost && this.mode.wo().getName() == "Low Strafe" && this.alternateMotion.wo()) {
+        if (!this.suppressBoost && "Low Strafe".equals(this.mode.wo().getName()) && this.alternateMotion.wo()) {
             var1x.setJumpMotion(0.42001F);
-        } else if (this.mode.wo().getName() == "Low Strafe" && this.alternateMotion.wo()) {
+        } else if ("Low Strafe".equals(this.mode.wo().getName()) && this.alternateMotion.wo()) {
             var1x.setJumpMotion(0.42001F);
         }
     };
@@ -837,7 +837,7 @@ public class WatchdogSpeed extends Mode<Speed> {
         if (aEg.thePlayer.ae > 1 || !this.damageBoost.wo() && aEg.thePlayer.tR < 12) {
             double d0 = MathHelper.wrapAngleTo180_double(Math.toDegrees(MoveUtil.direction()));
             double d1 = MathHelper.wrapAngleTo180_double(Math.toDegrees(Math.atan2(aEg.thePlayer.motionZ, aEg.thePlayer.motionX)) - 90.0);
-            if (this.airStrafe.wo() && this.mode.wo().getName() == "Strafe") {
+            if (this.airStrafe.wo() && "Strafe".equals(this.mode.wo().getName())) {
                 if (MathUtil.n(d0, d1) > 90.0) {
                     if (aEg.thePlayer.isPotionActive(Potion.moveSpeed)) {
                         MoveUtil.a(MoveUtil.speed(), (float)d1 - 180.0F);
@@ -876,7 +876,7 @@ public class WatchdogSpeed extends Mode<Speed> {
     };
     @EventLink
     public final Listener<KeyboardInputEvent> onKeyboardInput = var1x -> {
-        if (this.mode.wo().getName() != "Strafe" && var1x.getKeyCode() == this.getParent().getKey() && !pendingToggle) {
+        if (!"Strafe".equals(this.mode.wo().getName()) && var1x.getKeyCode() == this.getParent().getKey() && !pendingToggle) {
             var1x.setCancelled();
             pendingToggle = true;
         }
