@@ -62,8 +62,17 @@ public final class PotionEffectsMyau extends Module {
 
     @EventLink
     public final Listener<TickEvent> onTick = event -> {
+        if (aEg.thePlayer == null || aEg.theWorld == null) {
+            this.rows.clear();
+            return;
+        }
+        // 效果全部消失时立即清空，别等下一次 250ms 刷新
+        if (aEg.thePlayer.getActivePotionEffects().isEmpty()) {
+            this.rows.clear();
+            return;
+        }
         // 文本含倒计时，但没必要每 tick 重建：250ms 刷新一次即可，且复用缓冲列表减少分配
-        if (!this.rows.isEmpty() && aEg.thePlayer != null && aEg.thePlayer.ticksExisted % 5 != 0) {
+        if (!this.rows.isEmpty() && aEg.thePlayer.ticksExisted % 5 != 0) {
             return;
         }
         this.rows.clear();
