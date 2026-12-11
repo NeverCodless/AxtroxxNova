@@ -16,6 +16,8 @@ import com.alan.clients.value.impl.NumberValue;
 import java.awt.Color;
 import java.util.ArrayList;
 import java.util.Collection;
+import java.util.HashMap;
+import java.util.Map;
 import java.util.Comparator;
 import java.util.List;
 import net.minecraft.client.resources.I18n;
@@ -43,6 +45,7 @@ public final class PotionEffectsMyau extends Module {
 
     private final List<Row> rows = new ArrayList<>();
     private final List<PotionEffect> effectsBuffer = new ArrayList<>();
+    private final Map<Integer, ItemStack> iconCache = new HashMap<>();
     private Font cachedFont;
     private int panelWidth;
     private int panelHeight;
@@ -90,7 +93,7 @@ public final class PotionEffectsMyau extends Module {
                 continue;
             }
             int meta = effect.getPotionID() | (effect.isSplashPotion ? 0x4000 : 0);
-            ItemStack stack = this.icon.wo() ? new ItemStack(Items.potionitem, 1, meta) : null;
+            ItemStack stack = this.icon.wo() ? this.iconCache.computeIfAbsent(meta, m -> new ItemStack(Items.potionitem, 1, m)) : null;
             String label = this.text.wo() ? this.label(effect, potion) : "";
             this.rows.add(new Row(stack, label));
             int width = (this.icon.wo() ? ICON_SIZE + PADDING : 0)
