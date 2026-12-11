@@ -8,7 +8,7 @@
 | 注册模块 | 640（Forge；Nova 已冻结在 633） |
 | Nova 构建 | `./gradlew compileJava`（JDK21 / Gradle 9.6）通过 |
 | Forge 构建 | `./gradlew bundleForgeJar`（JDK17 / Gradle 7.6.4）通过 |
-| 产物 | `AxtroxxForge/build/libs/AxtroxxForge-B20.0-forge.1.jar`（86,483,678 B） |
+| 产物 | `AxtroxxForge/build/libs/AxtroxxForge-B20.0-forge.1.jar`（86,483,967 B） |
 | JVM 校验 | 全部 class 加载 ok=5617，VERIFY_ERR=0；LINK_ERR=35 均为外部平台 API（launchwrapper/Nashorn/Bukkit/Bungee/Sponge），无 `com.alan` 链接错误 |
 | 未验证 | 无图形环境，未跑真实 Forge 客户端 / Android(Pojav) / Windows / Linux |
 
@@ -17,6 +17,14 @@
 - 审计 6 个 HUD/战斗模块的 Render2D/Render3D 监听器，发现 `SpeedometerAugustus`、`BreakIndicatorAugustus`、`BridgeInfoRavenB4`、`AutoBlockInMyau`、`TargetHUDBased`、`DamageNumbers` 在每帧渲染里调用 `String.format` 或 `EntityLivingBase.getName() + "xxx"`；
 - 已统一改为按“百分位/十分位/整数值”缓存格式化结果（值不变则复用）；`DamageNumbers` 把伤害文本移到 `Popup` 构造时一次性生成；
 - 构建通过，产物 86,483,591 B；`scripts/check_jar.py` 仍 640 注册 / 0 别名冲突 / 0 越界 / 0 非法默认值 / 0 缺失 @ModuleInfo。
+
+## 2026-12-12 — 深度检查修复：Netty 线程写玩家字段
+
+- 审计 packet 监听器：约 130+ 处 PacketReceive/ PacketSend 事件体里写 `aEg.thePlayer.xxx` 或模块可变字段，其中 `HurtCamera` 最危险：
+  - S12 速度包 Netty 线程进来，直接写 `attackedAtYaw`；主线程 `onDisable` 也在写同字段，数据竞争下会出现撕裂伤害角度。
+- 修复：`render/HurtCamera` 把 `attackedAtYaw` 计算放进 `MainThreadUtil.run`，只把标量（motionX/Z、yaw、intensity）在 Netty 线程捕获传进去；主线程 lambda 再取玩家实体号对一下，防止 world-switch 后的陈旧实体引用。
+- 构建通过，产物 86,483,967 B；`scripts/check_jar.py` 仍 640 注册 / 0 错误。
+- 剩余同类风险：`AxtroxxBalanceTimerAbuseDisabler`、`MatrixHighJumpFlight`、`Grim191181Flight`、`NoFallAugustus` 等也在 PacketSendEvent 里写玩家位置/速度/高度字段，建议下一轮集中修。
 
 ## 2026-12-12 — 深度检查修复：onEnable/onDisable 裸解引用
 
@@ -28,9 +36,7 @@
   - `Ambience` onDisable 直接 `theWorld.setRainStrength` 等；
   - `LongJump` onEnable 读 `thePlayer.ticksExisted`、onDisable 读 `timer.dzD`。
 - 统一加入口 guard（`aEg.thePlayer == null` / `aEg.theWorld == null` / `aEg.gameSettings == null` / `aEg.timer == null` 就 return 或跳过相应字段）；已有 guard 的（NoClip、SpinBot）保持原样。
-- 构建通过，产物 86,483,678 B；`scripts/check_jar.py` 仍 640 注册 / 0 错误。
-
-## 2026-12-12 — 文档：移植清单补齐
+- 构建通过，产物 86,483,678 B；`scripts/check_jar.py` 仍 640 注册 / 0 错误。## 2026-12-12 — 文档：移植清单补齐
 
 - `docs/PORTING_STATUS.md` 补入 ThrowRod，并写明“仅静态/构建验证、未实机启动”的验证状态。无代码/产物变更（86,482,205 B）。
 
