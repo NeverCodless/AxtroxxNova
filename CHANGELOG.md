@@ -12,6 +12,10 @@
 | JVM 校验 | 全部 class 加载 ok=5617，VERIFY_ERR=0；LINK_ERR=35 均为外部平台 API（launchwrapper/Nashorn/Bukkit/Bungee/Sponge），无 `com.alan` 链接错误 |
 | 未验证 | 无图形环境，未跑真实 Forge 客户端 / Android(Pojav) / Windows / Linux |
 
+## 2026-12-12 — 文档：移植清单补齐
+
+- `docs/PORTING_STATUS.md` 补入 ThrowRod，并写明“仅静态/构建验证、未实机启动”的验证状态。无代码/产物变更（86,482,205 B）。
+
 ## 2026-12-12 — 工具：check_jar 校验 @ModuleInfo
 
 - `scripts/check_jar.py` 新增：注册类必须存在且带 `@ModuleInfo`（缺失会让 UI/配置序列化出错）。当前 640/640 通过；

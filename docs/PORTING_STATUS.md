@@ -39,6 +39,11 @@
 | SumoFences / DuelsStats / Weather(雷击) | RavenB4 / Augustus | 特定服务器地图坐标 / 外部 HTTP / WorldServer 反射 |
 | SnapTap / Barriers / BrightPlayers / CameraNoClip / SwingAnimation / BlockAnimation 等 | Augustus | 参考实现为空壳，或效果完全在其 Mixin 内 |
 
+## 验证状态
+
+- 静态：Nova 编译、Forge 打包、全类加载校验、注册/别名/取值静态检查（见 `scripts/check_jar.py`）、CI。
+- 未实机：无图形环境，未启动真实 Forge 客户端做玩法验证；上线前建议在测试服实际过一轮模块。
+
 ## 维护约定
 
 - 新增模块：`@ModuleInfo` 唯一别名 → `ModuleManager` 注册 → 构建 → `scripts/check_jar.py` → 更新 CHANGELOG → `scripts/publish.sh`。
