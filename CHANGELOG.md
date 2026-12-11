@@ -8,9 +8,17 @@
 | 注册模块 | 635（Forge；Nova 已冻结在 633） |
 | Nova 构建 | `./gradlew compileJava`（JDK21 / Gradle 9.6）通过 |
 | Forge 构建 | `./gradlew bundleForgeJar`（JDK17 / Gradle 7.6.4）通过 |
-| 产物 | `AxtroxxForge/build/libs/AxtroxxForge-B20.0-forge.1.jar`（86,458,193 B） |
+| 产物 | `AxtroxxForge/build/libs/AxtroxxForge-B20.0-forge.1.jar`（86,459,098 B） |
 | JVM 校验 | 全部 class 加载 ok=5611，VERIFY_ERR=0；LINK_ERR=35 均为外部平台 API（launchwrapper/Nashorn/Bukkit/Bungee/Sponge），无 `com.alan` 链接错误 |
 | 未验证 | 无图形环境，未跑真实 Forge 客户端 / Android(Pojav) / Windows / Linux |
+
+## 2026-12-12 — 深度检查修复：timer.dzD 未复位的 32 个模块
+
+- 全树扫描“写 `aEg.timer.dzD` 但 onDisable 未复位”的模块，补 32 处复位（含 TimerRange Slinky 冻结到 0.0、
+  VerusSpeed 2.1/0.9、MiniBloxFlight 0.2、LegitSpeed 1.004、PolarSpeed 1.009、MMCFlight 0.1 等），
+  避免关闭模块后全局 tick 倍率被永久改掉。Step/NoFall/Phase/Jesus/TerrainSpeed 子模式已有父模块复位，重复设置无副作用。
+- `MiniBloxFlight` 同时删掉 onDisable 里遗留的 0.2F 写入（复位为 1.0）。
+- 构建通过，产物 86,459,098 B；校验 ok=5611 / VERIFY_ERR=0 / LINK_ERR=35。
 
 ## 2026-12-12 — 深度检查修复：OldNotification 堆叠出屏
 

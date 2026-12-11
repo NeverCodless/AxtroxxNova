@@ -103,7 +103,10 @@ public class MiniBloxFlight extends Mode<Flight> {
                 aEg.thePlayer.setPosition(blockpos.getX() + 0.51, blockpos.getY(), blockpos.getZ() + 0.51);
             }
         }
-        aEg.timer.dzD = 0.2F;
+        // 关闭时必须把全局 timer 倍率复位，否则会永久沿用本模块最后一次写入的档位
+        if (aEg.timer != null) {
+            aEg.timer.dzD = 1.0F;
+        }
     }
 
     @Override

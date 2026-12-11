@@ -95,5 +95,9 @@ public class WatchdogStep extends Mode<Step> {
         }
         this.speedDisabled = false;
         this.speedReEnableTime = 0L;
+        // 关闭时必须把全局 timer 倍率复位，否则会永久沿用本模块最后一次写入的档位
+        if (aEg.timer != null) {
+            aEg.timer.dzD = 1.0F;
+        }
     }
 }

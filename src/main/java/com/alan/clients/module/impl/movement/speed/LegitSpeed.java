@@ -92,4 +92,12 @@ public class LegitSpeed extends Mode<Speed> {
     public LegitSpeed(String var1, Speed speed) {
         super(var1, speed);
     }
+
+    @Override
+    public void onDisable() {
+        // 关闭时必须把全局 timer 倍率复位，否则会永久沿用本模块最后一次写入的档位
+        if (aEg.timer != null) {
+            aEg.timer.dzD = 1.0F;
+        }
+    }
 }
