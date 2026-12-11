@@ -40,6 +40,7 @@ public final class OldNotificationAugustus extends Module {
 
     // ModuleToggleEvent 可能在 Netty 线程（模块自关）触发，用并发列表避免与渲染线程冲突
     private final List<Entry> entries = new CopyOnWriteArrayList<>();
+    private Font cachedFont;
 
     private static final class Entry {
         final String text;
@@ -81,7 +82,11 @@ public final class OldNotificationAugustus extends Module {
         this.entries.removeIf(e -> now - e.createdAt > duration + fade);
 
         ScaledResolution sr = event.getScaledResolution();
-        Font font = FontManager.MAIN.a(14, FontWeight.REGULAR);
+        // 字号固定，缓存 Font 引用，避免每帧走 FontManager 的 map 查找
+        if (this.cachedFont == null) {
+            this.cachedFont = FontManager.MAIN.a(14, FontWeight.REGULAR);
+        }
+        Font font = this.cachedFont;
         int baseY = (int) ((sr.getScaledHeight() - 60) * (this.y.wo().doubleValue() / 100.0));
         for (int i = 0; i < this.entries.size(); i++) {
             Entry entry = this.entries.get(i);

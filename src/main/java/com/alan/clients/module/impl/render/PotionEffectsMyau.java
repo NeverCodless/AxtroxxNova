@@ -43,6 +43,7 @@ public final class PotionEffectsMyau extends Module {
 
     private final List<Row> rows = new ArrayList<>();
     private final List<PotionEffect> effectsBuffer = new ArrayList<>();
+    private Font cachedFont;
     private int panelWidth;
     private int panelHeight;
 
@@ -76,7 +77,7 @@ public final class PotionEffectsMyau extends Module {
         this.effectsBuffer.addAll(active);
         this.effectsBuffer.sort(Comparator.comparingInt(PotionEffect::getDuration).reversed());
         List<PotionEffect> effects = this.effectsBuffer;
-        Font font = FontManager.MAIN.a(14, FontWeight.REGULAR);
+        Font font = this.font();
         int rowHeight = this.text.wo() ? Math.max(ICON_SIZE, font.height() > 0 ? (int) font.height() : 9) + PADDING : ICON_SIZE + PADDING;
         for (PotionEffect effect : effects) {
             // 服务端可发任意 id 的 S1E，potionTypes 长度固定，越界直接跳过
@@ -120,7 +121,7 @@ public final class PotionEffectsMyau extends Module {
             RenderUtil.e(x, y, this.panelWidth, this.panelHeight,
                     new Color(0, 0, 0, alpha));
         }
-        Font font = FontManager.MAIN.a(14, FontWeight.REGULAR);
+        Font font = this.font();
         int rowHeight = this.text.wo() ? Math.max(ICON_SIZE, font.height() > 0 ? (int) font.height() : 9) + PADDING : ICON_SIZE + PADDING;
         int rowY = y + PADDING / 2;
         for (Row row : this.rows) {
@@ -135,6 +136,13 @@ public final class PotionEffectsMyau extends Module {
             rowY += rowHeight;
         }
     };
+
+    private Font font() {
+        if (this.cachedFont == null) {
+            this.cachedFont = FontManager.MAIN.a(14, FontWeight.REGULAR);
+        }
+        return this.cachedFont;
+    }
 
     @Override
     public void onEnable() {
