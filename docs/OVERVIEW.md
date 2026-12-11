@@ -71,7 +71,7 @@ CHANGELOG.md         # 每轮更新日志
 
 模块按来源保留变体，别名形如 `KillMessage - Augustus`、`PotionEffects - Myau`。
 近期新增：SpeedMine、FastUse、TntESP、KillMessage、Model、Line、Spammer、PartySpammer、ExploitFixer、
-OldNotification、AquaMessenger、PotionEffects。
+OldNotification、AquaMessenger、PotionEffects、GoldSpawnTimer。
 
 剩余未移植模块基本需要渲染/混合钩子（Hotbar、MiniMap、ChunkAnimator、SkeletonESP、NoArmorOverlay、
 MotionBlur/Shadow/Blur、CustomGlint 等）或外部基建（Raven 的 Profile/ScriptManager、Augustus 的旋转/Timer 引擎）；
@@ -80,8 +80,8 @@ MotionBlur/Shadow/Blur、CustomGlint 等）或外部基建（Raven 的 Profile/S
 
 ## 验证
 
-- 构建后用类加载校验遍历每个 class：当前基准 `ok=5613 / VERIFY_ERR=0 / LINK_ERR=35`（35 个均为外部平台 API）。
-- 注册数：`grep -c 'this.register(' ModuleManager.java` = 636。
+- 构建后用类加载校验遍历每个 class：当前基准 `ok=5614 / VERIFY_ERR=0 / LINK_ERR=35`（35 个均为外部平台 API）。
+- 注册数：`grep -c 'this.register(' ModuleManager.java` = 637。
 - GitHub Actions（`.github/workflows/build.yml`）在 push 时自动构建并跑上述校验，首次运行已通过。
 - `CHANGELOG.md` 有逐轮记录。
 

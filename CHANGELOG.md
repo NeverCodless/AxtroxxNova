@@ -12,6 +12,10 @@
 | JVM 校验 | 全部 class 加载 ok=5614，VERIFY_ERR=0；LINK_ERR=35 均为外部平台 API（launchwrapper/Nashorn/Bukkit/Bungee/Sponge），无 `com.alan` 链接错误 |
 | 未验证 | 无图形环境，未跑真实 Forge 客户端 / Android(Pojav) / Windows / Linux |
 
+## 2026-12-12 — 文档一致性
+
+- `docs/OVERVIEW.md` 基准数字与模块列表对齐当前构建（637 模块、ok=5614、含 GoldSpawnTimer）。无代码/产物变更（86,468,401 B）。
+
 ## 2026-12-12 — 新增移植 GoldSpawnTimer（Augustus）
 
 - `GoldSpawnTimer - Augustus`（`render/GoldSpawnTimerAugustus`，Category.RENDER）：解析 BedWars 德语开局消息
