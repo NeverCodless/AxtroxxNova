@@ -1,0 +1,7 @@
+CL: net/minecraftforge/common/property/a net/minecraftforge/common/property/IUnlistedProperty
+CL: org/openjdk/nashorn/api/scripting/ClassFilter jdk/nashorn/api/scripting/ClassFilter
+CL: org/openjdk/nashorn/api/scripting/JSObject jdk/nashorn/api/scripting/JSObject
+CL: org/openjdk/nashorn/api/scripting/NashornScriptEngineFactory jdk/nashorn/api/scripting/NashornScriptEngineFactory
+CL: org/openjdk/nashorn/internal/runtime/Undefined jdk/nashorn/internal/runtime/Undefined
+CL: org/openjdk/nashorn/internal/runtime/ECMAException jdk/nashorn/internal/runtime/ECMAException
+CL: com/viaversion/viaversion/protocol/version/BaseVersionProvider com/viaversion/viaversion/protocols/base/BaseVersionProvider

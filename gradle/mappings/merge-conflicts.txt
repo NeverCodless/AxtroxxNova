@@ -1,0 +1,7 @@
+CONFLICT	net/minecraft/client/Minecraft	Ab()V	func_71384_a()V
+CONFLICT	net/minecraft/client/renderer/EntityRenderer	ar(F)V	func_78474_d(F)V
+CONFLICT	net/minecraft/entity/Entity	<init>(Lnet/minecraft/world/World;)V	<init>(Lnet/minecraft/world/World;)V
+CONFLICT	net/minecraft/client/gui/achievement/GuiStats$StatsMobsList	<init>(Lnet/minecraft/client/gui/achievement/GuiStats;Lnet/minecraft/client/Minecraft;)V	<init>(Lnet/minecraft/client/gui/achievement/GuiStats;Lnet/minecraft/client/Minecraft;)V
+CONFLICT	net/minecraft/client/Minecraft	Az()V	func_147121_ag()V
+CONFLICT	net/minecraft/client/Minecraft	AD()V	func_71407_l()V
+CONFLICT	net/minecraft/client/Minecraft	Ao()V	func_71411_J()V

@@ -1,0 +1,148 @@
+package com.alan.clients.module.impl.combat;
+
+import com.alan.clients.module.Module;
+import com.alan.clients.module.api.Category;
+import com.alan.clients.module.api.ModuleInfo;
+import com.alan.clients.newevent.Listener;
+import com.alan.clients.newevent.annotations.EventLink;
+import com.alan.clients.newevent.impl.motion.PreUpdateEvent;
+import com.alan.clients.newevent.impl.other.WorldChangeEvent;
+import com.alan.clients.newevent.impl.packet.PacketReceiveEvent;
+import com.alan.clients.util.packet.PacketUtil;
+import com.alan.clients.value.impl.BooleanValue;
+import com.alan.clients.value.impl.NumberValue;
+import java.util.concurrent.ConcurrentLinkedQueue;
+import java.util.concurrent.ThreadLocalRandom;
+import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.item.ItemAxe;
+import net.minecraft.item.ItemSword;
+import net.minecraft.network.Packet;
+import net.minecraft.util.MathHelper;
+
+/**
+ * KnockbackDelay Air，移植自 Slinky knockback_delay 的 require_air 分支：
+ * 空中且目标/武器/鼠标条件满足时，从任意收包开始整批暂存 MaxDelay ms，落地后不再开始新延迟。
+ * 与 KnockbackDelay - Slinky（可地面触发）独立。
+ */
+@ModuleInfo(aliases = {"KnockbackDelay Air - Slinky"}, description = "空中延迟收包（Slinky Air 变体）", category = Category.COMBAT)
+public final class KnockbackDelayAirSlinky extends Module {
+
+    private record HeldPacket(Packet<?> packet) {
+    }
+
+    private final NumberValue maxDelay = new NumberValue("Max delay", this, 300.0, 0.0, 1000.0, 10.0);
+    private final NumberValue range = new NumberValue("Range", this, 6.0, 1.0, 10.0, 0.1);
+    private final BooleanValue requireWeapon = new BooleanValue("Require weapon", this, true);
+    private final BooleanValue requireMouse = new BooleanValue("Require mouse", this, true);
+    private final BooleanValue requireTarget = new BooleanValue("Require target", this, true);
+    private final NumberValue chance = new NumberValue("Chance", this, 100.0, 0.0, 100.0, 1.0);
+
+    private final ConcurrentLinkedQueue<HeldPacket> queue = new ConcurrentLinkedQueue<>();
+    private volatile boolean allowed;
+    private volatile boolean holding;
+    private volatile long deadline;
+
+    @EventLink
+    public final Listener<PreUpdateEvent> onPreUpdate = event -> {
+        if (aEg.thePlayer == null || aEg.theWorld == null) {
+            this.allowed = false;
+            return;
+        }
+        this.allowed = this.conditionsMet();
+        if (this.holding && System.currentTimeMillis() >= this.deadline) {
+            this.flush();
+        }
+    };
+
+    @EventLink
+    public final Listener<PacketReceiveEvent> onPacketReceive = event -> {
+        if (aEg.thePlayer == null || aEg.theWorld == null) {
+            return;
+        }
+        if (this.holding) {
+            event.setCancelled(true);
+            this.queue.add(new HeldPacket(event.getPacket()));
+            return;
+        }
+        if (!this.allowed || aEg.thePlayer.onGround || this.maxDelay.wo().longValue() <= 0L) {
+            return;
+        }
+        this.holding = true;
+        this.deadline = System.currentTimeMillis() + this.maxDelay.wo().longValue();
+        event.setCancelled(true);
+        this.queue.add(new HeldPacket(event.getPacket()));
+    };
+
+    private boolean conditionsMet() {
+        if (aEg.thePlayer.onGround) {
+            return false;
+        }
+        EntityPlayer target = this.target();
+        if (target == null) {
+            return false;
+        }
+        double dx = target.posX - aEg.thePlayer.posX;
+        double dy = target.posY - aEg.thePlayer.posY;
+        double dz = target.posZ - aEg.thePlayer.posZ;
+        if (dx * dx + dy * dy + dz * dz > this.range.wo().doubleValue() * this.range.wo().doubleValue()) {
+            return false;
+        }
+        if (this.requireWeapon.wo()) {
+            var held = aEg.thePlayer.getHeldItem();
+            if (held == null || !(held.getItem() instanceof ItemSword || held.getItem() instanceof ItemAxe)) {
+                return false;
+            }
+        }
+        if (this.requireMouse.wo() && !aEg.gameSettings.cgK.isKeyDown()) {
+            return false;
+        }
+        if (this.requireTarget.wo()) {
+            float yaw = (float)Math.toDegrees(Math.atan2(dz, dx)) - 90.0F;
+            if (Math.abs(MathHelper.wrapAngleTo180_float(yaw - aEg.thePlayer.pl)) > 90.0F) {
+                return false;
+            }
+        }
+        return ThreadLocalRandom.current().nextDouble(100.0) < this.chance.wo().doubleValue();
+    }
+
+    private EntityPlayer target() {
+        KillAura aura = this.e(KillAura.class);
+        if (aura != null && aura.isEnabled() && aura.jE instanceof EntityPlayer player) {
+            return player;
+        }
+        EntityPlayer best = null;
+        double bestSq = Double.MAX_VALUE;
+        for (EntityPlayer player : aEg.theWorld.playerEntities) {
+            if (player == aEg.thePlayer || player.isDead) {
+                continue;
+            }
+            double distance = player.getDistanceSqToEntity(aEg.thePlayer);
+            if (distance < bestSq) {
+                bestSq = distance;
+                best = player;
+            }
+        }
+        return best;
+    }
+
+    private void flush() {
+        this.holding = false;
+        HeldPacket held;
+        while ((held = this.queue.poll()) != null) {
+            PacketUtil.receiveNoEvent(held.packet());
+        }
+    }
+
+    @EventLink
+    public final Listener<WorldChangeEvent> onWorldChange = event -> {
+        this.queue.clear();
+        this.holding = false;
+        this.deadline = 0L;
+    };
+
+    @Override
+    public void onDisable() {
+        this.flush();
+        this.allowed = false;
+    }
+}

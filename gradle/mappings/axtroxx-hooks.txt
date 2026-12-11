@@ -1,0 +1,1219 @@
+HOOK	net/minecraft/block/Block	addCollisionBoxesToList(Lnet/minecraft/world/World;Lnet/minecraft/util/BlockPos;Lnet/minecraft/block/state/IBlockState;Lnet/minecraft/util/AxisAlignedBB;Ljava/util/List;Lnet/minecraft/entity/Entity;)V	183	com/alan/clients/newevent/impl/other/BlockAABBEvent.<init>(Lnet/minecraft/world/World;Lnet/minecraft/block/Block;Lnet/minecraft/util/BlockPos;Lnet/minecraft/util/AxisAlignedBB;Lnet/minecraft/util/AxisAlignedBB;)V
+HOOK	net/minecraft/block/Block	addCollisionBoxesToList(Lnet/minecraft/world/World;Lnet/minecraft/util/BlockPos;Lnet/minecraft/block/state/IBlockState;Lnet/minecraft/util/AxisAlignedBB;Ljava/util/List;Lnet/minecraft/entity/Entity;)V	178	com/alan/clients/Client.aLcom/alan/clients/Client;
+HOOK	net/minecraft/block/Block	addCollisionBoxesToList(Lnet/minecraft/world/World;Lnet/minecraft/util/BlockPos;Lnet/minecraft/block/state/IBlockState;Lnet/minecraft/util/AxisAlignedBB;Ljava/util/List;Lnet/minecraft/entity/Entity;)V	182	com/alan/clients/Client.e()Lcom/alan/clients/newevent/bus/impl/EventBus;
+HOOK	net/minecraft/block/Block	addCollisionBoxesToList(Lnet/minecraft/world/World;Lnet/minecraft/util/BlockPos;Lnet/minecraft/block/state/IBlockState;Lnet/minecraft/util/AxisAlignedBB;Ljava/util/List;Lnet/minecraft/entity/Entity;)V	182	com/alan/clients/newevent/bus/impl/EventBus.d(Ljava/lang/Object;)V
+HOOK	net/minecraft/block/Block	addCollisionBoxesToList(Lnet/minecraft/world/World;Lnet/minecraft/util/BlockPos;Lnet/minecraft/block/state/IBlockState;Lnet/minecraft/util/AxisAlignedBB;Ljava/util/List;Lnet/minecraft/entity/Entity;)V	182	com/alan/clients/newevent/impl/other/BlockAABBEvent.isCancelled()Z
+HOOK	net/minecraft/block/Block	addCollisionBoxesToList(Lnet/minecraft/world/World;Lnet/minecraft/util/BlockPos;Lnet/minecraft/block/state/IBlockState;Lnet/minecraft/util/AxisAlignedBB;Ljava/util/List;Lnet/minecraft/entity/Entity;)V	182	com/alan/clients/newevent/impl/other/BlockAABBEvent.dh()Lnet/minecraft/util/AxisAlignedBB;
+HOOK	net/minecraft/block/Block	addCollisionBoxesToList(Lnet/minecraft/world/World;Lnet/minecraft/util/BlockPos;Lnet/minecraft/block/state/IBlockState;Lnet/minecraft/util/AxisAlignedBB;Ljava/util/List;Lnet/minecraft/entity/Entity;)V	182	com/alan/clients/newevent/impl/other/BlockAABBEvent.di()Lnet/minecraft/util/AxisAlignedBB;
+HOOK	net/minecraft/block/Block	addCollisionBoxesToList(Lnet/minecraft/world/World;Lnet/minecraft/util/BlockPos;Lnet/minecraft/block/state/IBlockState;Lnet/minecraft/util/AxisAlignedBB;Ljava/util/List;Lnet/minecraft/entity/Entity;)V	182	com/alan/clients/newevent/impl/other/BlockAABBEvent.dh()Lnet/minecraft/util/AxisAlignedBB;
+HOOK	net/minecraft/block/Block	addCollisionBoxesToList(Lnet/minecraft/world/World;Lnet/minecraft/util/BlockPos;Lnet/minecraft/block/state/IBlockState;Lnet/minecraft/util/AxisAlignedBB;Ljava/util/List;Lnet/minecraft/entity/Entity;)V	182	com/alan/clients/newevent/impl/other/BlockAABBEvent.dh()Lnet/minecraft/util/AxisAlignedBB;
+HOOK	net/minecraft/block/BlockBed	onLanded(Lnet/minecraft/world/World;Lnet/minecraft/entity/Entity;)V	184	de/florianmichael/vialoadingbase/ViaLoadingBase.getInstance()Lde/florianmichael/vialoadingbase/ViaLoadingBase;
+HOOK	net/minecraft/block/BlockBed	onLanded(Lnet/minecraft/world/World;Lnet/minecraft/entity/Entity;)V	182	de/florianmichael/vialoadingbase/ViaLoadingBase.getTargetVersion()Lcom/viaversion/viaversion/api/protocol/version/ProtocolVersion;
+HOOK	net/minecraft/block/BlockFarmland	getCollisionBoundingBox(Lnet/minecraft/world/World;Lnet/minecraft/util/BlockPos;Lnet/minecraft/block/state/IBlockState;)Lnet/minecraft/util/AxisAlignedBB;	184	de/florianmichael/vialoadingbase/ViaLoadingBase.getInstance()Lde/florianmichael/vialoadingbase/ViaLoadingBase;
+HOOK	net/minecraft/block/BlockFarmland	getCollisionBoundingBox(Lnet/minecraft/world/World;Lnet/minecraft/util/BlockPos;Lnet/minecraft/block/state/IBlockState;)Lnet/minecraft/util/AxisAlignedBB;	182	de/florianmichael/vialoadingbase/ViaLoadingBase.getTargetVersion()Lcom/viaversion/viaversion/api/protocol/version/ProtocolVersion;
+HOOK	net/minecraft/block/BlockLadder	setBlockBoundsBasedOnState(Lnet/minecraft/world/IBlockAccess;Lnet/minecraft/util/BlockPos;)V	184	de/florianmichael/vialoadingbase/ViaLoadingBase.getInstance()Lde/florianmichael/vialoadingbase/ViaLoadingBase;
+HOOK	net/minecraft/block/BlockLadder	setBlockBoundsBasedOnState(Lnet/minecraft/world/IBlockAccess;Lnet/minecraft/util/BlockPos;)V	182	de/florianmichael/vialoadingbase/ViaLoadingBase.getTargetVersion()Lcom/viaversion/viaversion/api/protocol/version/ProtocolVersion;
+HOOK	net/minecraft/block/BlockLilyPad	getCollisionBoundingBox(Lnet/minecraft/world/World;Lnet/minecraft/util/BlockPos;Lnet/minecraft/block/state/IBlockState;)Lnet/minecraft/util/AxisAlignedBB;	184	de/florianmichael/vialoadingbase/ViaLoadingBase.getInstance()Lde/florianmichael/vialoadingbase/ViaLoadingBase;
+HOOK	net/minecraft/block/BlockLilyPad	getCollisionBoundingBox(Lnet/minecraft/world/World;Lnet/minecraft/util/BlockPos;Lnet/minecraft/block/state/IBlockState;)Lnet/minecraft/util/AxisAlignedBB;	182	de/florianmichael/vialoadingbase/ViaLoadingBase.getTargetVersion()Lcom/viaversion/viaversion/api/protocol/version/ProtocolVersion;
+HOOK	net/minecraft/block/BlockPane	addCollisionBoxesToList(Lnet/minecraft/world/World;Lnet/minecraft/util/BlockPos;Lnet/minecraft/block/state/IBlockState;Lnet/minecraft/util/AxisAlignedBB;Ljava/util/List;Lnet/minecraft/entity/Entity;)V	184	de/florianmichael/vialoadingbase/ViaLoadingBase.getInstance()Lde/florianmichael/vialoadingbase/ViaLoadingBase;
+HOOK	net/minecraft/block/BlockPane	addCollisionBoxesToList(Lnet/minecraft/world/World;Lnet/minecraft/util/BlockPos;Lnet/minecraft/block/state/IBlockState;Lnet/minecraft/util/AxisAlignedBB;Ljava/util/List;Lnet/minecraft/entity/Entity;)V	182	de/florianmichael/vialoadingbase/ViaLoadingBase.getTargetVersion()Lcom/viaversion/viaversion/api/protocol/version/ProtocolVersion;
+HOOK	net/minecraft/block/BlockPane	setBlockBoundsBasedOnState(Lnet/minecraft/world/IBlockAccess;Lnet/minecraft/util/BlockPos;)V	184	de/florianmichael/vialoadingbase/ViaLoadingBase.getInstance()Lde/florianmichael/vialoadingbase/ViaLoadingBase;
+HOOK	net/minecraft/block/BlockPane	setBlockBoundsBasedOnState(Lnet/minecraft/world/IBlockAccess;Lnet/minecraft/util/BlockPos;)V	182	de/florianmichael/vialoadingbase/ViaLoadingBase.getTargetVersion()Lcom/viaversion/viaversion/api/protocol/version/ProtocolVersion;
+HOOK	net/minecraft/client/LoadingScreenRenderer	setLoadingProgress(I)V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.getStringWidth(Ljava/lang/String;)I
+HOOK	net/minecraft/client/LoadingScreenRenderer	setLoadingProgress(I)V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.b(Ljava/lang/String;DDI)I
+HOOK	net/minecraft/client/LoadingScreenRenderer	setLoadingProgress(I)V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.getStringWidth(Ljava/lang/String;)I
+HOOK	net/minecraft/client/LoadingScreenRenderer	setLoadingProgress(I)V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.b(Ljava/lang/String;DDI)I
+INTERFACE	net/minecraft/client/Minecraft	com/alan/clients/util/interfaces/ExecutorAccess
+FIELD	net/minecraft/client/Minecraft	fontRendererObj	Lcom/alan/clients/util/font/impl/minecraft/FontRenderer;
+FIELD	net/minecraft/client/Minecraft	bgd	Lcom/alan/clients/util/font/impl/minecraft/FontRenderer;
+FIELD	net/minecraft/client/Minecraft	bgh	Lrip/vantage/commons/util/time/StopWatch;
+FIELD	net/minecraft/client/Minecraft	bgq	Lrip/vantage/commons/util/time/StopWatch;
+HOOK	net/minecraft/client/Minecraft	<init>(Lnet/minecraft/client/main/GameConfiguration;)V	183	rip/vantage/commons/util/time/StopWatch.<init>()V
+HOOK	net/minecraft/client/Minecraft	<init>(Lnet/minecraft/client/main/GameConfiguration;)V	183	rip/vantage/commons/util/time/StopWatch.<init>()V
+HOOK	net/minecraft/client/Minecraft	Ab()V	183	com/alan/clients/util/font/impl/minecraft/FontRenderer.<init>(Lnet/minecraft/client/settings/GameSettings;Lnet/minecraft/util/ResourceLocation;Lnet/minecraft/client/renderer/texture/TextureManager;Z)V
+HOOK	net/minecraft/client/Minecraft	Ab()V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.C(Z)V
+HOOK	net/minecraft/client/Minecraft	Ab()V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.D(Z)V
+HOOK	net/minecraft/client/Minecraft	Ab()V	183	com/alan/clients/util/font/impl/minecraft/FontRenderer.<init>(Lnet/minecraft/client/settings/GameSettings;Lnet/minecraft/util/ResourceLocation;Lnet/minecraft/client/renderer/texture/TextureManager;Z)V
+HOOK	net/minecraft/client/Minecraft	Ab()V	183	com/alan/clients/ui/menu/impl/intro/IntroSequence.<init>()V
+HOOK	net/minecraft/client/Minecraft	Ab()V	183	com/alan/clients/ui/menu/impl/intro/IntroSequence.<init>()V
+HOOK	net/minecraft/client/Minecraft	Ab()V	178	com/alan/clients/Client.aLcom/alan/clients/Client;
+HOOK	net/minecraft/client/Minecraft	Ab()V	182	com/alan/clients/Client.init()V
+HOOK	net/minecraft/client/Minecraft	Ad()V	178	com/alan/clients/Client.bLjava/lang/String;
+HOOK	net/minecraft/client/Minecraft	displayCrashReport(Lnet/minecraft/crash/CrashReport;)V	178	com/alan/clients/Client.aLcom/alan/clients/Client;
+HOOK	net/minecraft/client/Minecraft	displayCrashReport(Lnet/minecraft/crash/CrashReport;)V	182	com/alan/clients/Client.b()V
+HOOK	net/minecraft/client/Minecraft	drawSplashScreen(Lnet/minecraft/client/renderer/texture/TextureManager;)V	184	com/alan/clients/util/render/RenderUtil.color(Ljava/awt/Color;)V
+HOOK	net/minecraft/client/Minecraft	drawSplashScreen(Lnet/minecraft/client/renderer/texture/TextureManager;)V	184	com/alan/clients/util/render/RenderUtil.d(DDDDLjava/awt/Color;)V
+HOOK	net/minecraft/client/Minecraft	drawSplashScreen(Lnet/minecraft/client/renderer/texture/TextureManager;)V	184	com/alan/clients/util/render/RenderUtil.image(Lnet/minecraft/util/ResourceLocation;DDDD)V
+HOOK	net/minecraft/client/Minecraft	displayGuiScreen(Lnet/minecraft/client/gui/GuiScreen;)V	183	com/alan/clients/ui/menu/impl/main/MainMenu.<init>()V
+HOOK	net/minecraft/client/Minecraft	shutdownMinecraftApplet()V	178	com/alan/clients/Client.aLcom/alan/clients/Client;
+HOOK	net/minecraft/client/Minecraft	shutdownMinecraftApplet()V	182	com/alan/clients/Client.b()V
+HOOK	net/minecraft/client/Minecraft	Ao()V	183	com/alan/clients/newevent/impl/other/TickEvent.<init>()V
+HOOK	net/minecraft/client/Minecraft	Ao()V	178	com/alan/clients/Client.aLcom/alan/clients/Client;
+HOOK	net/minecraft/client/Minecraft	Ao()V	182	com/alan/clients/Client.e()Lcom/alan/clients/newevent/bus/impl/EventBus;
+HOOK	net/minecraft/client/Minecraft	Ao()V	182	com/alan/clients/newevent/bus/impl/EventBus.d(Ljava/lang/Object;)V
+HOOK	net/minecraft/client/Minecraft	Ao()V	182	com/alan/clients/newevent/impl/other/TickEvent.isCancelled()Z
+HOOK	net/minecraft/client/Minecraft	Ao()V	182	rip/vantage/commons/util/time/StopWatch.T(J)Z
+HOOK	net/minecraft/client/Minecraft	Ao()V	182	rip/vantage/commons/util/time/StopWatch.aX()V
+HOOK	net/minecraft/client/Minecraft	Ao()V	178	com/alan/clients/Client.aLcom/alan/clients/Client;
+HOOK	net/minecraft/client/Minecraft	Ao()V	182	com/alan/clients/Client.e()Lcom/alan/clients/newevent/bus/impl/EventBus;
+HOOK	net/minecraft/client/Minecraft	Ao()V	183	com/alan/clients/newevent/impl/other/GameEvent.<init>()V
+HOOK	net/minecraft/client/Minecraft	Ao()V	182	com/alan/clients/newevent/bus/impl/EventBus.d(Ljava/lang/Object;)V
+HOOK	net/minecraft/client/Minecraft	displayDebugInfo(J)V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.b(Ljava/lang/String;DDI)I
+HOOK	net/minecraft/client/Minecraft	displayDebugInfo(J)V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.getStringWidth(Ljava/lang/String;)I
+HOOK	net/minecraft/client/Minecraft	displayDebugInfo(J)V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.b(Ljava/lang/String;DDI)I
+HOOK	net/minecraft/client/Minecraft	displayDebugInfo(J)V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.b(Ljava/lang/String;DDI)I
+HOOK	net/minecraft/client/Minecraft	displayDebugInfo(J)V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.getStringWidth(Ljava/lang/String;)I
+HOOK	net/minecraft/client/Minecraft	displayDebugInfo(J)V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.b(Ljava/lang/String;DDI)I
+HOOK	net/minecraft/client/Minecraft	displayDebugInfo(J)V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.getStringWidth(Ljava/lang/String;)I
+HOOK	net/minecraft/client/Minecraft	displayDebugInfo(J)V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.b(Ljava/lang/String;DDI)I
+HOOK	net/minecraft/client/Minecraft	Au()V	178	com/alan/clients/Client.aLcom/alan/clients/Client;
+HOOK	net/minecraft/client/Minecraft	Au()V	182	com/alan/clients/Client.b()V
+HOOK	net/minecraft/client/Minecraft	sendClickBlockToController(Z)V	178	com/alan/clients/Client.aLcom/alan/clients/Client;
+HOOK	net/minecraft/client/Minecraft	sendClickBlockToController(Z)V	182	com/alan/clients/Client.e()Lcom/alan/clients/newevent/bus/impl/EventBus;
+HOOK	net/minecraft/client/Minecraft	sendClickBlockToController(Z)V	183	com/alan/clients/newevent/impl/input/KeepBreakingEvent.<init>()V
+HOOK	net/minecraft/client/Minecraft	sendClickBlockToController(Z)V	182	com/alan/clients/newevent/bus/impl/EventBus.d(Ljava/lang/Object;)V
+HOOK	net/minecraft/client/Minecraft	d(ZZ)V	183	com/alan/clients/newevent/impl/input/ClickEvent.<init>()V
+HOOK	net/minecraft/client/Minecraft	d(ZZ)V	178	com/alan/clients/Client.aLcom/alan/clients/Client;
+HOOK	net/minecraft/client/Minecraft	d(ZZ)V	182	com/alan/clients/Client.e()Lcom/alan/clients/newevent/bus/impl/EventBus;
+HOOK	net/minecraft/client/Minecraft	d(ZZ)V	182	com/alan/clients/newevent/bus/impl/EventBus.d(Ljava/lang/Object;)V
+HOOK	net/minecraft/client/Minecraft	d(ZZ)V	182	com/alan/clients/newevent/impl/input/ClickEvent.isCancelled()Z
+HOOK	net/minecraft/client/Minecraft	d(ZZ)V	183	com/alan/clients/newevent/impl/other/AttackEvent.<init>(Lnet/minecraft/entity/EntityLivingBase;)V
+HOOK	net/minecraft/client/Minecraft	d(ZZ)V	178	com/alan/clients/Client.aLcom/alan/clients/Client;
+HOOK	net/minecraft/client/Minecraft	d(ZZ)V	182	com/alan/clients/Client.e()Lcom/alan/clients/newevent/bus/impl/EventBus;
+HOOK	net/minecraft/client/Minecraft	d(ZZ)V	182	com/alan/clients/newevent/bus/impl/EventBus.d(Ljava/lang/Object;)V
+HOOK	net/minecraft/client/Minecraft	d(ZZ)V	182	com/alan/clients/newevent/impl/other/AttackEvent.isCancelled()Z
+HOOK	net/minecraft/client/Minecraft	d(ZZ)V	184	de/florianmichael/vialoadingbase/ViaLoadingBase.getInstance()Lde/florianmichael/vialoadingbase/ViaLoadingBase;
+HOOK	net/minecraft/client/Minecraft	d(ZZ)V	182	de/florianmichael/vialoadingbase/ViaLoadingBase.getTargetVersion()Lcom/viaversion/viaversion/api/protocol/version/ProtocolVersion;
+HOOK	net/minecraft/client/Minecraft	d(ZZ)V	184	de/florianmichael/viamcp/fixes/AttackOrder.sendConditionalSwing(Lnet/minecraft/util/MovingObjectPosition;)V
+HOOK	net/minecraft/client/Minecraft	d(ZZ)V	184	de/florianmichael/viamcp/fixes/AttackOrder.sendFixedAttack(Lnet/minecraft/entity/player/EntityPlayer;Lnet/minecraft/entity/Entity;)V
+HOOK	net/minecraft/client/Minecraft	d(ZZ)V	184	de/florianmichael/vialoadingbase/ViaLoadingBase.getInstance()Lde/florianmichael/vialoadingbase/ViaLoadingBase;
+HOOK	net/minecraft/client/Minecraft	d(ZZ)V	182	de/florianmichael/vialoadingbase/ViaLoadingBase.getTargetVersion()Lcom/viaversion/viaversion/api/protocol/version/ProtocolVersion;
+HOOK	net/minecraft/client/Minecraft	d(ZZ)V	184	de/florianmichael/vialoadingbase/ViaLoadingBase.getInstance()Lde/florianmichael/vialoadingbase/ViaLoadingBase;
+HOOK	net/minecraft/client/Minecraft	d(ZZ)V	182	de/florianmichael/vialoadingbase/ViaLoadingBase.getTargetVersion()Lcom/viaversion/viaversion/api/protocol/version/ProtocolVersion;
+HOOK	net/minecraft/client/Minecraft	d(ZZ)V	184	de/florianmichael/vialoadingbase/ViaLoadingBase.getInstance()Lde/florianmichael/vialoadingbase/ViaLoadingBase;
+HOOK	net/minecraft/client/Minecraft	d(ZZ)V	182	de/florianmichael/vialoadingbase/ViaLoadingBase.getTargetVersion()Lcom/viaversion/viaversion/api/protocol/version/ProtocolVersion;
+HOOK	net/minecraft/client/Minecraft	d(ZZ)V	184	de/florianmichael/viamcp/fixes/AttackOrder.sendConditionalSwing(Lnet/minecraft/util/MovingObjectPosition;)V
+HOOK	net/minecraft/client/Minecraft	Az()V	183	com/alan/clients/newevent/impl/input/RightClickEvent.<init>()V
+HOOK	net/minecraft/client/Minecraft	Az()V	178	com/alan/clients/Client.aLcom/alan/clients/Client;
+HOOK	net/minecraft/client/Minecraft	Az()V	182	com/alan/clients/Client.e()Lcom/alan/clients/newevent/bus/impl/EventBus;
+HOOK	net/minecraft/client/Minecraft	Az()V	182	com/alan/clients/newevent/bus/impl/EventBus.d(Ljava/lang/Object;)V
+HOOK	net/minecraft/client/Minecraft	Az()V	182	com/alan/clients/newevent/impl/input/RightClickEvent.isCancelled()Z
+HOOK	net/minecraft/client/Minecraft	Az()V	178	com/alan/clients/Client.aLcom/alan/clients/Client;
+HOOK	net/minecraft/client/Minecraft	Az()V	182	com/alan/clients/Client.h()Lcom/alan/clients/component/ComponentManager;
+HOOK	net/minecraft/client/Minecraft	Az()V	182	com/alan/clients/component/ComponentManager.b(Ljava/lang/Class;)Lcom/alan/clients/component/Component;
+HOOK	net/minecraft/client/Minecraft	Az()V	184	com/alan/clients/component/impl/player/SlotComponent.getItemStack()Lnet/minecraft/item/ItemStack;
+HOOK	net/minecraft/client/Minecraft	Az()V	178	com/alan/clients/Client.aLcom/alan/clients/Client;
+HOOK	net/minecraft/client/Minecraft	Az()V	182	com/alan/clients/Client.h()Lcom/alan/clients/component/ComponentManager;
+HOOK	net/minecraft/client/Minecraft	Az()V	182	com/alan/clients/component/ComponentManager.b(Ljava/lang/Class;)Lcom/alan/clients/component/Component;
+HOOK	net/minecraft/client/Minecraft	Az()V	184	com/alan/clients/component/impl/player/SlotComponent.bQ()I
+HOOK	net/minecraft/client/Minecraft	Az()V	178	com/alan/clients/Client.aLcom/alan/clients/Client;
+HOOK	net/minecraft/client/Minecraft	Az()V	182	com/alan/clients/Client.h()Lcom/alan/clients/component/ComponentManager;
+HOOK	net/minecraft/client/Minecraft	Az()V	182	com/alan/clients/component/ComponentManager.b(Ljava/lang/Class;)Lcom/alan/clients/component/Component;
+HOOK	net/minecraft/client/Minecraft	Az()V	184	com/alan/clients/component/impl/player/SlotComponent.getItemStack()Lnet/minecraft/item/ItemStack;
+HOOK	net/minecraft/client/Minecraft	updateFramebufferSize()V	178	com/alan/clients/Client.aLcom/alan/clients/Client;
+HOOK	net/minecraft/client/Minecraft	updateFramebufferSize()V	182	com/alan/clients/Client.e()Lcom/alan/clients/newevent/bus/impl/EventBus;
+HOOK	net/minecraft/client/Minecraft	updateFramebufferSize()V	183	com/alan/clients/newevent/impl/render/FramebufferResizeEvent.<init>(II)V
+HOOK	net/minecraft/client/Minecraft	updateFramebufferSize()V	182	com/alan/clients/newevent/bus/impl/EventBus.d(Ljava/lang/Object;)V
+HOOK	net/minecraft/client/Minecraft	AD()V	178	de/florianmichael/viamcp/ViaMCP.INSTANCELde/florianmichael/viamcp/ViaMCP;
+HOOK	net/minecraft/client/Minecraft	AD()V	178	de/florianmichael/viamcp/ViaMCP.INSTANCELde/florianmichael/viamcp/ViaMCP;
+HOOK	net/minecraft/client/Minecraft	AD()V	180	de/florianmichael/viamcp/ViaMCP.userLcom/viaversion/viaversion/api/connection/UserConnection;
+HOOK	net/minecraft/client/Minecraft	AD()V	178	de/florianmichael/viamcp/ViaMCP.INSTANCELde/florianmichael/viamcp/ViaMCP;
+HOOK	net/minecraft/client/Minecraft	AD()V	180	de/florianmichael/viamcp/ViaMCP.userLcom/viaversion/viaversion/api/connection/UserConnection;
+HOOK	net/minecraft/client/Minecraft	AD()V	178	de/florianmichael/viamcp/ViaMCP.INSTANCELde/florianmichael/viamcp/ViaMCP;
+HOOK	net/minecraft/client/Minecraft	AD()V	180	de/florianmichael/viamcp/ViaMCP.userLcom/viaversion/viaversion/api/connection/UserConnection;
+HOOK	net/minecraft/client/Minecraft	AD()V	178	de/florianmichael/viamcp/ViaMCP.INSTANCELde/florianmichael/viamcp/ViaMCP;
+HOOK	net/minecraft/client/Minecraft	AD()V	181	de/florianmichael/viamcp/ViaMCP.userLcom/viaversion/viaversion/api/connection/UserConnection;
+HOOK	net/minecraft/client/Minecraft	AD()V	178	de/florianmichael/viamcp/ViaMCP.INSTANCELde/florianmichael/viamcp/ViaMCP;
+HOOK	net/minecraft/client/Minecraft	AD()V	181	de/florianmichael/viamcp/ViaMCP.userLcom/viaversion/viaversion/api/connection/UserConnection;
+HOOK	net/minecraft/client/Minecraft	AD()V	178	de/florianmichael/viamcp/ViaMCP.INSTANCELde/florianmichael/viamcp/ViaMCP;
+HOOK	net/minecraft/client/Minecraft	AD()V	181	de/florianmichael/viamcp/ViaMCP.userLcom/viaversion/viaversion/api/connection/UserConnection;
+HOOK	net/minecraft/client/Minecraft	AD()V	184	de/florianmichael/vialoadingbase/ViaLoadingBase.getInstance()Lde/florianmichael/vialoadingbase/ViaLoadingBase;
+HOOK	net/minecraft/client/Minecraft	AD()V	182	de/florianmichael/vialoadingbase/ViaLoadingBase.getTargetVersion()Lcom/viaversion/viaversion/api/protocol/version/ProtocolVersion;
+HOOK	net/minecraft/client/Minecraft	AD()V	183	com/alan/clients/newevent/impl/input/KeyboardInputEvent.<init>(ICLnet/minecraft/client/gui/GuiScreen;)V
+HOOK	net/minecraft/client/Minecraft	AD()V	178	com/alan/clients/Client.aLcom/alan/clients/Client;
+HOOK	net/minecraft/client/Minecraft	AD()V	182	com/alan/clients/Client.e()Lcom/alan/clients/newevent/bus/impl/EventBus;
+HOOK	net/minecraft/client/Minecraft	AD()V	182	com/alan/clients/newevent/bus/impl/EventBus.d(Ljava/lang/Object;)V
+HOOK	net/minecraft/client/Minecraft	AD()V	182	com/alan/clients/newevent/impl/input/KeyboardInputEvent.isCancelled()Z
+HOOK	net/minecraft/client/Minecraft	AD()V	178	com/alan/clients/Client.aLcom/alan/clients/Client;
+HOOK	net/minecraft/client/Minecraft	AD()V	182	com/alan/clients/Client.g()Lcom/alan/clients/module/api/manager/ModuleManager;
+HOOK	net/minecraft/client/Minecraft	AD()V	182	com/alan/clients/module/api/manager/ModuleManager.c(Ljava/lang/Class;)Lcom/alan/clients/module/Module;
+HOOK	net/minecraft/client/Minecraft	AD()V	182	com/alan/clients/module/impl/render/FreeLook.isEnabled()Z
+HOOK	net/minecraft/client/Minecraft	AD()V	184	com/alan/clients/util/chat/ChatUtil.b(Ljava/lang/Object;[Ljava/lang/Object;)V
+HOOK	net/minecraft/client/Minecraft	AD()V	184	de/florianmichael/vialoadingbase/ViaLoadingBase.getInstance()Lde/florianmichael/vialoadingbase/ViaLoadingBase;
+HOOK	net/minecraft/client/Minecraft	AD()V	182	de/florianmichael/vialoadingbase/ViaLoadingBase.getTargetVersion()Lcom/viaversion/viaversion/api/protocol/version/ProtocolVersion;
+HOOK	net/minecraft/client/Minecraft	launchIntegratedServer(Ljava/lang/String;Ljava/lang/String;Lnet/minecraft/world/WorldSettings;)V	184	rip/vantage/network/core/VantageNetwork.aKB()Lrip/vantage/network/core/VantageNetwork;
+HOOK	net/minecraft/client/Minecraft	launchIntegratedServer(Ljava/lang/String;Ljava/lang/String;Lnet/minecraft/world/WorldSettings;)V	182	rip/vantage/network/core/VantageNetwork.aKK()Lrip/vantage/network/handler/BackendWebSocket;
+HOOK	net/minecraft/client/Minecraft	launchIntegratedServer(Ljava/lang/String;Ljava/lang/String;Lnet/minecraft/world/WorldSettings;)V	183	rip/vantage/commons/packet/impl/client/community/C2SPacketServerState.<init>(Ljava/lang/String;)V
+HOOK	net/minecraft/client/Minecraft	launchIntegratedServer(Ljava/lang/String;Ljava/lang/String;Lnet/minecraft/world/WorldSettings;)V	182	rip/vantage/commons/packet/impl/client/community/C2SPacketServerState.aJk()Ljava/lang/String;
+HOOK	net/minecraft/client/Minecraft	launchIntegratedServer(Ljava/lang/String;Ljava/lang/String;Lnet/minecraft/world/WorldSettings;)V	182	rip/vantage/network/handler/BackendWebSocket.sendMessage(Ljava/lang/String;)V
+HOOK	net/minecraft/client/Minecraft	By()V	184	rip/vantage/network/core/VantageNetwork.aKB()Lrip/vantage/network/core/VantageNetwork;
+HOOK	net/minecraft/client/Minecraft	By()V	182	rip/vantage/network/core/VantageNetwork.aKK()Lrip/vantage/network/handler/BackendWebSocket;
+HOOK	net/minecraft/client/Minecraft	By()V	183	rip/vantage/commons/packet/impl/client/community/C2SPacketServerState.<init>(Ljava/lang/String;)V
+HOOK	net/minecraft/client/Minecraft	By()V	182	rip/vantage/commons/packet/impl/client/community/C2SPacketServerState.aJk()Ljava/lang/String;
+HOOK	net/minecraft/client/Minecraft	By()V	182	rip/vantage/network/handler/BackendWebSocket.sendMessage(Ljava/lang/String;)V
+HOOK	net/minecraft/client/Minecraft	By()V	183	com/alan/clients/ui/menu/impl/main/MainMenu.<init>()V
+HOOK	net/minecraft/client/Minecraft	By()V	183	com/alan/clients/ui/menu/impl/main/MainMenu.<init>()V
+HOOK	net/minecraft/client/entity/AbstractClientPlayer	getLook(F)Lnet/minecraft/util/Vec3;	183	com/alan/clients/util/vector/Vector2f.<init>(FF)V
+HOOK	net/minecraft/client/entity/AbstractClientPlayer	getLook(F)Lnet/minecraft/util/Vec3;	183	com/alan/clients/newevent/impl/render/LookEvent.<init>(Lcom/alan/clients/util/vector/Vector2f;)V
+HOOK	net/minecraft/client/entity/AbstractClientPlayer	getLook(F)Lnet/minecraft/util/Vec3;	178	com/alan/clients/Client.aLcom/alan/clients/Client;
+HOOK	net/minecraft/client/entity/AbstractClientPlayer	getLook(F)Lnet/minecraft/util/Vec3;	182	com/alan/clients/Client.e()Lcom/alan/clients/newevent/bus/impl/EventBus;
+HOOK	net/minecraft/client/entity/AbstractClientPlayer	getLook(F)Lnet/minecraft/util/Vec3;	182	com/alan/clients/newevent/bus/impl/EventBus.d(Ljava/lang/Object;)V
+HOOK	net/minecraft/client/entity/AbstractClientPlayer	getLook(F)Lnet/minecraft/util/Vec3;	182	com/alan/clients/newevent/impl/render/LookEvent.dy()Lcom/alan/clients/util/vector/Vector2f;
+HOOK	net/minecraft/client/entity/AbstractClientPlayer	getLook(F)Lnet/minecraft/util/Vec3;	180	com/alan/clients/util/vector/Vector2f.xF
+HOOK	net/minecraft/client/entity/AbstractClientPlayer	getLook(F)Lnet/minecraft/util/Vec3;	182	com/alan/clients/newevent/impl/render/LookEvent.dy()Lcom/alan/clients/util/vector/Vector2f;
+HOOK	net/minecraft/client/entity/AbstractClientPlayer	getLook(F)Lnet/minecraft/util/Vec3;	180	com/alan/clients/util/vector/Vector2f.yF
+INTERFACE	net/minecraft/client/entity/EntityPlayerSP	com/alan/clients/util/interfaces/InstanceAccess
+HOOK	net/minecraft/client/entity/EntityPlayerSP	onUpdate()V	178	com/alan/clients/Client.aLcom/alan/clients/Client;
+HOOK	net/minecraft/client/entity/EntityPlayerSP	onUpdate()V	182	com/alan/clients/Client.e()Lcom/alan/clients/newevent/bus/impl/EventBus;
+HOOK	net/minecraft/client/entity/EntityPlayerSP	onUpdate()V	183	com/alan/clients/newevent/impl/motion/PreUpdateEvent.<init>()V
+HOOK	net/minecraft/client/entity/EntityPlayerSP	onUpdate()V	182	com/alan/clients/newevent/bus/impl/EventBus.d(Ljava/lang/Object;)V
+HOOK	net/minecraft/client/entity/EntityPlayerSP	onUpdate()V	184	de/florianmichael/vialoadingbase/ViaLoadingBase.getInstance()Lde/florianmichael/vialoadingbase/ViaLoadingBase;
+HOOK	net/minecraft/client/entity/EntityPlayerSP	onUpdate()V	182	de/florianmichael/vialoadingbase/ViaLoadingBase.getTargetVersion()Lcom/viaversion/viaversion/api/protocol/version/ProtocolVersion;
+HOOK	net/minecraft/client/entity/EntityPlayerSP	onUpdate()V	178	com/alan/clients/Client.aLcom/alan/clients/Client;
+HOOK	net/minecraft/client/entity/EntityPlayerSP	onUpdate()V	182	com/alan/clients/Client.e()Lcom/alan/clients/newevent/bus/impl/EventBus;
+HOOK	net/minecraft/client/entity/EntityPlayerSP	onUpdate()V	183	com/alan/clients/newevent/impl/motion/PostMotionEvent.<init>()V
+HOOK	net/minecraft/client/entity/EntityPlayerSP	onUpdate()V	182	com/alan/clients/newevent/bus/impl/EventBus.d(Ljava/lang/Object;)V
+HOOK	net/minecraft/client/entity/EntityPlayerSP	onUpdateWalkingPlayer()V	183	com/alan/clients/newevent/impl/motion/PreMotionEvent.<init>(DDDFFZZ)V
+HOOK	net/minecraft/client/entity/EntityPlayerSP	onUpdateWalkingPlayer()V	178	com/alan/clients/Client.aLcom/alan/clients/Client;
+HOOK	net/minecraft/client/entity/EntityPlayerSP	onUpdateWalkingPlayer()V	182	com/alan/clients/Client.e()Lcom/alan/clients/newevent/bus/impl/EventBus;
+HOOK	net/minecraft/client/entity/EntityPlayerSP	onUpdateWalkingPlayer()V	182	com/alan/clients/newevent/bus/impl/EventBus.d(Ljava/lang/Object;)V
+HOOK	net/minecraft/client/entity/EntityPlayerSP	onUpdateWalkingPlayer()V	182	com/alan/clients/newevent/impl/motion/PreMotionEvent.isSprinting()Z
+HOOK	net/minecraft/client/entity/EntityPlayerSP	onUpdateWalkingPlayer()V	182	com/alan/clients/newevent/impl/motion/PreMotionEvent.isCancelled()Z
+HOOK	net/minecraft/client/entity/EntityPlayerSP	onUpdateWalkingPlayer()V	182	com/alan/clients/newevent/impl/motion/PreMotionEvent.getPosX()D
+HOOK	net/minecraft/client/entity/EntityPlayerSP	onUpdateWalkingPlayer()V	182	com/alan/clients/newevent/impl/motion/PreMotionEvent.getPosY()D
+HOOK	net/minecraft/client/entity/EntityPlayerSP	onUpdateWalkingPlayer()V	182	com/alan/clients/newevent/impl/motion/PreMotionEvent.getPosZ()D
+HOOK	net/minecraft/client/entity/EntityPlayerSP	onUpdateWalkingPlayer()V	182	com/alan/clients/newevent/impl/motion/PreMotionEvent.getYaw()F
+HOOK	net/minecraft/client/entity/EntityPlayerSP	onUpdateWalkingPlayer()V	182	com/alan/clients/newevent/impl/motion/PreMotionEvent.getPitch()F
+HOOK	net/minecraft/client/entity/EntityPlayerSP	onUpdateWalkingPlayer()V	184	de/florianmichael/vialoadingbase/ViaLoadingBase.getInstance()Lde/florianmichael/vialoadingbase/ViaLoadingBase;
+HOOK	net/minecraft/client/entity/EntityPlayerSP	onUpdateWalkingPlayer()V	182	de/florianmichael/vialoadingbase/ViaLoadingBase.getTargetVersion()Lcom/viaversion/viaversion/api/protocol/version/ProtocolVersion;
+HOOK	net/minecraft/client/entity/EntityPlayerSP	onUpdateWalkingPlayer()V	184	de/florianmichael/vialoadingbase/ViaLoadingBase.getInstance()Lde/florianmichael/vialoadingbase/ViaLoadingBase;
+HOOK	net/minecraft/client/entity/EntityPlayerSP	onUpdateWalkingPlayer()V	182	de/florianmichael/vialoadingbase/ViaLoadingBase.getTargetVersion()Lcom/viaversion/viaversion/api/protocol/version/ProtocolVersion;
+HOOK	net/minecraft/client/entity/EntityPlayerSP	onUpdateWalkingPlayer()V	184	de/florianmichael/vialoadingbase/ViaLoadingBase.getInstance()Lde/florianmichael/vialoadingbase/ViaLoadingBase;
+HOOK	net/minecraft/client/entity/EntityPlayerSP	onUpdateWalkingPlayer()V	182	de/florianmichael/vialoadingbase/ViaLoadingBase.getTargetVersion()Lcom/viaversion/viaversion/api/protocol/version/ProtocolVersion;
+HOOK	net/minecraft/client/entity/EntityPlayerSP	onUpdateWalkingPlayer()V	182	com/alan/clients/newevent/impl/motion/PreMotionEvent.getPosX()D
+HOOK	net/minecraft/client/entity/EntityPlayerSP	onUpdateWalkingPlayer()V	182	com/alan/clients/newevent/impl/motion/PreMotionEvent.getPosY()D
+HOOK	net/minecraft/client/entity/EntityPlayerSP	onUpdateWalkingPlayer()V	182	com/alan/clients/newevent/impl/motion/PreMotionEvent.getPosZ()D
+HOOK	net/minecraft/client/entity/EntityPlayerSP	onUpdateWalkingPlayer()V	182	com/alan/clients/newevent/impl/motion/PreMotionEvent.getYaw()F
+HOOK	net/minecraft/client/entity/EntityPlayerSP	onUpdateWalkingPlayer()V	182	com/alan/clients/newevent/impl/motion/PreMotionEvent.getPitch()F
+HOOK	net/minecraft/client/entity/EntityPlayerSP	onUpdateWalkingPlayer()V	182	com/alan/clients/newevent/impl/motion/PreMotionEvent.isOnGround()Z
+HOOK	net/minecraft/client/entity/EntityPlayerSP	onUpdateWalkingPlayer()V	182	com/alan/clients/newevent/impl/motion/PreMotionEvent.getPosX()D
+HOOK	net/minecraft/client/entity/EntityPlayerSP	onUpdateWalkingPlayer()V	182	com/alan/clients/newevent/impl/motion/PreMotionEvent.getPosY()D
+HOOK	net/minecraft/client/entity/EntityPlayerSP	onUpdateWalkingPlayer()V	182	com/alan/clients/newevent/impl/motion/PreMotionEvent.getPosZ()D
+HOOK	net/minecraft/client/entity/EntityPlayerSP	onUpdateWalkingPlayer()V	182	com/alan/clients/newevent/impl/motion/PreMotionEvent.isOnGround()Z
+HOOK	net/minecraft/client/entity/EntityPlayerSP	onUpdateWalkingPlayer()V	182	com/alan/clients/newevent/impl/motion/PreMotionEvent.getYaw()F
+HOOK	net/minecraft/client/entity/EntityPlayerSP	onUpdateWalkingPlayer()V	182	com/alan/clients/newevent/impl/motion/PreMotionEvent.getPitch()F
+HOOK	net/minecraft/client/entity/EntityPlayerSP	onUpdateWalkingPlayer()V	182	com/alan/clients/newevent/impl/motion/PreMotionEvent.isOnGround()Z
+HOOK	net/minecraft/client/entity/EntityPlayerSP	onUpdateWalkingPlayer()V	182	com/alan/clients/newevent/impl/motion/PreMotionEvent.isOnGround()Z
+HOOK	net/minecraft/client/entity/EntityPlayerSP	onUpdateWalkingPlayer()V	184	de/florianmichael/vialoadingbase/ViaLoadingBase.getInstance()Lde/florianmichael/vialoadingbase/ViaLoadingBase;
+HOOK	net/minecraft/client/entity/EntityPlayerSP	onUpdateWalkingPlayer()V	182	de/florianmichael/vialoadingbase/ViaLoadingBase.getTargetVersion()Lcom/viaversion/viaversion/api/protocol/version/ProtocolVersion;
+HOOK	net/minecraft/client/entity/EntityPlayerSP	onUpdateWalkingPlayer()V	182	com/alan/clients/newevent/impl/motion/PreMotionEvent.getPosX()D
+HOOK	net/minecraft/client/entity/EntityPlayerSP	onUpdateWalkingPlayer()V	182	com/alan/clients/newevent/impl/motion/PreMotionEvent.getPosY()D
+HOOK	net/minecraft/client/entity/EntityPlayerSP	onUpdateWalkingPlayer()V	182	com/alan/clients/newevent/impl/motion/PreMotionEvent.getPosZ()D
+HOOK	net/minecraft/client/entity/EntityPlayerSP	onUpdateWalkingPlayer()V	182	com/alan/clients/newevent/impl/motion/PreMotionEvent.getYaw()F
+HOOK	net/minecraft/client/entity/EntityPlayerSP	onUpdateWalkingPlayer()V	182	com/alan/clients/newevent/impl/motion/PreMotionEvent.getPitch()F
+HOOK	net/minecraft/client/entity/EntityPlayerSP	onUpdateWalkingPlayer()V	182	com/alan/clients/newevent/impl/motion/PreMotionEvent.isOnGround()Z
+HOOK	net/minecraft/client/entity/EntityPlayerSP	sendChatMessage(Ljava/lang/String;)V	183	com/alan/clients/newevent/impl/input/ChatInputEvent.<init>(Ljava/lang/String;)V
+HOOK	net/minecraft/client/entity/EntityPlayerSP	sendChatMessage(Ljava/lang/String;)V	178	com/alan/clients/Client.aLcom/alan/clients/Client;
+HOOK	net/minecraft/client/entity/EntityPlayerSP	sendChatMessage(Ljava/lang/String;)V	182	com/alan/clients/Client.e()Lcom/alan/clients/newevent/bus/impl/EventBus;
+HOOK	net/minecraft/client/entity/EntityPlayerSP	sendChatMessage(Ljava/lang/String;)V	182	com/alan/clients/newevent/bus/impl/EventBus.d(Ljava/lang/Object;)V
+HOOK	net/minecraft/client/entity/EntityPlayerSP	sendChatMessage(Ljava/lang/String;)V	182	com/alan/clients/newevent/impl/input/ChatInputEvent.isCancelled()Z
+HOOK	net/minecraft/client/entity/EntityPlayerSP	sendChatMessage(Ljava/lang/String;)V	182	com/alan/clients/newevent/impl/input/ChatInputEvent.getMessage()Ljava/lang/String;
+HOOK	net/minecraft/client/entity/EntityPlayerSP	pushOutOfBlocks(DDD)Z	183	com/alan/clients/newevent/impl/motion/PushOutOfBlockEvent.<init>()V
+HOOK	net/minecraft/client/entity/EntityPlayerSP	pushOutOfBlocks(DDD)Z	178	com/alan/clients/Client.aLcom/alan/clients/Client;
+HOOK	net/minecraft/client/entity/EntityPlayerSP	pushOutOfBlocks(DDD)Z	182	com/alan/clients/Client.e()Lcom/alan/clients/newevent/bus/impl/EventBus;
+HOOK	net/minecraft/client/entity/EntityPlayerSP	pushOutOfBlocks(DDD)Z	182	com/alan/clients/newevent/bus/impl/EventBus.d(Ljava/lang/Object;)V
+HOOK	net/minecraft/client/entity/EntityPlayerSP	pushOutOfBlocks(DDD)Z	182	com/alan/clients/newevent/impl/motion/PushOutOfBlockEvent.isCancelled()Z
+HOOK	net/minecraft/client/entity/EntityPlayerSP	onLivingUpdate()V	183	com/alan/clients/newevent/impl/motion/SlowDownEvent.<init>(FFZ)V
+HOOK	net/minecraft/client/entity/EntityPlayerSP	onLivingUpdate()V	178	com/alan/clients/Client.aLcom/alan/clients/Client;
+HOOK	net/minecraft/client/entity/EntityPlayerSP	onLivingUpdate()V	182	com/alan/clients/Client.e()Lcom/alan/clients/newevent/bus/impl/EventBus;
+HOOK	net/minecraft/client/entity/EntityPlayerSP	onLivingUpdate()V	182	com/alan/clients/newevent/bus/impl/EventBus.d(Ljava/lang/Object;)V
+HOOK	net/minecraft/client/entity/EntityPlayerSP	onLivingUpdate()V	182	com/alan/clients/newevent/impl/motion/SlowDownEvent.isCancelled()Z
+HOOK	net/minecraft/client/entity/EntityPlayerSP	onLivingUpdate()V	182	com/alan/clients/newevent/impl/motion/SlowDownEvent.db()Z
+HOOK	net/minecraft/client/entity/EntityPlayerSP	onLivingUpdate()V	182	com/alan/clients/newevent/impl/motion/SlowDownEvent.getStrafeMultiplier()F
+HOOK	net/minecraft/client/entity/EntityPlayerSP	onLivingUpdate()V	182	com/alan/clients/newevent/impl/motion/SlowDownEvent.getForwardMultiplier()F
+HOOK	net/minecraft/client/entity/EntityPlayerSP	onLivingUpdate()V	182	com/alan/clients/newevent/impl/motion/SlowDownEvent.db()Z
+HOOK	net/minecraft/client/entity/EntityPlayerSP	onLivingUpdate()V	182	com/alan/clients/newevent/impl/motion/SlowDownEvent.db()Z
+HOOK	net/minecraft/client/entity/EntityPlayerSP	onLivingUpdate()V	182	com/alan/clients/newevent/impl/motion/SlowDownEvent.isCancelled()Z
+HOOK	net/minecraft/client/entity/EntityPlayerSP	onLivingUpdate()V	184	de/florianmichael/vialoadingbase/ViaLoadingBase.getInstance()Lde/florianmichael/vialoadingbase/ViaLoadingBase;
+HOOK	net/minecraft/client/entity/EntityPlayerSP	onLivingUpdate()V	182	de/florianmichael/vialoadingbase/ViaLoadingBase.getTargetVersion()Lcom/viaversion/viaversion/api/protocol/version/ProtocolVersion;
+HOOK	net/minecraft/client/entity/EntityPlayerSP	onLivingUpdate()V	178	com/alan/clients/Client.aLcom/alan/clients/Client;
+HOOK	net/minecraft/client/entity/EntityPlayerSP	onLivingUpdate()V	182	com/alan/clients/Client.e()Lcom/alan/clients/newevent/bus/impl/EventBus;
+HOOK	net/minecraft/client/entity/EntityPlayerSP	onLivingUpdate()V	183	com/alan/clients/newevent/impl/motion/SprintEvent.<init>()V
+HOOK	net/minecraft/client/entity/EntityPlayerSP	onLivingUpdate()V	182	com/alan/clients/newevent/bus/impl/EventBus.d(Ljava/lang/Object;)V
+HOOK	net/minecraft/client/entity/EntityPlayerSP	getPreviousRotation()Lcom/alan/clients/util/vector/Vector2f;	183	com/alan/clients/util/vector/Vector2f.<init>(FF)V
+HOOK	net/minecraft/client/entity/EntityPlayerSP	moveEntity(DDD)V	183	com/alan/clients/newevent/impl/other/MoveEvent.<init>(DDD)V
+HOOK	net/minecraft/client/entity/EntityPlayerSP	moveEntity(DDD)V	178	com/alan/clients/Client.aLcom/alan/clients/Client;
+HOOK	net/minecraft/client/entity/EntityPlayerSP	moveEntity(DDD)V	182	com/alan/clients/Client.e()Lcom/alan/clients/newevent/bus/impl/EventBus;
+HOOK	net/minecraft/client/entity/EntityPlayerSP	moveEntity(DDD)V	182	com/alan/clients/newevent/bus/impl/EventBus.d(Ljava/lang/Object;)V
+HOOK	net/minecraft/client/entity/EntityPlayerSP	moveEntity(DDD)V	182	com/alan/clients/newevent/impl/other/MoveEvent.isCancelled()Z
+HOOK	net/minecraft/client/entity/EntityPlayerSP	moveEntity(DDD)V	182	com/alan/clients/newevent/impl/other/MoveEvent.getPosX()D
+HOOK	net/minecraft/client/entity/EntityPlayerSP	moveEntity(DDD)V	182	com/alan/clients/newevent/impl/other/MoveEvent.getPosY()D
+HOOK	net/minecraft/client/entity/EntityPlayerSP	moveEntity(DDD)V	182	com/alan/clients/newevent/impl/other/MoveEvent.getPosZ()D
+HOOK	net/minecraft/client/gui/ac	<init>(Lnet/minecraft/client/gui/GuiKeyBindingList;Ljava/lang/String;)V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.getStringWidth(Ljava/lang/String;)I
+HOOK	net/minecraft/client/gui/ac	drawEntry(IIIIIIIZ)V	178	com/alan/clients/util/font/impl/minecraft/FontRenderer.aHUI
+HOOK	net/minecraft/client/gui/ac	drawEntry(IIIIIIIZ)V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.a(Ljava/lang/String;DDI)I
+HOOK	net/minecraft/client/gui/ad	drawEntry(IIIIIIIZ)V	178	com/alan/clients/util/font/impl/minecraft/FontRenderer.aHUI
+HOOK	net/minecraft/client/gui/ad	drawEntry(IIIIIIIZ)V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.a(Ljava/lang/String;DDI)I
+HOOK	net/minecraft/client/gui/Gui	drawCenteredString(Lcom/alan/clients/util/font/impl/minecraft/FontRenderer;Ljava/lang/String;III)V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.getStringWidth(Ljava/lang/String;)I
+HOOK	net/minecraft/client/gui/Gui	drawCenteredString(Lcom/alan/clients/util/font/impl/minecraft/FontRenderer;Ljava/lang/String;III)V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.b(Ljava/lang/String;DDI)I
+HOOK	net/minecraft/client/gui/Gui	drawString(Lcom/alan/clients/util/font/impl/minecraft/FontRenderer;Ljava/lang/String;III)V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.b(Ljava/lang/String;DDI)I
+HOOK	net/minecraft/client/gui/GuiCommandBlock	drawScreen(IIF)V	178	com/alan/clients/util/font/impl/minecraft/FontRenderer.aHUI
+HOOK	net/minecraft/client/gui/GuiCommandBlock	drawScreen(IIF)V	178	com/alan/clients/util/font/impl/minecraft/FontRenderer.aHUI
+HOOK	net/minecraft/client/gui/GuiCommandBlock	drawScreen(IIF)V	178	com/alan/clients/util/font/impl/minecraft/FontRenderer.aHUI
+HOOK	net/minecraft/client/gui/GuiCommandBlock	drawScreen(IIF)V	178	com/alan/clients/util/font/impl/minecraft/FontRenderer.aHUI
+HOOK	net/minecraft/client/gui/GuiCommandBlock	drawScreen(IIF)V	178	com/alan/clients/util/font/impl/minecraft/FontRenderer.aHUI
+HOOK	net/minecraft/client/gui/GuiCommandBlock	drawScreen(IIF)V	178	com/alan/clients/util/font/impl/minecraft/FontRenderer.aHUI
+HOOK	net/minecraft/client/gui/GuiCreateFlatWorld$Details	drawSlot(IIIIII)V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.a(Ljava/lang/String;DDI)I
+HOOK	net/minecraft/client/gui/GuiCreateFlatWorld$Details	drawSlot(IIIIII)V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.getStringWidth(Ljava/lang/String;)I
+HOOK	net/minecraft/client/gui/GuiCreateFlatWorld$Details	drawSlot(IIIIII)V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.a(Ljava/lang/String;DDI)I
+HOOK	net/minecraft/client/gui/GuiCreateFlatWorld	drawScreen(IIF)V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.getStringWidth(Ljava/lang/String;)I
+HOOK	net/minecraft/client/gui/GuiCreateWorld	drawScreen(IIF)V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.a(Ljava/lang/String;IIII)V
+HOOK	net/minecraft/client/gui/GuiDisconnected	initGui()V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.listFormattedStringToWidth(Ljava/lang/String;I)Ljava/util/List;
+HOOK	net/minecraft/client/gui/GuiDisconnected	initGui()V	178	com/alan/clients/util/font/impl/minecraft/FontRenderer.aHUI
+HOOK	net/minecraft/client/gui/GuiDisconnected	initGui()V	178	com/alan/clients/util/font/impl/minecraft/FontRenderer.aHUI
+HOOK	net/minecraft/client/gui/GuiDisconnected	initGui()V	178	com/alan/clients/util/font/impl/minecraft/FontRenderer.aHUI
+HOOK	net/minecraft/client/gui/GuiDisconnected	initGui()V	178	com/alan/clients/util/font/impl/minecraft/FontRenderer.aHUI
+HOOK	net/minecraft/client/gui/GuiDisconnected	initGui()V	178	com/alan/clients/Client.aLcom/alan/clients/Client;
+HOOK	net/minecraft/client/gui/GuiDisconnected	initGui()V	182	com/alan/clients/Client.e()Lcom/alan/clients/newevent/bus/impl/EventBus;
+HOOK	net/minecraft/client/gui/GuiDisconnected	initGui()V	183	com/alan/clients/newevent/impl/other/ServerKickEvent.<init>(Ljava/util/List;)V
+HOOK	net/minecraft/client/gui/GuiDisconnected	initGui()V	182	com/alan/clients/newevent/bus/impl/EventBus.d(Ljava/lang/Object;)V
+HOOK	net/minecraft/client/gui/GuiDisconnected	actionPerformed(Lnet/minecraft/client/gui/GuiButton;)V	183	com/alan/clients/ui/menu/impl/main/MainMenu.<init>()V
+HOOK	net/minecraft/client/gui/GuiDisconnected	actionPerformed(Lnet/minecraft/client/gui/GuiButton;)V	178	com/alan/clients/component/impl/player/LastConnectionComponent.ipLjava/lang/String;
+HOOK	net/minecraft/client/gui/GuiDisconnected	drawScreen(IIF)V	178	com/alan/clients/util/font/impl/minecraft/FontRenderer.aHUI
+HOOK	net/minecraft/client/gui/GuiDisconnected	drawScreen(IIF)V	178	com/alan/clients/util/font/impl/minecraft/FontRenderer.aHUI
+HOOK	net/minecraft/client/gui/GuiDisconnected	drawScreen(IIF)V	178	com/alan/clients/util/font/impl/minecraft/FontRenderer.aHUI
+HOOK	net/minecraft/client/gui/GuiDisconnected	DY()V	184	com/alan/clients/util/account/UsernameGenerator.sx()[Ljava/lang/String;
+HOOK	net/minecraft/client/gui/GuiDisconnected	DY()V	183	com/alan/clients/util/account/impl/CrackedAccount.<init>(Ljava/lang/String;)V
+HOOK	net/minecraft/client/gui/GuiDisconnected	DY()V	182	com/alan/clients/util/account/impl/CrackedAccount.se()Z
+HOOK	net/minecraft/client/gui/GuiDisconnected	DZ()V	183	com/alan/clients/ui/menu/impl/main/MainMenu.<init>()V
+HOOK	net/minecraft/client/gui/GuiDisconnected	DZ()V	178	com/alan/clients/component/impl/player/LastConnectionComponent.ipLjava/lang/String;
+HOOK	net/minecraft/client/gui/GuiDisconnected	Ea()V	184	com/alan/clients/util/account/auth/SessionIdLogin.bj(Ljava/lang/String;)Lnet/minecraft/util/Session;
+HOOK	net/minecraft/client/gui/GuiDisconnected	Eb()V	183	com/alan/clients/ui/menu/impl/main/MainMenu.<init>()V
+HOOK	net/minecraft/client/gui/GuiDisconnected	Eb()V	178	com/alan/clients/component/impl/player/LastConnectionComponent.ipLjava/lang/String;
+HOOK	net/minecraft/client/gui/GuiDownloadTerrain	keyTyped(CI)V	183	com/alan/clients/ui/menu/impl/main/MainMenu.<init>()V
+HOOK	net/minecraft/client/gui/GuiDownloadTerrain	drawScreen(IIF)V	178	com/alan/clients/Client.bLjava/lang/String;
+HOOK	net/minecraft/client/gui/GuiEnchantment	drawGuiContainerForegroundLayer(II)V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.a(Ljava/lang/String;DDI)I
+HOOK	net/minecraft/client/gui/GuiEnchantment	drawGuiContainerForegroundLayer(II)V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.a(Ljava/lang/String;DDI)I
+HOOK	net/minecraft/client/gui/GuiEnchantment	drawGuiContainerBackgroundLayer(FII)V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.a(Ljava/lang/String;IIII)V
+HOOK	net/minecraft/client/gui/GuiEnchantment	drawGuiContainerBackgroundLayer(FII)V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.a(Ljava/lang/String;IIII)V
+HOOK	net/minecraft/client/gui/GuiEnchantment	drawGuiContainerBackgroundLayer(FII)V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.getStringWidth(Ljava/lang/String;)I
+HOOK	net/minecraft/client/gui/GuiEnchantment	drawGuiContainerBackgroundLayer(FII)V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.b(Ljava/lang/String;DDI)I
+HOOK	net/minecraft/client/gui/GuiFlatPresets$ListSlot	drawSlot(IIIIII)V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.a(Ljava/lang/String;DDI)I
+HOOK	net/minecraft/client/gui/GuiGameOver	actionPerformed(Lnet/minecraft/client/gui/GuiButton;)V	183	com/alan/clients/ui/menu/impl/main/MainMenu.<init>()V
+HOOK	net/minecraft/client/gui/GuiGameOver	confirmClicked(ZI)V	183	com/alan/clients/ui/menu/impl/main/MainMenu.<init>()V
+HOOK	net/minecraft/client/gui/GuiHopper	drawGuiContainerForegroundLayer(II)V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.a(Ljava/lang/String;DDI)I
+HOOK	net/minecraft/client/gui/GuiHopper	drawGuiContainerForegroundLayer(II)V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.a(Ljava/lang/String;DDI)I
+HOOK	net/minecraft/client/gui/GuiIngame	renderGameOverlay(F)V	178	com/alan/clients/Client.aLcom/alan/clients/Client;
+HOOK	net/minecraft/client/gui/GuiIngame	renderGameOverlay(F)V	178	com/alan/clients/Client.aLcom/alan/clients/Client;
+HOOK	net/minecraft/client/gui/GuiIngame	renderGameOverlay(F)V	182	com/alan/clients/Client.g()Lcom/alan/clients/module/api/manager/ModuleManager;
+HOOK	net/minecraft/client/gui/GuiIngame	renderGameOverlay(F)V	178	com/alan/clients/Client.aLcom/alan/clients/Client;
+HOOK	net/minecraft/client/gui/GuiIngame	renderGameOverlay(F)V	182	com/alan/clients/Client.g()Lcom/alan/clients/module/api/manager/ModuleManager;
+HOOK	net/minecraft/client/gui/GuiIngame	renderGameOverlay(F)V	182	com/alan/clients/module/api/manager/ModuleManager.c(Ljava/lang/Class;)Lcom/alan/clients/module/Module;
+HOOK	net/minecraft/client/gui/GuiIngame	renderGameOverlay(F)V	182	com/alan/clients/module/impl/render/BossBar.isEnabled()Z
+HOOK	net/minecraft/client/gui/GuiIngame	renderGameOverlay(F)V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.getStringWidth(Ljava/lang/String;)I
+HOOK	net/minecraft/client/gui/GuiIngame	renderGameOverlay(F)V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.b(Ljava/lang/String;DDIZ)I
+HOOK	net/minecraft/client/gui/GuiIngame	renderGameOverlay(F)V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.getStringWidth(Ljava/lang/String;)I
+HOOK	net/minecraft/client/gui/GuiIngame	renderGameOverlay(F)V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.b(Ljava/lang/String;DDIZ)I
+HOOK	net/minecraft/client/gui/GuiIngame	renderExpBar(Lnet/minecraft/client/gui/ScaledResolution;I)V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.getStringWidth(Ljava/lang/String;)I
+HOOK	net/minecraft/client/gui/GuiIngame	renderExpBar(Lnet/minecraft/client/gui/ScaledResolution;I)V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.a(Ljava/lang/String;DDI)I
+HOOK	net/minecraft/client/gui/GuiIngame	renderExpBar(Lnet/minecraft/client/gui/ScaledResolution;I)V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.a(Ljava/lang/String;DDI)I
+HOOK	net/minecraft/client/gui/GuiIngame	renderExpBar(Lnet/minecraft/client/gui/ScaledResolution;I)V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.a(Ljava/lang/String;DDI)I
+HOOK	net/minecraft/client/gui/GuiIngame	renderExpBar(Lnet/minecraft/client/gui/ScaledResolution;I)V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.a(Ljava/lang/String;DDI)I
+HOOK	net/minecraft/client/gui/GuiIngame	renderExpBar(Lnet/minecraft/client/gui/ScaledResolution;I)V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.a(Ljava/lang/String;DDI)I
+HOOK	net/minecraft/client/gui/GuiIngame	renderSelectedItem(Lnet/minecraft/client/gui/ScaledResolution;)V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.getStringWidth(Ljava/lang/String;)I
+HOOK	net/minecraft/client/gui/GuiIngame	renderSelectedItem(Lnet/minecraft/client/gui/ScaledResolution;)V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.b(Ljava/lang/String;DDI)I
+HOOK	net/minecraft/client/gui/GuiIngame	f(Lnet/minecraft/client/gui/ScaledResolution;)V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.getStringWidth(Ljava/lang/String;)I
+HOOK	net/minecraft/client/gui/GuiIngame	f(Lnet/minecraft/client/gui/ScaledResolution;)V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.b(Ljava/lang/String;DDI)I
+HOOK	net/minecraft/client/gui/GuiIngame	renderPlayerStats(Lnet/minecraft/client/gui/ScaledResolution;)V	178	com/alan/clients/Client.aLcom/alan/clients/Client;
+HOOK	net/minecraft/client/gui/GuiIngame	renderPlayerStats(Lnet/minecraft/client/gui/ScaledResolution;)V	182	com/alan/clients/Client.e()Lcom/alan/clients/newevent/bus/impl/EventBus;
+HOOK	net/minecraft/client/gui/GuiIngame	renderPlayerStats(Lnet/minecraft/client/gui/ScaledResolution;)V	183	com/alan/clients/newevent/impl/render/RenderHungerEvent.<init>(Lnet/minecraft/client/gui/ScaledResolution;)V
+HOOK	net/minecraft/client/gui/GuiIngame	renderPlayerStats(Lnet/minecraft/client/gui/ScaledResolution;)V	182	com/alan/clients/newevent/bus/impl/EventBus.d(Ljava/lang/Object;)V
+HOOK	net/minecraft/client/gui/GuiIngame	renderBossHealth()V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.getStringWidth(Ljava/lang/String;)I
+HOOK	net/minecraft/client/gui/GuiIngame	renderBossHealth()V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.b(Ljava/lang/String;DDI)I
+HOOK	net/minecraft/client/gui/GuiIngameMenu	actionPerformed(Lnet/minecraft/client/gui/GuiButton;)V	183	com/alan/clients/ui/menu/impl/main/MainMenu.<init>()V
+HOOK	net/minecraft/client/gui/GuiIngameMenu	actionPerformed(Lnet/minecraft/client/gui/GuiButton;)V	178	com/alan/clients/component/impl/player/LastConnectionComponent.ipLjava/lang/String;
+HOOK	net/minecraft/client/gui/GuiKeyBindingList	<init>(Lnet/minecraft/client/gui/GuiControls;Lnet/minecraft/client/Minecraft;)V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.getStringWidth(Ljava/lang/String;)I
+FIELD	net/minecraft/client/gui/GuiLabel	fontRenderer	Lcom/alan/clients/util/font/impl/minecraft/FontRenderer;
+HOOK	net/minecraft/client/gui/GuiLanguage$List	elementClicked(IZII)V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.C(Z)V
+HOOK	net/minecraft/client/gui/GuiLanguage$List	elementClicked(IZII)V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.D(Z)V
+HOOK	net/minecraft/client/gui/GuiLanguage$List	drawSlot(IIIIII)V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.D(Z)V
+HOOK	net/minecraft/client/gui/GuiLanguage$List	drawSlot(IIIIII)V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.D(Z)V
+INTERFACE	net/minecraft/client/gui/GuiMainMenu	com/alan/clients/util/interfaces/InstanceAccess
+HOOK	net/minecraft/client/gui/GuiMainMenu	initGui()V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.getStringWidth(Ljava/lang/String;)I
+HOOK	net/minecraft/client/gui/GuiMainMenu	initGui()V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.getStringWidth(Ljava/lang/String;)I
+HOOK	net/minecraft/client/gui/GuiMainMenu	drawScreen(IIF)V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.getStringWidth(Ljava/lang/String;)I
+HOOK	net/minecraft/client/gui/GuiMainMenu	drawScreen(IIF)V	178	com/alan/clients/util/font/impl/minecraft/FontRenderer.aHUI
+HOOK	net/minecraft/client/gui/GuiMainMenu	drawScreen(IIF)V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.getStringWidth(Ljava/lang/String;)I
+HOOK	net/minecraft/client/gui/GuiMainMenu	drawScreen(IIF)V	178	com/alan/clients/util/shader/RiseShaders.aPLLcom/alan/clients/util/shader/base/RiseShader;
+HOOK	net/minecraft/client/gui/GuiMainMenu	drawScreen(IIF)V	178	com/alan/clients/util/shader/base/ShaderRenderType.OVERLAYLcom/alan/clients/util/shader/base/ShaderRenderType;
+HOOK	net/minecraft/client/gui/GuiMainMenu	drawScreen(IIF)V	182	com/alan/clients/util/shader/base/RiseShader.a(Lcom/alan/clients/util/shader/base/ShaderRenderType;FLjava/util/List;)V
+HOOK	net/minecraft/client/gui/GuiMemoryErrorScreen	actionPerformed(Lnet/minecraft/client/gui/GuiButton;)V	183	com/alan/clients/ui/menu/impl/main/MainMenu.<init>()V
+HOOK	net/minecraft/client/gui/GuiMerchant	drawGuiContainerForegroundLayer(II)V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.getStringWidth(Ljava/lang/String;)I
+HOOK	net/minecraft/client/gui/GuiMerchant	drawGuiContainerForegroundLayer(II)V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.a(Ljava/lang/String;DDI)I
+HOOK	net/minecraft/client/gui/GuiMerchant	drawGuiContainerForegroundLayer(II)V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.a(Ljava/lang/String;DDI)I
+HOOK	net/minecraft/client/gui/GuiMultiplayer	createButtons()V	178	de/florianmichael/viamcp/ViaMCP.INSTANCELde/florianmichael/viamcp/ViaMCP;
+HOOK	net/minecraft/client/gui/GuiMultiplayer	createButtons()V	182	de/florianmichael/viamcp/ViaMCP.getAsyncVersionSlider()Lde/florianmichael/viamcp/gui/AsyncVersionSlider;
+HOOK	net/minecraft/client/gui/GuiMultiplayer	actionPerformed(Lnet/minecraft/client/gui/GuiButton;)V	183	com/alan/clients/ui/menu/impl/serverfinder/ServerFinder.<init>()V
+HOOK	net/minecraft/client/gui/GuiNewChat	bD(I)V	178	com/alan/clients/util/font/impl/minecraft/FontRenderer.aHUI
+HOOK	net/minecraft/client/gui/GuiNewChat	bE(I)V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.b(Ljava/lang/String;DDI)I
+HOOK	net/minecraft/client/gui/GuiNewChat	setChatLine(Lnet/minecraft/util/IChatComponent;IIZ)V	178	com/alan/clients/Client.aLcom/alan/clients/Client;
+HOOK	net/minecraft/client/gui/GuiNewChat	setChatLine(Lnet/minecraft/util/IChatComponent;IIZ)V	182	com/alan/clients/Client.g()Lcom/alan/clients/module/api/manager/ModuleManager;
+HOOK	net/minecraft/client/gui/GuiNewChat	setChatLine(Lnet/minecraft/util/IChatComponent;IIZ)V	182	com/alan/clients/module/api/manager/ModuleManager.c(Ljava/lang/Class;)Lcom/alan/clients/module/Module;
+HOOK	net/minecraft/client/gui/GuiNewChat	setChatLine(Lnet/minecraft/util/IChatComponent;IIZ)V	182	com/alan/clients/module/Module.isEnabled()Z
+HOOK	net/minecraft/client/gui/GuiNewChat	getChatComponent(II)Lnet/minecraft/util/IChatComponent;	178	com/alan/clients/util/font/impl/minecraft/FontRenderer.aHUI
+HOOK	net/minecraft/client/gui/GuiNewChat	getChatComponent(II)Lnet/minecraft/util/IChatComponent;	178	com/alan/clients/util/font/impl/minecraft/FontRenderer.aHUI
+HOOK	net/minecraft/client/gui/GuiNewChat	getChatComponent(II)Lnet/minecraft/util/IChatComponent;	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.getStringWidth(Ljava/lang/String;)I
+FIELD	net/minecraft/client/gui/GuiOverlayDebug	bpE	Lcom/alan/clients/util/font/impl/minecraft/FontRenderer;
+HOOK	net/minecraft/client/gui/GuiOverlayDebug	renderDebugInfoLeft()V	178	com/alan/clients/util/font/impl/minecraft/FontRenderer.aHUI
+HOOK	net/minecraft/client/gui/GuiOverlayDebug	renderDebugInfoLeft()V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.getStringWidth(Ljava/lang/String;)I
+HOOK	net/minecraft/client/gui/GuiOverlayDebug	renderDebugInfoLeft()V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.a(Ljava/lang/String;DDI)I
+HOOK	net/minecraft/client/gui/GuiOverlayDebug	renderDebugInfoRight(Lnet/minecraft/client/gui/ScaledResolution;)V	178	com/alan/clients/util/font/impl/minecraft/FontRenderer.aHUI
+HOOK	net/minecraft/client/gui/GuiOverlayDebug	renderDebugInfoRight(Lnet/minecraft/client/gui/ScaledResolution;)V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.getStringWidth(Ljava/lang/String;)I
+HOOK	net/minecraft/client/gui/GuiOverlayDebug	renderDebugInfoRight(Lnet/minecraft/client/gui/ScaledResolution;)V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.a(Ljava/lang/String;DDI)I
+HOOK	net/minecraft/client/gui/GuiPlayerTabOverlay	getPlayerName(Lnet/minecraft/client/network/NetworkPlayerInfo;)Ljava/lang/String;	184	com/alan/clients/component/impl/community/UserLookupComponent.c(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+HOOK	net/minecraft/client/gui/GuiPlayerTabOverlay	renderPlayerlist(ILnet/minecraft/scoreboard/Scoreboard;Lnet/minecraft/scoreboard/ScoreObjective;)V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.getStringWidth(Ljava/lang/String;)I
+HOOK	net/minecraft/client/gui/GuiPlayerTabOverlay	renderPlayerlist(ILnet/minecraft/scoreboard/Scoreboard;Lnet/minecraft/scoreboard/ScoreObjective;)V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.getStringWidth(Ljava/lang/String;)I
+HOOK	net/minecraft/client/gui/GuiPlayerTabOverlay	renderPlayerlist(ILnet/minecraft/scoreboard/Scoreboard;Lnet/minecraft/scoreboard/ScoreObjective;)V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.listFormattedStringToWidth(Ljava/lang/String;I)Ljava/util/List;
+HOOK	net/minecraft/client/gui/GuiPlayerTabOverlay	renderPlayerlist(ILnet/minecraft/scoreboard/Scoreboard;Lnet/minecraft/scoreboard/ScoreObjective;)V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.getStringWidth(Ljava/lang/String;)I
+HOOK	net/minecraft/client/gui/GuiPlayerTabOverlay	renderPlayerlist(ILnet/minecraft/scoreboard/Scoreboard;Lnet/minecraft/scoreboard/ScoreObjective;)V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.listFormattedStringToWidth(Ljava/lang/String;I)Ljava/util/List;
+HOOK	net/minecraft/client/gui/GuiPlayerTabOverlay	renderPlayerlist(ILnet/minecraft/scoreboard/Scoreboard;Lnet/minecraft/scoreboard/ScoreObjective;)V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.getStringWidth(Ljava/lang/String;)I
+HOOK	net/minecraft/client/gui/GuiPlayerTabOverlay	renderPlayerlist(ILnet/minecraft/scoreboard/Scoreboard;Lnet/minecraft/scoreboard/ScoreObjective;)V	178	com/alan/clients/util/font/impl/minecraft/FontRenderer.aHUI
+HOOK	net/minecraft/client/gui/GuiPlayerTabOverlay	renderPlayerlist(ILnet/minecraft/scoreboard/Scoreboard;Lnet/minecraft/scoreboard/ScoreObjective;)V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.getStringWidth(Ljava/lang/String;)I
+HOOK	net/minecraft/client/gui/GuiPlayerTabOverlay	renderPlayerlist(ILnet/minecraft/scoreboard/Scoreboard;Lnet/minecraft/scoreboard/ScoreObjective;)V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.b(Ljava/lang/String;DDI)I
+HOOK	net/minecraft/client/gui/GuiPlayerTabOverlay	renderPlayerlist(ILnet/minecraft/scoreboard/Scoreboard;Lnet/minecraft/scoreboard/ScoreObjective;)V	178	com/alan/clients/util/font/impl/minecraft/FontRenderer.aHUI
+HOOK	net/minecraft/client/gui/GuiPlayerTabOverlay	renderPlayerlist(ILnet/minecraft/scoreboard/Scoreboard;Lnet/minecraft/scoreboard/ScoreObjective;)V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.b(Ljava/lang/String;DDI)I
+HOOK	net/minecraft/client/gui/GuiPlayerTabOverlay	renderPlayerlist(ILnet/minecraft/scoreboard/Scoreboard;Lnet/minecraft/scoreboard/ScoreObjective;)V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.b(Ljava/lang/String;DDI)I
+HOOK	net/minecraft/client/gui/GuiPlayerTabOverlay	renderPlayerlist(ILnet/minecraft/scoreboard/Scoreboard;Lnet/minecraft/scoreboard/ScoreObjective;)V	184	com/alan/clients/component/impl/community/UserLookupComponent.aZ()V
+HOOK	net/minecraft/client/gui/GuiPlayerTabOverlay	renderPlayerlist(ILnet/minecraft/scoreboard/Scoreboard;Lnet/minecraft/scoreboard/ScoreObjective;)V	178	com/alan/clients/util/font/impl/minecraft/FontRenderer.aHUI
+HOOK	net/minecraft/client/gui/GuiPlayerTabOverlay	renderPlayerlist(ILnet/minecraft/scoreboard/Scoreboard;Lnet/minecraft/scoreboard/ScoreObjective;)V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.getStringWidth(Ljava/lang/String;)I
+HOOK	net/minecraft/client/gui/GuiPlayerTabOverlay	renderPlayerlist(ILnet/minecraft/scoreboard/Scoreboard;Lnet/minecraft/scoreboard/ScoreObjective;)V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.b(Ljava/lang/String;DDI)I
+HOOK	net/minecraft/client/gui/GuiPlayerTabOverlay	renderPlayerlist(ILnet/minecraft/scoreboard/Scoreboard;Lnet/minecraft/scoreboard/ScoreObjective;)V	178	com/alan/clients/util/font/impl/minecraft/FontRenderer.aHUI
+HOOK	net/minecraft/client/gui/GuiPlayerTabOverlay	drawScoreboardValues(Lnet/minecraft/scoreboard/ScoreObjective;ILjava/lang/String;IILnet/minecraft/client/network/NetworkPlayerInfo;)V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.getStringWidth(Ljava/lang/String;)I
+HOOK	net/minecraft/client/gui/GuiPlayerTabOverlay	drawScoreboardValues(Lnet/minecraft/scoreboard/ScoreObjective;ILjava/lang/String;IILnet/minecraft/client/network/NetworkPlayerInfo;)V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.getStringWidth(Ljava/lang/String;)I
+HOOK	net/minecraft/client/gui/GuiPlayerTabOverlay	drawScoreboardValues(Lnet/minecraft/scoreboard/ScoreObjective;ILjava/lang/String;IILnet/minecraft/client/network/NetworkPlayerInfo;)V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.b(Ljava/lang/String;DDI)I
+HOOK	net/minecraft/client/gui/GuiPlayerTabOverlay	drawScoreboardValues(Lnet/minecraft/scoreboard/ScoreObjective;ILjava/lang/String;IILnet/minecraft/client/network/NetworkPlayerInfo;)V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.getStringWidth(Ljava/lang/String;)I
+HOOK	net/minecraft/client/gui/GuiPlayerTabOverlay	drawScoreboardValues(Lnet/minecraft/scoreboard/ScoreObjective;ILjava/lang/String;IILnet/minecraft/client/network/NetworkPlayerInfo;)V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.b(Ljava/lang/String;DDI)I
+HOOK	net/minecraft/client/gui/GuiRepair	drawGuiContainerForegroundLayer(II)V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.a(Ljava/lang/String;DDI)I
+HOOK	net/minecraft/client/gui/GuiRepair	drawGuiContainerForegroundLayer(II)V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.getStringWidth(Ljava/lang/String;)I
+HOOK	net/minecraft/client/gui/GuiRepair	drawGuiContainerForegroundLayer(II)V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.tu()Z
+HOOK	net/minecraft/client/gui/GuiRepair	drawGuiContainerForegroundLayer(II)V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.a(Ljava/lang/String;DDI)I
+HOOK	net/minecraft/client/gui/GuiRepair	drawGuiContainerForegroundLayer(II)V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.a(Ljava/lang/String;DDI)I
+HOOK	net/minecraft/client/gui/GuiRepair	drawGuiContainerForegroundLayer(II)V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.a(Ljava/lang/String;DDI)I
+HOOK	net/minecraft/client/gui/GuiRepair	drawGuiContainerForegroundLayer(II)V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.a(Ljava/lang/String;DDI)I
+HOOK	net/minecraft/client/gui/GuiResourcePackList	<init>(Lnet/minecraft/client/Minecraft;IILjava/util/List;)V	178	com/alan/clients/util/font/impl/minecraft/FontRenderer.aHUI
+HOOK	net/minecraft/client/gui/GuiResourcePackList	drawListHeader(IILnet/minecraft/client/renderer/Tessellator;)V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.getStringWidth(Ljava/lang/String;)I
+HOOK	net/minecraft/client/gui/GuiResourcePackList	drawListHeader(IILnet/minecraft/client/renderer/Tessellator;)V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.a(Ljava/lang/String;DDI)I
+INTERFACE	net/minecraft/client/gui/GuiScreen	com/alan/clients/util/interfaces/InstanceAccess
+FIELD	net/minecraft/client/gui/GuiScreen	fontRendererObj	Lcom/alan/clients/util/font/impl/minecraft/FontRenderer;
+HOOK	net/minecraft/client/gui/GuiScreen	drawHoveringText(Ljava/util/List;II)V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.getStringWidth(Ljava/lang/String;)I
+HOOK	net/minecraft/client/gui/GuiScreen	drawHoveringText(Ljava/util/List;II)V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.b(Ljava/lang/String;DDI)I
+HOOK	net/minecraft/client/gui/GuiScreen	handleComponentHover(Lnet/minecraft/util/IChatComponent;II)V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.listFormattedStringToWidth(Ljava/lang/String;I)Ljava/util/List;
+HOOK	net/minecraft/client/gui/GuiScreen	mouseClicked(III)V	183	com/alan/clients/newevent/impl/input/GuiClickEvent.<init>(III)V
+HOOK	net/minecraft/client/gui/GuiScreen	mouseClicked(III)V	178	com/alan/clients/Client.aLcom/alan/clients/Client;
+HOOK	net/minecraft/client/gui/GuiScreen	mouseClicked(III)V	182	com/alan/clients/Client.e()Lcom/alan/clients/newevent/bus/impl/EventBus;
+HOOK	net/minecraft/client/gui/GuiScreen	mouseClicked(III)V	182	com/alan/clients/newevent/bus/impl/EventBus.d(Ljava/lang/Object;)V
+HOOK	net/minecraft/client/gui/GuiScreen	mouseReleased(III)V	183	com/alan/clients/newevent/impl/input/GuiMouseReleaseEvent.<init>()V
+HOOK	net/minecraft/client/gui/GuiScreen	mouseReleased(III)V	178	com/alan/clients/Client.aLcom/alan/clients/Client;
+HOOK	net/minecraft/client/gui/GuiScreen	mouseReleased(III)V	182	com/alan/clients/Client.e()Lcom/alan/clients/newevent/bus/impl/EventBus;
+HOOK	net/minecraft/client/gui/GuiScreen	mouseReleased(III)V	182	com/alan/clients/newevent/bus/impl/EventBus.d(Ljava/lang/Object;)V
+HOOK	net/minecraft/client/gui/GuiScreen	handleKeyboardInput()V	184	com/alan/clients/util/ime/PinyinImeState.uB()Z
+HOOK	net/minecraft/client/gui/GuiScreen	handleKeyboardInput()V	184	com/alan/clients/util/localization/Localization.ce(Ljava/lang/String;)Ljava/lang/String;
+HOOK	net/minecraft/client/gui/GuiScreen	handleKeyboardInput()V	184	com/alan/clients/util/localization/Localization.ce(Ljava/lang/String;)Ljava/lang/String;
+HOOK	net/minecraft/client/gui/GuiScreen	handleKeyboardInput()V	184	com/alan/clients/component/impl/render/NotificationComponent.a(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Integer;)V
+HOOK	net/minecraft/client/gui/GuiScreen	handleKeyboardInput()V	178	com/alan/clients/Client.aLcom/alan/clients/Client;
+HOOK	net/minecraft/client/gui/GuiScreen	handleKeyboardInput()V	182	com/alan/clients/Client.e()Lcom/alan/clients/newevent/bus/impl/EventBus;
+HOOK	net/minecraft/client/gui/GuiScreen	handleKeyboardInput()V	183	com/alan/clients/newevent/impl/input/GuiKeyEvent.<init>(ICLnet/minecraft/client/gui/GuiScreen;)V
+HOOK	net/minecraft/client/gui/GuiScreen	handleKeyboardInput()V	182	com/alan/clients/newevent/bus/impl/EventBus.d(Ljava/lang/Object;)V
+HOOK	net/minecraft/client/gui/GuiScreenBook	pageInsertIntoCurrent(Ljava/lang/String;)V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.l(Ljava/lang/String;I)I
+HOOK	net/minecraft/client/gui/GuiScreenBook	drawScreen(IIF)V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.getStringWidth(Ljava/lang/String;)I
+HOOK	net/minecraft/client/gui/GuiScreenBook	drawScreen(IIF)V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.a(Ljava/lang/String;DDI)I
+HOOK	net/minecraft/client/gui/GuiScreenBook	drawScreen(IIF)V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.getStringWidth(Ljava/lang/String;)I
+HOOK	net/minecraft/client/gui/GuiScreenBook	drawScreen(IIF)V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.a(Ljava/lang/String;DDI)I
+HOOK	net/minecraft/client/gui/GuiScreenBook	drawScreen(IIF)V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.getStringWidth(Ljava/lang/String;)I
+HOOK	net/minecraft/client/gui/GuiScreenBook	drawScreen(IIF)V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.a(Ljava/lang/String;DDI)I
+HOOK	net/minecraft/client/gui/GuiScreenBook	drawScreen(IIF)V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.a(Ljava/lang/String;IIII)V
+HOOK	net/minecraft/client/gui/GuiScreenBook	drawScreen(IIF)V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.tv()Z
+HOOK	net/minecraft/client/gui/GuiScreenBook	drawScreen(IIF)V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.getStringWidth(Ljava/lang/String;)I
+HOOK	net/minecraft/client/gui/GuiScreenBook	drawScreen(IIF)V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.a(Ljava/lang/String;DDI)I
+HOOK	net/minecraft/client/gui/GuiScreenBook	drawScreen(IIF)V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.a(Ljava/lang/String;IIII)V
+HOOK	net/minecraft/client/gui/GuiScreenBook	drawScreen(IIF)V	178	com/alan/clients/util/font/impl/minecraft/FontRenderer.aHUI
+HOOK	net/minecraft/client/gui/GuiScreenBook	drawScreen(IIF)V	178	com/alan/clients/util/font/impl/minecraft/FontRenderer.aHUI
+HOOK	net/minecraft/client/gui/GuiScreenBook	drawScreen(IIF)V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.a(Ljava/lang/String;DDI)I
+HOOK	net/minecraft/client/gui/GuiScreenBook	func_175385_b(II)Lnet/minecraft/util/IChatComponent;	178	com/alan/clients/util/font/impl/minecraft/FontRenderer.aHUI
+HOOK	net/minecraft/client/gui/GuiScreenBook	func_175385_b(II)Lnet/minecraft/util/IChatComponent;	178	com/alan/clients/util/font/impl/minecraft/FontRenderer.aHUI
+HOOK	net/minecraft/client/gui/GuiScreenBook	func_175385_b(II)Lnet/minecraft/util/IChatComponent;	178	com/alan/clients/util/font/impl/minecraft/FontRenderer.aHUI
+HOOK	net/minecraft/client/gui/GuiScreenBook	func_175385_b(II)Lnet/minecraft/util/IChatComponent;	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.getStringWidth(Ljava/lang/String;)I
+HOOK	net/minecraft/client/gui/GuiScreenCustomizePresets$ListPreset	drawSlot(IIIIII)V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.a(Ljava/lang/String;DDI)I
+HOOK	net/minecraft/client/gui/GuiScreenDemo	drawScreen(IIF)V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.a(Ljava/lang/String;DDI)I
+HOOK	net/minecraft/client/gui/GuiScreenDemo	drawScreen(IIF)V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.a(Ljava/lang/String;DDI)I
+HOOK	net/minecraft/client/gui/GuiScreenDemo	drawScreen(IIF)V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.a(Ljava/lang/String;DDI)I
+HOOK	net/minecraft/client/gui/GuiScreenDemo	drawScreen(IIF)V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.a(Ljava/lang/String;DDI)I
+HOOK	net/minecraft/client/gui/GuiScreenDemo	drawScreen(IIF)V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.a(Ljava/lang/String;DDI)I
+HOOK	net/minecraft/client/gui/GuiScreenDemo	drawScreen(IIF)V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.a(Ljava/lang/String;IIII)V
+HOOK	net/minecraft/client/gui/GuiScreenRealmsProxy	func_154322_b(Ljava/lang/String;IIIZ)V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.a(Ljava/lang/String;DDI)I
+HOOK	net/minecraft/client/gui/GuiScreenRealmsProxy	func_154329_h()I	178	com/alan/clients/util/font/impl/minecraft/FontRenderer.aHUI
+HOOK	net/minecraft/client/gui/GuiScreenRealmsProxy	func_154326_c(Ljava/lang/String;)I	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.getStringWidth(Ljava/lang/String;)I
+HOOK	net/minecraft/client/gui/GuiScreenRealmsProxy	func_154319_c(Ljava/lang/String;III)V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.b(Ljava/lang/String;DDI)I
+HOOK	net/minecraft/client/gui/GuiScreenRealmsProxy	func_154323_a(Ljava/lang/String;I)Ljava/util/List;	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.listFormattedStringToWidth(Ljava/lang/String;I)Ljava/util/List;
+FIELD	net/minecraft/client/gui/GuiSlot	scrollUtil	Lcom/alan/clients/util/gui/ScrollUtil;
+HOOK	net/minecraft/client/gui/GuiSlot	<init>(Lnet/minecraft/client/Minecraft;IIIII)V	183	com/alan/clients/util/gui/ScrollUtil.<init>()V
+HOOK	net/minecraft/client/gui/GuiSlot	drawScreen(IIF)V	182	com/alan/clients/util/gui/ScrollUtil.V(D)V
+HOOK	net/minecraft/client/gui/GuiSlot	drawScreen(IIF)V	182	com/alan/clients/util/gui/ScrollUtil.qx()V
+HOOK	net/minecraft/client/gui/GuiSlot	drawScreen(IIF)V	180	com/alan/clients/util/gui/ScrollUtil.scrollD
+HOOK	net/minecraft/client/gui/GuiSnooper$List	<init>(Lnet/minecraft/client/gui/GuiSnooper;)V	178	com/alan/clients/util/font/impl/minecraft/FontRenderer.aHUI
+HOOK	net/minecraft/client/gui/GuiSnooper$List	drawSlot(IIIIII)V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.a(Ljava/lang/String;DDI)I
+HOOK	net/minecraft/client/gui/GuiSnooper$List	drawSlot(IIIIII)V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.a(Ljava/lang/String;DDI)I
+HOOK	net/minecraft/client/gui/GuiSnooper	initGui()V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.listFormattedStringToWidth(Ljava/lang/String;I)Ljava/util/List;
+HOOK	net/minecraft/client/gui/GuiSnooper	initGui()V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.trimStringToWidth(Ljava/lang/String;I)Ljava/lang/String;
+HOOK	net/minecraft/client/gui/GuiSnooper	initGui()V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.trimStringToWidth(Ljava/lang/String;I)Ljava/lang/String;
+HOOK	net/minecraft/client/gui/GuiSnooper	drawScreen(IIF)V	178	com/alan/clients/util/font/impl/minecraft/FontRenderer.aHUI
+HOOK	net/minecraft/client/gui/GuiSpectator	func_175266_a(IIFFLnet/minecraft/client/gui/spectator/ISpectatorMenuObject;)V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.getStringWidth(Ljava/lang/String;)I
+HOOK	net/minecraft/client/gui/GuiSpectator	func_175266_a(IIFFLnet/minecraft/client/gui/spectator/ISpectatorMenuObject;)V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.b(Ljava/lang/String;DDI)I
+HOOK	net/minecraft/client/gui/GuiSpectator	renderSelectedItem(Lnet/minecraft/client/gui/ScaledResolution;)V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.getStringWidth(Ljava/lang/String;)I
+HOOK	net/minecraft/client/gui/GuiSpectator	renderSelectedItem(Lnet/minecraft/client/gui/ScaledResolution;)V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.b(Ljava/lang/String;DDI)I
+FIELD	net/minecraft/client/gui/GuiTextField	fontRendererInstance	Lcom/alan/clients/util/font/impl/minecraft/FontRenderer;
+HOOK	net/minecraft/client/gui/GuiTextField	mouseClicked(III)V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.trimStringToWidth(Ljava/lang/String;I)Ljava/lang/String;
+HOOK	net/minecraft/client/gui/GuiTextField	mouseClicked(III)V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.trimStringToWidth(Ljava/lang/String;I)Ljava/lang/String;
+HOOK	net/minecraft/client/gui/GuiTextField	drawTextBox()V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.trimStringToWidth(Ljava/lang/String;I)Ljava/lang/String;
+HOOK	net/minecraft/client/gui/GuiTextField	drawTextBox()V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.b(Ljava/lang/String;DDI)I
+HOOK	net/minecraft/client/gui/GuiTextField	drawTextBox()V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.b(Ljava/lang/String;DDI)I
+HOOK	net/minecraft/client/gui/GuiTextField	drawTextBox()V	178	com/alan/clients/util/font/impl/minecraft/FontRenderer.aHUI
+HOOK	net/minecraft/client/gui/GuiTextField	drawTextBox()V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.b(Ljava/lang/String;DDI)I
+HOOK	net/minecraft/client/gui/GuiTextField	drawTextBox()V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.getStringWidth(Ljava/lang/String;)I
+HOOK	net/minecraft/client/gui/GuiTextField	drawTextBox()V	178	com/alan/clients/util/font/impl/minecraft/FontRenderer.aHUI
+HOOK	net/minecraft/client/gui/GuiTextField	setSelectionPos(I)V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.trimStringToWidth(Ljava/lang/String;I)Ljava/lang/String;
+HOOK	net/minecraft/client/gui/GuiTextField	setSelectionPos(I)V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.trimStringToWidth(Ljava/lang/String;IZ)Ljava/lang/String;
+HOOK	net/minecraft/client/gui/GuiUtilRenderComponents	a(Lnet/minecraft/util/IChatComponent;ILcom/alan/clients/util/font/impl/minecraft/FontRenderer;ZZ)Ljava/util/List;	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.getStringWidth(Ljava/lang/String;)I
+HOOK	net/minecraft/client/gui/GuiUtilRenderComponents	a(Lnet/minecraft/util/IChatComponent;ILcom/alan/clients/util/font/impl/minecraft/FontRenderer;ZZ)Ljava/util/List;	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.trimStringToWidth(Ljava/lang/String;IZ)Ljava/lang/String;
+HOOK	net/minecraft/client/gui/GuiUtilRenderComponents	a(Lnet/minecraft/util/IChatComponent;ILcom/alan/clients/util/font/impl/minecraft/FontRenderer;ZZ)Ljava/util/List;	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.getStringWidth(Ljava/lang/String;)I
+HOOK	net/minecraft/client/gui/GuiUtilRenderComponents	a(Lnet/minecraft/util/IChatComponent;ILcom/alan/clients/util/font/impl/minecraft/FontRenderer;ZZ)Ljava/util/List;	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.getStringWidth(Ljava/lang/String;)I
+HOOK	net/minecraft/client/gui/GuiVideoSettings	drawScreen(IIF)V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.getStringWidth(Ljava/lang/String;)I
+HOOK	net/minecraft/client/gui/GuiWinGame	initGui()V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.listFormattedStringToWidth(Ljava/lang/String;I)Ljava/util/List;
+HOOK	net/minecraft/client/gui/GuiWinGame	initGui()V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.listFormattedStringToWidth(Ljava/lang/String;I)Ljava/util/List;
+HOOK	net/minecraft/client/gui/GuiWinGame	drawScreen(IIF)V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.getStringWidth(Ljava/lang/String;)I
+HOOK	net/minecraft/client/gui/GuiWinGame	drawScreen(IIF)V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.b(Ljava/lang/String;DDI)I
+HOOK	net/minecraft/client/gui/GuiWinGame	drawScreen(IIF)V	180	com/alan/clients/util/font/impl/minecraft/FontRenderer.aHVLjava/util/Random;
+HOOK	net/minecraft/client/gui/GuiWinGame	drawScreen(IIF)V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.b(Ljava/lang/String;DDI)I
+HOOK	net/minecraft/client/gui/GuiYesNo	initGui()V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.listFormattedStringToWidth(Ljava/lang/String;I)Ljava/util/List;
+HOOK	net/minecraft/client/gui/GuiYesNo	drawScreen(IIF)V	178	com/alan/clients/util/font/impl/minecraft/FontRenderer.aHUI
+HOOK	net/minecraft/client/gui/ServerListEntryLanDetected	drawEntry(IIIIIIIZ)V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.a(Ljava/lang/String;DDI)I
+HOOK	net/minecraft/client/gui/ServerListEntryLanDetected	drawEntry(IIIIIIIZ)V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.a(Ljava/lang/String;DDI)I
+HOOK	net/minecraft/client/gui/ServerListEntryLanDetected	drawEntry(IIIIIIIZ)V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.a(Ljava/lang/String;DDI)I
+HOOK	net/minecraft/client/gui/ServerListEntryLanDetected	drawEntry(IIIIIIIZ)V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.a(Ljava/lang/String;DDI)I
+HOOK	net/minecraft/client/gui/ServerListEntryLanScan	drawEntry(IIIIIIIZ)V	178	com/alan/clients/util/font/impl/minecraft/FontRenderer.aHUI
+HOOK	net/minecraft/client/gui/ServerListEntryLanScan	drawEntry(IIIIIIIZ)V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.getStringWidth(Ljava/lang/String;)I
+HOOK	net/minecraft/client/gui/ServerListEntryLanScan	drawEntry(IIIIIIIZ)V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.a(Ljava/lang/String;DDI)I
+HOOK	net/minecraft/client/gui/ServerListEntryLanScan	drawEntry(IIIIIIIZ)V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.getStringWidth(Ljava/lang/String;)I
+HOOK	net/minecraft/client/gui/ServerListEntryLanScan	drawEntry(IIIIIIIZ)V	178	com/alan/clients/util/font/impl/minecraft/FontRenderer.aHUI
+HOOK	net/minecraft/client/gui/ServerListEntryLanScan	drawEntry(IIIIIIIZ)V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.a(Ljava/lang/String;DDI)I
+HOOK	net/minecraft/client/gui/ServerListEntryNormal	drawEntry(IIIIIIIZ)V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.a(Ljava/lang/String;DDI)I
+HOOK	net/minecraft/client/gui/ServerListEntryNormal	drawEntry(IIIIIIIZ)V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.listFormattedStringToWidth(Ljava/lang/String;I)Ljava/util/List;
+HOOK	net/minecraft/client/gui/ServerListEntryNormal	drawEntry(IIIIIIIZ)V	178	com/alan/clients/util/font/impl/minecraft/FontRenderer.aHUI
+HOOK	net/minecraft/client/gui/ServerListEntryNormal	drawEntry(IIIIIIIZ)V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.a(Ljava/lang/String;DDI)I
+HOOK	net/minecraft/client/gui/ServerListEntryNormal	drawEntry(IIIIIIIZ)V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.getStringWidth(Ljava/lang/String;)I
+HOOK	net/minecraft/client/gui/ServerListEntryNormal	drawEntry(IIIIIIIZ)V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.a(Ljava/lang/String;DDI)I
+HOOK	net/minecraft/client/gui/achievement/GuiAchievement	updateAchievementWindow()V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.a(Ljava/lang/String;IIII)V
+HOOK	net/minecraft/client/gui/achievement/GuiAchievement	updateAchievementWindow()V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.a(Ljava/lang/String;DDI)I
+HOOK	net/minecraft/client/gui/achievement/GuiAchievement	updateAchievementWindow()V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.a(Ljava/lang/String;DDI)I
+HOOK	net/minecraft/client/gui/achievement/GuiAchievements	drawScreen(IIF)V	178	com/alan/clients/util/font/impl/minecraft/FontRenderer.aHUI
+HOOK	net/minecraft/client/gui/achievement/GuiAchievements	drawTitle()V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.a(Ljava/lang/String;DDI)I
+HOOK	net/minecraft/client/gui/achievement/GuiAchievements	drawAchievementScreen(IIF)V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.getStringWidth(Ljava/lang/String;)I
+HOOK	net/minecraft/client/gui/achievement/GuiAchievements	drawAchievementScreen(IIF)V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.l(Ljava/lang/String;I)I
+HOOK	net/minecraft/client/gui/achievement/GuiAchievements	drawAchievementScreen(IIF)V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.a(Ljava/lang/String;IIII)V
+HOOK	net/minecraft/client/gui/achievement/GuiAchievements	drawAchievementScreen(IIF)V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.b(Ljava/lang/String;DDI)I
+HOOK	net/minecraft/client/gui/achievement/GuiAchievements	drawAchievementScreen(IIF)V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.getStringWidth(Ljava/lang/String;)I
+HOOK	net/minecraft/client/gui/achievement/GuiAchievements	drawAchievementScreen(IIF)V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.l(Ljava/lang/String;I)I
+HOOK	net/minecraft/client/gui/achievement/GuiAchievements	drawAchievementScreen(IIF)V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.a(Ljava/lang/String;IIII)V
+HOOK	net/minecraft/client/gui/achievement/GuiAchievements	drawAchievementScreen(IIF)V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.getStringWidth(Ljava/lang/String;)I
+HOOK	net/minecraft/client/gui/achievement/GuiAchievements	drawAchievementScreen(IIF)V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.l(Ljava/lang/String;I)I
+HOOK	net/minecraft/client/gui/achievement/GuiAchievements	drawAchievementScreen(IIF)V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.a(Ljava/lang/String;IIII)V
+HOOK	net/minecraft/client/gui/achievement/GuiAchievements	drawAchievementScreen(IIF)V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.b(Ljava/lang/String;DDI)I
+HOOK	net/minecraft/client/gui/achievement/GuiStats$Stats	func_148209_a(Lnet/minecraft/stats/StatBase;IIZ)V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.getStringWidth(Ljava/lang/String;)I
+HOOK	net/minecraft/client/gui/achievement/GuiStats$Stats	func_148209_a(Lnet/minecraft/stats/StatBase;IIZ)V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.getStringWidth(Ljava/lang/String;)I
+HOOK	net/minecraft/client/gui/achievement/GuiStats$Stats	func_148142_b(II)V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.getStringWidth(Ljava/lang/String;)I
+HOOK	net/minecraft/client/gui/achievement/GuiStats$Stats	func_148142_b(II)V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.b(Ljava/lang/String;DDI)I
+HOOK	net/minecraft/client/gui/achievement/GuiStats$Stats	func_148213_a(Lnet/minecraft/stats/StatCrafting;II)V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.getStringWidth(Ljava/lang/String;)I
+HOOK	net/minecraft/client/gui/achievement/GuiStats$Stats	func_148213_a(Lnet/minecraft/stats/StatCrafting;II)V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.b(Ljava/lang/String;DDI)I
+HOOK	net/minecraft/client/gui/achievement/GuiStats$StatsGeneral	drawSlot(IIIIII)V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.getStringWidth(Ljava/lang/String;)I
+HOOK	net/minecraft/client/gui/achievement/GuiStats$StatsMobsList	<init>(Lnet/minecraft/client/gui/achievement/GuiStats;Lnet/minecraft/client/Minecraft;)V	178	com/alan/clients/util/font/impl/minecraft/FontRenderer.aHUI
+HOOK	net/minecraft/client/gui/achievement/GuiStats$StatsMobsList	getContentHeight()I	178	com/alan/clients/util/font/impl/minecraft/FontRenderer.aHUI
+HOOK	net/minecraft/client/gui/achievement/GuiStats$StatsMobsList	drawSlot(IIIIII)V	178	com/alan/clients/util/font/impl/minecraft/FontRenderer.aHUI
+HOOK	net/minecraft/client/gui/achievement/GuiStats$StatsMobsList	drawSlot(IIIIII)V	178	com/alan/clients/util/font/impl/minecraft/FontRenderer.aHUI
+HOOK	net/minecraft/client/gui/achievement/GuiStats	drawScreen(IIF)V	178	com/alan/clients/util/font/impl/minecraft/FontRenderer.aHUI
+HOOK	net/minecraft/client/gui/inventory/GuiBrewingStand	drawGuiContainerForegroundLayer(II)V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.getStringWidth(Ljava/lang/String;)I
+HOOK	net/minecraft/client/gui/inventory/GuiBrewingStand	drawGuiContainerForegroundLayer(II)V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.a(Ljava/lang/String;DDI)I
+HOOK	net/minecraft/client/gui/inventory/GuiBrewingStand	drawGuiContainerForegroundLayer(II)V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.a(Ljava/lang/String;DDI)I
+HOOK	net/minecraft/client/gui/inventory/GuiChest	drawGuiContainerForegroundLayer(II)V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.a(Ljava/lang/String;DDI)I
+HOOK	net/minecraft/client/gui/inventory/GuiChest	drawGuiContainerForegroundLayer(II)V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.a(Ljava/lang/String;DDI)I
+HOOK	net/minecraft/client/gui/inventory/GuiContainerCreative	initGui()V	178	com/alan/clients/util/font/impl/minecraft/FontRenderer.aHUI
+HOOK	net/minecraft/client/gui/inventory/GuiContainerCreative	drawGuiContainerForegroundLayer(II)V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.a(Ljava/lang/String;DDI)I
+HOOK	net/minecraft/client/gui/inventory/GuiCrafting	drawGuiContainerForegroundLayer(II)V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.a(Ljava/lang/String;DDI)I
+HOOK	net/minecraft/client/gui/inventory/GuiCrafting	drawGuiContainerForegroundLayer(II)V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.a(Ljava/lang/String;DDI)I
+HOOK	net/minecraft/client/gui/inventory/GuiDispenser	drawGuiContainerForegroundLayer(II)V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.getStringWidth(Ljava/lang/String;)I
+HOOK	net/minecraft/client/gui/inventory/GuiDispenser	drawGuiContainerForegroundLayer(II)V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.a(Ljava/lang/String;DDI)I
+HOOK	net/minecraft/client/gui/inventory/GuiDispenser	drawGuiContainerForegroundLayer(II)V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.a(Ljava/lang/String;DDI)I
+HOOK	net/minecraft/client/gui/inventory/GuiEditSign	keyTyped(CI)V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.getStringWidth(Ljava/lang/String;)I
+HOOK	net/minecraft/client/gui/inventory/GuiFurnace	drawGuiContainerForegroundLayer(II)V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.getStringWidth(Ljava/lang/String;)I
+HOOK	net/minecraft/client/gui/inventory/GuiFurnace	drawGuiContainerForegroundLayer(II)V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.a(Ljava/lang/String;DDI)I
+HOOK	net/minecraft/client/gui/inventory/GuiFurnace	drawGuiContainerForegroundLayer(II)V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.a(Ljava/lang/String;DDI)I
+HOOK	net/minecraft/client/gui/inventory/GuiInventory	drawGuiContainerForegroundLayer(II)V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.a(Ljava/lang/String;DDI)I
+HOOK	net/minecraft/client/gui/inventory/GuiScreenHorseInventory	drawGuiContainerForegroundLayer(II)V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.a(Ljava/lang/String;DDI)I
+HOOK	net/minecraft/client/gui/inventory/GuiScreenHorseInventory	drawGuiContainerForegroundLayer(II)V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.a(Ljava/lang/String;DDI)I
+HOOK	net/minecraft/client/gui/spectator/categories/TeleportToTeam$TeamSelectionObject	func_178663_a(FI)V	184	com/alan/clients/util/font/impl/minecraft/FontRenderer.getFormatFromString(Ljava/lang/String;)Ljava/lang/String;
+HOOK	net/minecraft/client/gui/spectator/categories/TeleportToTeam$TeamSelectionObject	func_178663_a(FI)V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.getColorCode(C)I
+HOOK	net/minecraft/client/main/Main$2	run()V	178	com/alan/clients/Client.aLcom/alan/clients/Client;
+HOOK	net/minecraft/client/main/Main$2	run()V	182	com/alan/clients/Client.b()V
+HOOK	net/minecraft/client/model/ModelPlayer	setRotationAngles(FFFFFFLnet/minecraft/entity/Entity;)V	178	com/alan/clients/Client.aLcom/alan/clients/Client;
+HOOK	net/minecraft/client/model/ModelPlayer	setRotationAngles(FFFFFFLnet/minecraft/entity/Entity;)V	182	com/alan/clients/Client.e()Lcom/alan/clients/newevent/bus/impl/EventBus;
+HOOK	net/minecraft/client/model/ModelPlayer	setRotationAngles(FFFFFFLnet/minecraft/entity/Entity;)V	183	com/alan/clients/newevent/impl/other/UpdateModelEvent.<init>(Lnet/minecraft/entity/player/EntityPlayer;Lnet/minecraft/client/model/ModelBiped;)V
+HOOK	net/minecraft/client/model/ModelPlayer	setRotationAngles(FFFFFFLnet/minecraft/entity/Entity;)V	182	com/alan/clients/newevent/bus/impl/EventBus.d(Ljava/lang/Object;)V
+HOOK	net/minecraft/client/multiplayer/GuiConnecting	connect(Ljava/lang/String;I)V	178	com/alan/clients/Client.aLcom/alan/clients/Client;
+HOOK	net/minecraft/client/multiplayer/GuiConnecting	connect(Ljava/lang/String;I)V	182	com/alan/clients/Client.e()Lcom/alan/clients/newevent/bus/impl/EventBus;
+HOOK	net/minecraft/client/multiplayer/GuiConnecting	connect(Ljava/lang/String;I)V	183	com/alan/clients/newevent/impl/other/ServerJoinEvent.<init>(Ljava/lang/String;I)V
+HOOK	net/minecraft/client/multiplayer/GuiConnecting	connect(Ljava/lang/String;I)V	182	com/alan/clients/newevent/bus/impl/EventBus.d(Ljava/lang/Object;)V
+HOOK	net/minecraft/client/multiplayer/GuiConnecting	connect(Ljava/lang/String;I)V	184	rip/vantage/network/core/VantageNetwork.aKB()Lrip/vantage/network/core/VantageNetwork;
+HOOK	net/minecraft/client/multiplayer/GuiConnecting	connect(Ljava/lang/String;I)V	182	rip/vantage/network/core/VantageNetwork.aKK()Lrip/vantage/network/handler/BackendWebSocket;
+HOOK	net/minecraft/client/multiplayer/GuiConnecting	connect(Ljava/lang/String;I)V	183	rip/vantage/commons/packet/impl/client/protection/C2SPacketConfirmServer.<init>(Ljava/lang/String;ILjava/lang/String;)V
+HOOK	net/minecraft/client/multiplayer/GuiConnecting	connect(Ljava/lang/String;I)V	182	rip/vantage/commons/packet/impl/client/protection/C2SPacketConfirmServer.aJk()Ljava/lang/String;
+HOOK	net/minecraft/client/multiplayer/GuiConnecting	connect(Ljava/lang/String;I)V	182	rip/vantage/network/handler/BackendWebSocket.sendMessage(Ljava/lang/String;)V
+INTERFACE	net/minecraft/client/multiplayer/PlayerControllerMP	com/alan/clients/util/interfaces/InstanceAccess
+HOOK	net/minecraft/client/multiplayer/PlayerControllerMP	onPlayerDestroyBlock(Lnet/minecraft/util/BlockPos;Lnet/minecraft/util/EnumFacing;)Z	183	com/alan/clients/newevent/impl/other/BlockBreakEvent.<init>(Lnet/minecraft/util/BlockPos;)V
+HOOK	net/minecraft/client/multiplayer/PlayerControllerMP	onPlayerDestroyBlock(Lnet/minecraft/util/BlockPos;Lnet/minecraft/util/EnumFacing;)Z	178	com/alan/clients/Client.aLcom/alan/clients/Client;
+HOOK	net/minecraft/client/multiplayer/PlayerControllerMP	onPlayerDestroyBlock(Lnet/minecraft/util/BlockPos;Lnet/minecraft/util/EnumFacing;)Z	182	com/alan/clients/Client.e()Lcom/alan/clients/newevent/bus/impl/EventBus;
+HOOK	net/minecraft/client/multiplayer/PlayerControllerMP	onPlayerDestroyBlock(Lnet/minecraft/util/BlockPos;Lnet/minecraft/util/EnumFacing;)Z	182	com/alan/clients/newevent/bus/impl/EventBus.d(Ljava/lang/Object;)V
+HOOK	net/minecraft/client/multiplayer/PlayerControllerMP	onPlayerDestroyBlock(Lnet/minecraft/util/BlockPos;Lnet/minecraft/util/EnumFacing;)Z	182	com/alan/clients/newevent/impl/other/BlockBreakEvent.isCancelled()Z
+HOOK	net/minecraft/client/multiplayer/PlayerControllerMP	onPlayerDestroyBlock(Lnet/minecraft/util/BlockPos;Lnet/minecraft/util/EnumFacing;)Z	184	com/alan/clients/component/impl/player/SlotComponent.getItemStack()Lnet/minecraft/item/ItemStack;
+HOOK	net/minecraft/client/multiplayer/PlayerControllerMP	onPlayerDestroyBlock(Lnet/minecraft/util/BlockPos;Lnet/minecraft/util/EnumFacing;)Z	184	com/alan/clients/component/impl/player/SlotComponent.getItemStack()Lnet/minecraft/item/ItemStack;
+HOOK	net/minecraft/client/multiplayer/PlayerControllerMP	clickBlock(Lnet/minecraft/util/BlockPos;Lnet/minecraft/util/EnumFacing;)Z	184	com/alan/clients/component/impl/player/SlotComponent.getItemStack()Lnet/minecraft/item/ItemStack;
+HOOK	net/minecraft/client/multiplayer/PlayerControllerMP	clickBlock(Lnet/minecraft/util/BlockPos;Lnet/minecraft/util/EnumFacing;)Z	184	de/florianmichael/vialoadingbase/ViaLoadingBase.getInstance()Lde/florianmichael/vialoadingbase/ViaLoadingBase;
+HOOK	net/minecraft/client/multiplayer/PlayerControllerMP	clickBlock(Lnet/minecraft/util/BlockPos;Lnet/minecraft/util/EnumFacing;)Z	182	de/florianmichael/vialoadingbase/ViaLoadingBase.getTargetVersion()Lcom/viaversion/viaversion/api/protocol/version/ProtocolVersion;
+HOOK	net/minecraft/client/multiplayer/PlayerControllerMP	clickBlock(Lnet/minecraft/util/BlockPos;Lnet/minecraft/util/EnumFacing;)Z	184	de/florianmichael/vialoadingbase/ViaLoadingBase.getInstance()Lde/florianmichael/vialoadingbase/ViaLoadingBase;
+HOOK	net/minecraft/client/multiplayer/PlayerControllerMP	clickBlock(Lnet/minecraft/util/BlockPos;Lnet/minecraft/util/EnumFacing;)Z	182	de/florianmichael/vialoadingbase/ViaLoadingBase.getTargetVersion()Lcom/viaversion/viaversion/api/protocol/version/ProtocolVersion;
+HOOK	net/minecraft/client/multiplayer/PlayerControllerMP	clickBlock(Lnet/minecraft/util/BlockPos;Lnet/minecraft/util/EnumFacing;)Z	183	com/alan/clients/newevent/impl/other/BlockDamageEvent.<init>(Lnet/minecraft/client/entity/EntityPlayerSP;Lnet/minecraft/world/World;Lnet/minecraft/util/BlockPos;)V
+HOOK	net/minecraft/client/multiplayer/PlayerControllerMP	clickBlock(Lnet/minecraft/util/BlockPos;Lnet/minecraft/util/EnumFacing;)Z	178	com/alan/clients/Client.aLcom/alan/clients/Client;
+HOOK	net/minecraft/client/multiplayer/PlayerControllerMP	clickBlock(Lnet/minecraft/util/BlockPos;Lnet/minecraft/util/EnumFacing;)Z	182	com/alan/clients/Client.e()Lcom/alan/clients/newevent/bus/impl/EventBus;
+HOOK	net/minecraft/client/multiplayer/PlayerControllerMP	clickBlock(Lnet/minecraft/util/BlockPos;Lnet/minecraft/util/EnumFacing;)Z	182	com/alan/clients/newevent/bus/impl/EventBus.d(Ljava/lang/Object;)V
+HOOK	net/minecraft/client/multiplayer/PlayerControllerMP	clickBlock(Lnet/minecraft/util/BlockPos;Lnet/minecraft/util/EnumFacing;)Z	184	com/alan/clients/component/impl/player/SlotComponent.getItemStack()Lnet/minecraft/item/ItemStack;
+HOOK	net/minecraft/client/multiplayer/PlayerControllerMP	onPlayerDamageBlock(Lnet/minecraft/util/BlockPos;Lnet/minecraft/util/EnumFacing;)Z	184	de/florianmichael/vialoadingbase/ViaLoadingBase.getInstance()Lde/florianmichael/vialoadingbase/ViaLoadingBase;
+HOOK	net/minecraft/client/multiplayer/PlayerControllerMP	onPlayerDamageBlock(Lnet/minecraft/util/BlockPos;Lnet/minecraft/util/EnumFacing;)Z	182	de/florianmichael/vialoadingbase/ViaLoadingBase.getTargetVersion()Lcom/viaversion/viaversion/api/protocol/version/ProtocolVersion;
+HOOK	net/minecraft/client/multiplayer/PlayerControllerMP	onPlayerDamageBlock(Lnet/minecraft/util/BlockPos;Lnet/minecraft/util/EnumFacing;)Z	184	de/florianmichael/vialoadingbase/ViaLoadingBase.getInstance()Lde/florianmichael/vialoadingbase/ViaLoadingBase;
+HOOK	net/minecraft/client/multiplayer/PlayerControllerMP	onPlayerDamageBlock(Lnet/minecraft/util/BlockPos;Lnet/minecraft/util/EnumFacing;)Z	182	de/florianmichael/vialoadingbase/ViaLoadingBase.getTargetVersion()Lcom/viaversion/viaversion/api/protocol/version/ProtocolVersion;
+HOOK	net/minecraft/client/multiplayer/PlayerControllerMP	isHittingPosition(Lnet/minecraft/util/BlockPos;)Z	184	com/alan/clients/component/impl/player/SlotComponent.getItemStack()Lnet/minecraft/item/ItemStack;
+HOOK	net/minecraft/client/multiplayer/PlayerControllerMP	syncCurrentPlayItem()V	183	com/alan/clients/newevent/impl/inventory/SyncCurrentItemEvent.<init>(I)V
+HOOK	net/minecraft/client/multiplayer/PlayerControllerMP	syncCurrentPlayItem()V	178	com/alan/clients/Client.aLcom/alan/clients/Client;
+HOOK	net/minecraft/client/multiplayer/PlayerControllerMP	syncCurrentPlayItem()V	182	com/alan/clients/Client.e()Lcom/alan/clients/newevent/bus/impl/EventBus;
+HOOK	net/minecraft/client/multiplayer/PlayerControllerMP	syncCurrentPlayItem()V	182	com/alan/clients/newevent/bus/impl/EventBus.d(Ljava/lang/Object;)V
+HOOK	net/minecraft/client/multiplayer/PlayerControllerMP	syncCurrentPlayItem()V	182	com/alan/clients/newevent/impl/inventory/SyncCurrentItemEvent.cX()I
+HOOK	net/minecraft/client/multiplayer/PlayerControllerMP	onPlayerRightClick(Lnet/minecraft/client/entity/EntityPlayerSP;Lnet/minecraft/client/multiplayer/WorldClient;Lnet/minecraft/item/ItemStack;Lnet/minecraft/util/BlockPos;Lnet/minecraft/util/EnumFacing;Lnet/minecraft/util/Vec3;)Z	184	de/florianmichael/vialoadingbase/ViaLoadingBase.getInstance()Lde/florianmichael/vialoadingbase/ViaLoadingBase;
+HOOK	net/minecraft/client/multiplayer/PlayerControllerMP	onPlayerRightClick(Lnet/minecraft/client/entity/EntityPlayerSP;Lnet/minecraft/client/multiplayer/WorldClient;Lnet/minecraft/item/ItemStack;Lnet/minecraft/util/BlockPos;Lnet/minecraft/util/EnumFacing;Lnet/minecraft/util/Vec3;)Z	182	de/florianmichael/vialoadingbase/ViaLoadingBase.getTargetVersion()Lcom/viaversion/viaversion/api/protocol/version/ProtocolVersion;
+HOOK	net/minecraft/client/multiplayer/PlayerControllerMP	sendUseItem(Lnet/minecraft/entity/player/EntityPlayer;Lnet/minecraft/world/World;Lnet/minecraft/item/ItemStack;)Z	184	de/florianmichael/vialoadingbase/ViaLoadingBase.getInstance()Lde/florianmichael/vialoadingbase/ViaLoadingBase;
+HOOK	net/minecraft/client/multiplayer/PlayerControllerMP	sendUseItem(Lnet/minecraft/entity/player/EntityPlayer;Lnet/minecraft/world/World;Lnet/minecraft/item/ItemStack;)Z	182	de/florianmichael/vialoadingbase/ViaLoadingBase.getTargetVersion()Lcom/viaversion/viaversion/api/protocol/version/ProtocolVersion;
+HOOK	net/minecraft/client/multiplayer/PlayerControllerMP	sendUseItem(Lnet/minecraft/entity/player/EntityPlayer;Lnet/minecraft/world/World;Lnet/minecraft/item/ItemStack;)Z	184	com/alan/clients/component/impl/player/SlotComponent.bQ()I
+HOOK	net/minecraft/client/multiplayer/PlayerControllerMP	sendUseItem(Lnet/minecraft/entity/player/EntityPlayer;Lnet/minecraft/world/World;Lnet/minecraft/item/ItemStack;)Z	184	com/alan/clients/component/impl/player/SlotComponent.bQ()I
+HOOK	net/minecraft/client/multiplayer/PlayerControllerMP	windowClick(IIIILnet/minecraft/entity/player/EntityPlayer;)Lnet/minecraft/item/ItemStack;	184	de/florianmichael/vialoadingbase/ViaLoadingBase.getInstance()Lde/florianmichael/vialoadingbase/ViaLoadingBase;
+HOOK	net/minecraft/client/multiplayer/PlayerControllerMP	windowClick(IIIILnet/minecraft/entity/player/EntityPlayer;)Lnet/minecraft/item/ItemStack;	182	de/florianmichael/vialoadingbase/ViaLoadingBase.getTargetVersion()Lcom/viaversion/viaversion/api/protocol/version/ProtocolVersion;
+HOOK	net/minecraft/client/multiplayer/PlayerControllerMP	windowClick(IIIILnet/minecraft/entity/player/EntityPlayer;)Lnet/minecraft/item/ItemStack;	184	de/florianmichael/vialoadingbase/ViaLoadingBase.getInstance()Lde/florianmichael/vialoadingbase/ViaLoadingBase;
+HOOK	net/minecraft/client/multiplayer/PlayerControllerMP	windowClick(IIIILnet/minecraft/entity/player/EntityPlayer;)Lnet/minecraft/item/ItemStack;	182	de/florianmichael/vialoadingbase/ViaLoadingBase.getTargetVersion()Lcom/viaversion/viaversion/api/protocol/version/ProtocolVersion;
+HOOK	net/minecraft/client/multiplayer/PlayerControllerMP	windowClick(IIIILnet/minecraft/entity/player/EntityPlayer;)Lnet/minecraft/item/ItemStack;	184	de/florianmichael/vialoadingbase/ViaLoadingBase.getInstance()Lde/florianmichael/vialoadingbase/ViaLoadingBase;
+HOOK	net/minecraft/client/multiplayer/PlayerControllerMP	windowClick(IIIILnet/minecraft/entity/player/EntityPlayer;)Lnet/minecraft/item/ItemStack;	182	de/florianmichael/vialoadingbase/ViaLoadingBase.getTargetVersion()Lcom/viaversion/viaversion/api/protocol/version/ProtocolVersion;
+HOOK	net/minecraft/client/multiplayer/PlayerControllerMP	windowClick(IIIILnet/minecraft/entity/player/EntityPlayer;)Lnet/minecraft/item/ItemStack;	182	com/alan/clients/module/impl/player/Manager.jJ()Z
+HOOK	net/minecraft/client/multiplayer/PlayerControllerMP	windowClick(IIIILnet/minecraft/entity/player/EntityPlayer;)Lnet/minecraft/item/ItemStack;	182	com/alan/clients/module/impl/player/Manager.kb()Z
+HOOK	net/minecraft/client/multiplayer/PlayerControllerMP	windowClick(IIIILnet/minecraft/entity/player/EntityPlayer;)Lnet/minecraft/item/ItemStack;	182	com/alan/clients/module/impl/player/Stealer.kw()I
+HOOK	net/minecraft/client/multiplayer/PlayerControllerMP	windowClick(IIIILnet/minecraft/entity/player/EntityPlayer;)Lnet/minecraft/item/ItemStack;	184	de/florianmichael/vialoadingbase/ViaLoadingBase.getInstance()Lde/florianmichael/vialoadingbase/ViaLoadingBase;
+HOOK	net/minecraft/client/multiplayer/PlayerControllerMP	windowClick(IIIILnet/minecraft/entity/player/EntityPlayer;)Lnet/minecraft/item/ItemStack;	182	de/florianmichael/vialoadingbase/ViaLoadingBase.getTargetVersion()Lcom/viaversion/viaversion/api/protocol/version/ProtocolVersion;
+HOOK	net/minecraft/client/multiplayer/PlayerControllerMP	windowClick(IIIILnet/minecraft/entity/player/EntityPlayer;)Lnet/minecraft/item/ItemStack;	178	de/florianmichael/vialoadingbase/netty/handler/VLBViaDecodeHandler.stateIdI
+HOOK	net/minecraft/client/multiplayer/ServerList	loadServerList()V	178	com/alan/clients/Client.bLjava/lang/String;
+HOOK	net/minecraft/client/multiplayer/ServerList	saveServerList()V	178	com/alan/clients/Client.bLjava/lang/String;
+FIELD	net/minecraft/client/network/NetHandlerPlayClient	bEi	Lcom/alan/clients/module/impl/exploit/Disabler;
+HOOK	net/minecraft/client/network/NetHandlerPlayClient	<init>(Lnet/minecraft/client/Minecraft;Lnet/minecraft/client/gui/GuiScreen;Lnet/minecraft/network/NetworkManager;Lcom/mojang/authlib/GameProfile;)V	178	com/alan/clients/Client.aLcom/alan/clients/Client;
+HOOK	net/minecraft/client/network/NetHandlerPlayClient	<init>(Lnet/minecraft/client/Minecraft;Lnet/minecraft/client/gui/GuiScreen;Lnet/minecraft/network/NetworkManager;Lcom/mojang/authlib/GameProfile;)V	182	com/alan/clients/Client.g()Lcom/alan/clients/module/api/manager/ModuleManager;
+HOOK	net/minecraft/client/network/NetHandlerPlayClient	<init>(Lnet/minecraft/client/Minecraft;Lnet/minecraft/client/gui/GuiScreen;Lnet/minecraft/network/NetworkManager;Lcom/mojang/authlib/GameProfile;)V	182	com/alan/clients/module/api/manager/ModuleManager.c(Ljava/lang/Class;)Lcom/alan/clients/module/Module;
+HOOK	net/minecraft/client/network/NetHandlerPlayClient	handleJoinGame(Lnet/minecraft/network/play/server/S01PacketJoinGame;)V	184	com/alan/clients/command/CommandUsageTracker.sJ()Lcom/alan/clients/command/CommandUsageTracker;
+HOOK	net/minecraft/client/network/NetHandlerPlayClient	handleJoinGame(Lnet/minecraft/network/play/server/S01PacketJoinGame;)V	182	com/alan/clients/command/CommandUsageTracker.bA(Ljava/lang/String;)V
+HOOK	net/minecraft/client/network/NetHandlerPlayClient	handleJoinGame(Lnet/minecraft/network/play/server/S01PacketJoinGame;)V	182	com/alan/clients/module/impl/exploit/Disabler.isEnabled()Z
+HOOK	net/minecraft/client/network/NetHandlerPlayClient	handleJoinGame(Lnet/minecraft/network/play/server/S01PacketJoinGame;)V	180	com/alan/clients/module/impl/exploit/Disabler.wsLcom/alan/clients/value/impl/BooleanValue;
+HOOK	net/minecraft/client/network/NetHandlerPlayClient	handleJoinGame(Lnet/minecraft/network/play/server/S01PacketJoinGame;)V	182	com/alan/clients/value/impl/BooleanValue.wo()Ljava/lang/Object;
+HOOK	net/minecraft/client/network/NetHandlerPlayClient	handleJoinGame(Lnet/minecraft/network/play/server/S01PacketJoinGame;)V	180	com/alan/clients/module/impl/exploit/Disabler.wsLcom/alan/clients/value/impl/BooleanValue;
+HOOK	net/minecraft/client/network/NetHandlerPlayClient	handleJoinGame(Lnet/minecraft/network/play/server/S01PacketJoinGame;)V	182	com/alan/clients/value/impl/BooleanValue.wu()Lcom/alan/clients/value/Mode;
+HOOK	net/minecraft/client/network/NetHandlerPlayClient	handleJoinGame(Lnet/minecraft/network/play/server/S01PacketJoinGame;)V	180	com/alan/clients/module/impl/exploit/disabler/VulcanChecksDisabler.zxLcom/alan/clients/value/impl/BooleanValue;
+HOOK	net/minecraft/client/network/NetHandlerPlayClient	handleJoinGame(Lnet/minecraft/network/play/server/S01PacketJoinGame;)V	182	com/alan/clients/value/impl/BooleanValue.wo()Ljava/lang/Object;
+HOOK	net/minecraft/client/network/NetHandlerPlayClient	b(Lnet/minecraft/network/play/server/n;)V	178	com/alan/clients/Client.aLcom/alan/clients/Client;
+HOOK	net/minecraft/client/network/NetHandlerPlayClient	b(Lnet/minecraft/network/play/server/n;)V	182	com/alan/clients/Client.n()Lcom/alan/clients/anticheat/CheatDetector;
+HOOK	net/minecraft/client/network/NetHandlerPlayClient	b(Lnet/minecraft/network/play/server/n;)V	182	com/alan/clients/anticheat/CheatDetector.H()Lcom/alan/clients/anticheat/listener/RegistrationListener;
+HOOK	net/minecraft/client/network/NetHandlerPlayClient	b(Lnet/minecraft/network/play/server/n;)V	182	com/alan/clients/anticheat/listener/RegistrationListener.b(Lnet/minecraft/client/entity/EntityOtherPlayerMP;)V
+HOOK	net/minecraft/client/network/NetHandlerPlayClient	handlePlayerPosLook(Lnet/minecraft/network/play/server/S08PacketPlayerPosLook;)V	183	com/alan/clients/newevent/impl/other/TeleportEvent.<init>(Lnet/minecraft/network/play/client/C03PacketPlayer;DDDFF)V
+HOOK	net/minecraft/client/network/NetHandlerPlayClient	handlePlayerPosLook(Lnet/minecraft/network/play/server/S08PacketPlayerPosLook;)V	178	com/alan/clients/Client.aLcom/alan/clients/Client;
+HOOK	net/minecraft/client/network/NetHandlerPlayClient	handlePlayerPosLook(Lnet/minecraft/network/play/server/S08PacketPlayerPosLook;)V	182	com/alan/clients/Client.e()Lcom/alan/clients/newevent/bus/impl/EventBus;
+HOOK	net/minecraft/client/network/NetHandlerPlayClient	handlePlayerPosLook(Lnet/minecraft/network/play/server/S08PacketPlayerPosLook;)V	182	com/alan/clients/newevent/bus/impl/EventBus.d(Ljava/lang/Object;)V
+HOOK	net/minecraft/client/network/NetHandlerPlayClient	handlePlayerPosLook(Lnet/minecraft/network/play/server/S08PacketPlayerPosLook;)V	182	com/alan/clients/newevent/impl/other/TeleportEvent.isCancelled()Z
+HOOK	net/minecraft/client/network/NetHandlerPlayClient	handlePlayerPosLook(Lnet/minecraft/network/play/server/S08PacketPlayerPosLook;)V	182	com/alan/clients/newevent/impl/other/TeleportEvent.getPosX()D
+HOOK	net/minecraft/client/network/NetHandlerPlayClient	handlePlayerPosLook(Lnet/minecraft/network/play/server/S08PacketPlayerPosLook;)V	182	com/alan/clients/newevent/impl/other/TeleportEvent.getPosY()D
+HOOK	net/minecraft/client/network/NetHandlerPlayClient	handlePlayerPosLook(Lnet/minecraft/network/play/server/S08PacketPlayerPosLook;)V	182	com/alan/clients/newevent/impl/other/TeleportEvent.getPosZ()D
+HOOK	net/minecraft/client/network/NetHandlerPlayClient	handlePlayerPosLook(Lnet/minecraft/network/play/server/S08PacketPlayerPosLook;)V	182	com/alan/clients/newevent/impl/other/TeleportEvent.getYaw()F
+HOOK	net/minecraft/client/network/NetHandlerPlayClient	handlePlayerPosLook(Lnet/minecraft/network/play/server/S08PacketPlayerPosLook;)V	182	com/alan/clients/newevent/impl/other/TeleportEvent.getPitch()F
+HOOK	net/minecraft/client/network/NetHandlerPlayClient	handlePlayerPosLook(Lnet/minecraft/network/play/server/S08PacketPlayerPosLook;)V	184	de/florianmichael/vialoadingbase/ViaLoadingBase.getInstance()Lde/florianmichael/vialoadingbase/ViaLoadingBase;
+HOOK	net/minecraft/client/network/NetHandlerPlayClient	handlePlayerPosLook(Lnet/minecraft/network/play/server/S08PacketPlayerPosLook;)V	182	de/florianmichael/vialoadingbase/ViaLoadingBase.getTargetVersion()Lcom/viaversion/viaversion/api/protocol/version/ProtocolVersion;
+HOOK	net/minecraft/client/network/NetHandlerPlayClient	onDisconnect(Lnet/minecraft/util/IChatComponent;)V	183	com/alan/clients/ui/menu/impl/main/MainMenu.<init>()V
+HOOK	net/minecraft/client/network/NetHandlerPlayClient	handleConfirmTransaction(Lnet/minecraft/network/play/server/S32PacketConfirmTransaction;)V	184	de/florianmichael/vialoadingbase/ViaLoadingBase.getInstance()Lde/florianmichael/vialoadingbase/ViaLoadingBase;
+HOOK	net/minecraft/client/network/NetHandlerPlayClient	handleConfirmTransaction(Lnet/minecraft/network/play/server/S32PacketConfirmTransaction;)V	182	de/florianmichael/vialoadingbase/ViaLoadingBase.getTargetVersion()Lcom/viaversion/viaversion/api/protocol/version/ProtocolVersion;
+INTERFACE	net/minecraft/client/particle/EntityParticleEmitter	com/alan/clients/util/interfaces/InstanceAccess
+INTERFACE	net/minecraft/client/renderer/EntityRenderer	com/alan/clients/util/interfaces/InstanceAccess
+FIELD	net/minecraft/client/renderer/EntityRenderer	bJq	Lrip/vantage/commons/util/time/StopWatch;
+HOOK	net/minecraft/client/renderer/EntityRenderer	<init>(Lnet/minecraft/client/Minecraft;Lnet/minecraft/client/resources/IResourceManager;)V	183	rip/vantage/commons/util/time/StopWatch.<init>()V
+HOOK	net/minecraft/client/renderer/EntityRenderer	getMouseOver(F)V	183	com/alan/clients/newevent/impl/render/MouseOverEvent.<init>(DF)V
+HOOK	net/minecraft/client/renderer/EntityRenderer	getMouseOver(F)V	178	com/alan/clients/Client.aLcom/alan/clients/Client;
+HOOK	net/minecraft/client/renderer/EntityRenderer	getMouseOver(F)V	182	com/alan/clients/Client.e()Lcom/alan/clients/newevent/bus/impl/EventBus;
+HOOK	net/minecraft/client/renderer/EntityRenderer	getMouseOver(F)V	182	com/alan/clients/newevent/bus/impl/EventBus.d(Ljava/lang/Object;)V
+HOOK	net/minecraft/client/renderer/EntityRenderer	getMouseOver(F)V	182	com/alan/clients/newevent/impl/render/MouseOverEvent.dA()D
+HOOK	net/minecraft/client/renderer/EntityRenderer	getMouseOver(F)V	182	com/alan/clients/newevent/impl/render/MouseOverEvent.dB()F
+HOOK	net/minecraft/client/renderer/EntityRenderer	getMouseOver(F)V	182	com/alan/clients/newevent/impl/render/MouseOverEvent.dC()Lnet/minecraft/util/MovingObjectPosition;
+HOOK	net/minecraft/client/renderer/EntityRenderer	getMouseOver(F)V	182	com/alan/clients/newevent/impl/render/MouseOverEvent.dC()Lnet/minecraft/util/MovingObjectPosition;
+HOOK	net/minecraft/client/renderer/EntityRenderer	IT()V	178	com/alan/clients/Client.aLcom/alan/clients/Client;
+HOOK	net/minecraft/client/renderer/EntityRenderer	IT()V	182	com/alan/clients/Client.g()Lcom/alan/clients/module/api/manager/ModuleManager;
+HOOK	net/minecraft/client/renderer/EntityRenderer	IT()V	182	com/alan/clients/module/api/manager/ModuleManager.c(Ljava/lang/Class;)Lcom/alan/clients/module/Module;
+HOOK	net/minecraft/client/renderer/EntityRenderer	IT()V	182	com/alan/clients/module/impl/player/Scaffold.ki()Z
+HOOK	net/minecraft/client/renderer/EntityRenderer	am(F)V	178	com/alan/clients/Client.aLcom/alan/clients/Client;
+HOOK	net/minecraft/client/renderer/EntityRenderer	am(F)V	182	com/alan/clients/Client.g()Lcom/alan/clients/module/api/manager/ModuleManager;
+HOOK	net/minecraft/client/renderer/EntityRenderer	am(F)V	182	com/alan/clients/module/api/manager/ModuleManager.c(Ljava/lang/Class;)Lcom/alan/clients/module/Module;
+HOOK	net/minecraft/client/renderer/EntityRenderer	am(F)V	182	com/alan/clients/module/impl/render/HurtCamera.isEnabled()Z
+HOOK	net/minecraft/client/renderer/EntityRenderer	am(F)V	182	com/alan/clients/module/impl/movement/LongJump.isEnabled()Z
+HOOK	net/minecraft/client/renderer/EntityRenderer	am(F)V	180	com/alan/clients/module/impl/movement/LongJump.modeLcom/alan/clients/value/impl/ModeValue;
+HOOK	net/minecraft/client/renderer/EntityRenderer	am(F)V	182	com/alan/clients/value/impl/ModeValue.wo()Ljava/lang/Object;
+HOOK	net/minecraft/client/renderer/EntityRenderer	am(F)V	182	com/alan/clients/value/Mode.getName()Ljava/lang/String;
+HOOK	net/minecraft/client/renderer/EntityRenderer	am(F)V	182	com/alan/clients/module/impl/render/HurtCamera.isEnabled()Z
+HOOK	net/minecraft/client/renderer/EntityRenderer	am(F)V	182	com/alan/clients/module/impl/movement/LongJump.isEnabled()Z
+HOOK	net/minecraft/client/renderer/EntityRenderer	am(F)V	180	com/alan/clients/module/impl/movement/LongJump.modeLcom/alan/clients/value/impl/ModeValue;
+HOOK	net/minecraft/client/renderer/EntityRenderer	am(F)V	182	com/alan/clients/value/impl/ModeValue.wo()Ljava/lang/Object;
+HOOK	net/minecraft/client/renderer/EntityRenderer	am(F)V	182	com/alan/clients/value/Mode.getName()Ljava/lang/String;
+HOOK	net/minecraft/client/renderer/EntityRenderer	am(F)V	182	com/alan/clients/module/impl/render/HurtCamera.isEnabled()Z
+HOOK	net/minecraft/client/renderer/EntityRenderer	am(F)V	182	com/alan/clients/module/impl/render/HurtCamera.isEnabled()Z
+HOOK	net/minecraft/client/renderer/EntityRenderer	am(F)V	180	com/alan/clients/module/impl/render/HurtCamera.intensityLcom/alan/clients/value/impl/NumberValue;
+HOOK	net/minecraft/client/renderer/EntityRenderer	am(F)V	182	com/alan/clients/value/impl/NumberValue.wo()Ljava/lang/Object;
+HOOK	net/minecraft/client/renderer/EntityRenderer	orientCamera(F)V	178	com/alan/clients/Client.aLcom/alan/clients/Client;
+HOOK	net/minecraft/client/renderer/EntityRenderer	orientCamera(F)V	182	com/alan/clients/Client.g()Lcom/alan/clients/module/api/manager/ModuleManager;
+HOOK	net/minecraft/client/renderer/EntityRenderer	orientCamera(F)V	182	com/alan/clients/module/api/manager/ModuleManager.c(Ljava/lang/Class;)Lcom/alan/clients/module/Module;
+HOOK	net/minecraft/client/renderer/EntityRenderer	orientCamera(F)V	182	com/alan/clients/module/Module.isEnabled()Z
+HOOK	net/minecraft/client/renderer/EntityRenderer	orientCamera(F)V	182	com/alan/clients/module/impl/render/FreeLook.isEnabled()Z
+HOOK	net/minecraft/client/renderer/EntityRenderer	orientCamera(F)V	180	com/alan/clients/module/impl/render/FreeLook.ImF
+HOOK	net/minecraft/client/renderer/EntityRenderer	orientCamera(F)V	180	com/alan/clients/module/impl/render/FreeLook.invertPitchLcom/alan/clients/value/impl/BooleanValue;
+HOOK	net/minecraft/client/renderer/EntityRenderer	orientCamera(F)V	182	com/alan/clients/value/impl/BooleanValue.wo()Ljava/lang/Object;
+HOOK	net/minecraft/client/renderer/EntityRenderer	orientCamera(F)V	182	com/alan/clients/module/impl/render/FreeLook.isEnabled()Z
+HOOK	net/minecraft/client/renderer/EntityRenderer	orientCamera(F)V	180	com/alan/clients/module/impl/render/FreeLook.IlF
+HOOK	net/minecraft/client/renderer/EntityRenderer	setupCameraTransform(FI)V	183	com/alan/clients/newevent/impl/render/ViewBobbingEvent.<init>(I)V
+HOOK	net/minecraft/client/renderer/EntityRenderer	setupCameraTransform(FI)V	182	com/alan/clients/newevent/impl/render/ViewBobbingEvent.isCancelled()Z
+HOOK	net/minecraft/client/renderer/EntityRenderer	renderHand(FIZZZ)V	183	com/alan/clients/newevent/impl/render/ViewBobbingEvent.<init>(I)V
+HOOK	net/minecraft/client/renderer/EntityRenderer	renderHand(FIZZZ)V	182	com/alan/clients/newevent/impl/render/ViewBobbingEvent.isCancelled()Z
+HOOK	net/minecraft/client/renderer/EntityRenderer	renderHand(FIZZZ)V	183	com/alan/clients/newevent/impl/render/ViewBobbingEvent.<init>(I)V
+HOOK	net/minecraft/client/renderer/EntityRenderer	renderHand(FIZZZ)V	182	com/alan/clients/newevent/impl/render/ViewBobbingEvent.isCancelled()Z
+HOOK	net/minecraft/client/renderer/EntityRenderer	updateCameraAndRender(FJ)V	182	com/alan/clients/module/impl/render/FreeLook.isEnabled()Z
+HOOK	net/minecraft/client/renderer/EntityRenderer	updateCameraAndRender(FJ)V	184	com/alan/clients/util/render/RenderUtil.createFrameBuffer(Lnet/minecraft/client/shader/Framebuffer;)Lnet/minecraft/client/shader/Framebuffer;
+HOOK	net/minecraft/client/renderer/EntityRenderer	updateCameraAndRender(FJ)V	178	com/alan/clients/Client.aLcom/alan/clients/Client;
+HOOK	net/minecraft/client/renderer/EntityRenderer	updateCameraAndRender(FJ)V	182	com/alan/clients/Client.e()Lcom/alan/clients/newevent/bus/impl/EventBus;
+HOOK	net/minecraft/client/renderer/EntityRenderer	updateCameraAndRender(FJ)V	183	com/alan/clients/newevent/impl/render/Render2DEvent.<init>(Lnet/minecraft/client/gui/ScaledResolution;F)V
+HOOK	net/minecraft/client/renderer/EntityRenderer	updateCameraAndRender(FJ)V	182	com/alan/clients/newevent/bus/impl/EventBus.d(Ljava/lang/Object;)V
+HOOK	net/minecraft/client/renderer/EntityRenderer	updateCameraAndRender(FJ)V	180	com/alan/clients/module/impl/render/Interface.aocLcom/alan/clients/value/impl/BooleanValue;
+HOOK	net/minecraft/client/renderer/EntityRenderer	updateCameraAndRender(FJ)V	182	com/alan/clients/value/impl/BooleanValue.wo()Ljava/lang/Object;
+HOOK	net/minecraft/client/renderer/EntityRenderer	updateCameraAndRender(FJ)V	184	com/alan/clients/util/shader/ShaderUtil.c(Lnet/minecraft/client/gui/ScaledResolution;)V
+HOOK	net/minecraft/client/renderer/EntityRenderer	updateCameraAndRender(FJ)V	182	rip/vantage/commons/util/time/StopWatch.aX()V
+HOOK	net/minecraft/client/renderer/EntityRenderer	updateCameraAndRender(FJ)V	178	com/alan/clients/Client.aLcom/alan/clients/Client;
+HOOK	net/minecraft/client/renderer/EntityRenderer	updateCameraAndRender(FJ)V	182	com/alan/clients/Client.e()Lcom/alan/clients/newevent/bus/impl/EventBus;
+HOOK	net/minecraft/client/renderer/EntityRenderer	updateCameraAndRender(FJ)V	183	com/alan/clients/newevent/impl/render/RenderGuiEvent.<init>()V
+HOOK	net/minecraft/client/renderer/EntityRenderer	updateCameraAndRender(FJ)V	182	com/alan/clients/newevent/bus/impl/EventBus.d(Ljava/lang/Object;)V
+HOOK	net/minecraft/client/renderer/EntityRenderer	renderWorldPass(IFJ)V	178	com/alan/clients/Client.aLcom/alan/clients/Client;
+HOOK	net/minecraft/client/renderer/EntityRenderer	renderWorldPass(IFJ)V	182	com/alan/clients/Client.e()Lcom/alan/clients/newevent/bus/impl/EventBus;
+HOOK	net/minecraft/client/renderer/EntityRenderer	renderWorldPass(IFJ)V	183	com/alan/clients/newevent/impl/render/Render3DEvent.<init>(F)V
+HOOK	net/minecraft/client/renderer/EntityRenderer	renderWorldPass(IFJ)V	182	com/alan/clients/newevent/bus/impl/EventBus.d(Ljava/lang/Object;)V
+HOOK	net/minecraft/client/renderer/EntityRenderer	addRainParticles()V	178	com/alan/clients/Client.aLcom/alan/clients/Client;
+HOOK	net/minecraft/client/renderer/EntityRenderer	addRainParticles()V	182	com/alan/clients/Client.g()Lcom/alan/clients/module/api/manager/ModuleManager;
+HOOK	net/minecraft/client/renderer/EntityRenderer	addRainParticles()V	182	com/alan/clients/module/api/manager/ModuleManager.c(Ljava/lang/Class;)Lcom/alan/clients/module/Module;
+HOOK	net/minecraft/client/renderer/EntityRenderer	addRainParticles()V	182	com/alan/clients/module/impl/render/Ambience.kF()Z
+HOOK	net/minecraft/client/renderer/EntityRenderer	ar(F)V	178	com/alan/clients/Client.aLcom/alan/clients/Client;
+HOOK	net/minecraft/client/renderer/EntityRenderer	ar(F)V	182	com/alan/clients/Client.g()Lcom/alan/clients/module/api/manager/ModuleManager;
+HOOK	net/minecraft/client/renderer/EntityRenderer	ar(F)V	182	com/alan/clients/module/api/manager/ModuleManager.c(Ljava/lang/Class;)Lcom/alan/clients/module/Module;
+HOOK	net/minecraft/client/renderer/EntityRenderer	ar(F)V	182	com/alan/clients/module/impl/render/Ambience.getFloatTemperature(Lnet/minecraft/util/BlockPos;Lnet/minecraft/world/biome/BiomeGenBase;)F
+HOOK	net/minecraft/client/renderer/EntityRenderer	ar(F)V	182	com/alan/clients/module/impl/render/Ambience.isEnabled()Z
+HOOK	net/minecraft/client/renderer/EntityRenderer	ar(F)V	180	com/alan/clients/module/impl/render/Ambience.snowColorLcom/alan/clients/value/impl/ColorValue;
+HOOK	net/minecraft/client/renderer/EntityRenderer	ar(F)V	182	com/alan/clients/value/impl/ColorValue.wo()Ljava/lang/Object;
+HOOK	net/minecraft/client/renderer/EntityRenderer	ar(F)V	182	com/alan/clients/module/impl/render/Ambience.kH()Lcom/alan/clients/value/impl/ModeValue;
+HOOK	net/minecraft/client/renderer/EntityRenderer	ar(F)V	182	com/alan/clients/value/impl/ModeValue.wo()Ljava/lang/Object;
+HOOK	net/minecraft/client/renderer/EntityRenderer	ar(F)V	182	com/alan/clients/value/Mode.getName()Ljava/lang/String;
+HOOK	net/minecraft/client/renderer/EntityRenderer	ar(F)V	182	com/alan/clients/module/impl/render/Ambience.kH()Lcom/alan/clients/value/impl/ModeValue;
+HOOK	net/minecraft/client/renderer/EntityRenderer	ar(F)V	182	com/alan/clients/value/impl/ModeValue.wo()Ljava/lang/Object;
+HOOK	net/minecraft/client/renderer/EntityRenderer	ar(F)V	182	com/alan/clients/value/Mode.getName()Ljava/lang/String;
+HOOK	net/minecraft/client/renderer/EntityRenderer	Jc()V	184	com/alan/clients/util/render/StencilUtil.c(Lnet/minecraft/client/shader/Framebuffer;)V
+HOOK	net/minecraft/client/renderer/InventoryEffectRenderer	drawActivePotionEffects()V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.b(Ljava/lang/String;DDI)I
+HOOK	net/minecraft/client/renderer/InventoryEffectRenderer	drawActivePotionEffects()V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.b(Ljava/lang/String;DDI)I
+HOOK	net/minecraft/client/renderer/InventoryEffectRenderer	drawActivePotionEffects()V	178	com/alan/clients/Client.aLcom/alan/clients/Client;
+HOOK	net/minecraft/client/renderer/InventoryEffectRenderer	drawActivePotionEffects()V	182	com/alan/clients/Client.g()Lcom/alan/clients/module/api/manager/ModuleManager;
+HOOK	net/minecraft/client/renderer/InventoryEffectRenderer	drawActivePotionEffects()V	182	com/alan/clients/module/api/manager/ModuleManager.c(Ljava/lang/Class;)Lcom/alan/clients/module/Module;
+HOOK	net/minecraft/client/renderer/InventoryEffectRenderer	drawActivePotionEffects()V	182	com/alan/clients/module/impl/other/AntiCrash.isEnabled()Z
+HOOK	net/minecraft/client/renderer/ItemRenderer	renderItemInFirstPerson(F)V	183	com/alan/clients/newevent/impl/render/RenderItemEvent.<init>(Lnet/minecraft/item/EnumAction;ZFFFLnet/minecraft/item/ItemStack;)V
+HOOK	net/minecraft/client/renderer/ItemRenderer	renderItemInFirstPerson(F)V	178	com/alan/clients/Client.aLcom/alan/clients/Client;
+HOOK	net/minecraft/client/renderer/ItemRenderer	renderItemInFirstPerson(F)V	182	com/alan/clients/Client.e()Lcom/alan/clients/newevent/bus/impl/EventBus;
+HOOK	net/minecraft/client/renderer/ItemRenderer	renderItemInFirstPerson(F)V	182	com/alan/clients/newevent/bus/impl/EventBus.d(Ljava/lang/Object;)V
+HOOK	net/minecraft/client/renderer/ItemRenderer	renderItemInFirstPerson(F)V	182	com/alan/clients/newevent/impl/render/RenderItemEvent.dD()Lnet/minecraft/item/EnumAction;
+HOOK	net/minecraft/client/renderer/ItemRenderer	renderItemInFirstPerson(F)V	182	com/alan/clients/newevent/impl/render/RenderItemEvent.db()Z
+HOOK	net/minecraft/client/renderer/ItemRenderer	renderItemInFirstPerson(F)V	182	com/alan/clients/newevent/impl/render/RenderItemEvent.dE()F
+HOOK	net/minecraft/client/renderer/ItemRenderer	renderItemInFirstPerson(F)V	182	com/alan/clients/newevent/impl/render/RenderItemEvent.dF()F
+HOOK	net/minecraft/client/renderer/ItemRenderer	renderItemInFirstPerson(F)V	182	com/alan/clients/newevent/impl/render/RenderItemEvent.isCancelled()Z
+HOOK	net/minecraft/client/renderer/ItemRenderer	renderItemInFirstPerson(F)V	182	com/alan/clients/newevent/impl/render/RenderItemEvent.isCancelled()Z
+INTERFACE	net/minecraft/client/renderer/RenderGlobal	com/alan/clients/util/interfaces/InstanceAccess
+FIELD	net/minecraft/client/renderer/RenderGlobal	bOu	Lrip/vantage/commons/util/time/StopWatch;
+HOOK	net/minecraft/client/renderer/RenderGlobal	<init>(Lnet/minecraft/client/Minecraft;)V	183	rip/vantage/commons/util/time/StopWatch.<init>()V
+HOOK	net/minecraft/client/renderer/RenderGlobal	setupTerrain(Lnet/minecraft/entity/Entity;DLnet/minecraft/client/renderer/culling/ICamera;IZ)V	182	rip/vantage/commons/util/time/StopWatch.aX()V
+HOOK	net/minecraft/client/renderer/RenderGlobal	b(ILnet/minecraft/util/BlockPos;I)V	183	com/alan/clients/newevent/impl/other/BlockDamageEvent.<init>(Lnet/minecraft/client/entity/EntityPlayerSP;Lnet/minecraft/world/World;Lnet/minecraft/util/BlockPos;)V
+HOOK	net/minecraft/client/renderer/RenderGlobal	b(ILnet/minecraft/util/BlockPos;I)V	178	com/alan/clients/Client.aLcom/alan/clients/Client;
+HOOK	net/minecraft/client/renderer/RenderGlobal	b(ILnet/minecraft/util/BlockPos;I)V	182	com/alan/clients/Client.e()Lcom/alan/clients/newevent/bus/impl/EventBus;
+HOOK	net/minecraft/client/renderer/RenderGlobal	b(ILnet/minecraft/util/BlockPos;I)V	182	com/alan/clients/newevent/bus/impl/EventBus.d(Ljava/lang/Object;)V
+HOOK	net/minecraft/client/renderer/entity/Render	a(Lnet/minecraft/entity/Entity;Ljava/lang/String;DDD)V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.getStringWidth(Ljava/lang/String;)I
+HOOK	net/minecraft/client/renderer/entity/Render	a(Lnet/minecraft/entity/Entity;Ljava/lang/String;DDD)V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.a(Ljava/lang/String;DDI)I
+HOOK	net/minecraft/client/renderer/entity/Render	a(Lnet/minecraft/entity/Entity;Ljava/lang/String;DDD)V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.a(Ljava/lang/String;DDI)I
+FIELD	net/minecraft/client/renderer/entity/RenderEntityItem	bUd	Lcom/alan/clients/module/impl/render/ItemPhysics;
+HOOK	net/minecraft/client/renderer/entity/RenderEntityItem	doRender(Lnet/minecraft/entity/item/EntityItem;DDDFF)V	178	com/alan/clients/Client.aLcom/alan/clients/Client;
+HOOK	net/minecraft/client/renderer/entity/RenderEntityItem	doRender(Lnet/minecraft/entity/item/EntityItem;DDDFF)V	182	com/alan/clients/Client.g()Lcom/alan/clients/module/api/manager/ModuleManager;
+HOOK	net/minecraft/client/renderer/entity/RenderEntityItem	doRender(Lnet/minecraft/entity/item/EntityItem;DDDFF)V	182	com/alan/clients/module/api/manager/ModuleManager.c(Ljava/lang/Class;)Lcom/alan/clients/module/Module;
+HOOK	net/minecraft/client/renderer/entity/RenderEntityItem	doRender(Lnet/minecraft/entity/item/EntityItem;DDDFF)V	182	com/alan/clients/module/impl/render/ItemPhysics.isEnabled()Z
+HOOK	net/minecraft/client/renderer/entity/RendererLivingEntity	doRender(Lnet/minecraft/entity/EntityLivingBase;DDDFF)V	183	com/alan/clients/newevent/impl/render/HurtRenderEvent.<init>(Z)V
+HOOK	net/minecraft/client/renderer/entity/RendererLivingEntity	doRender(Lnet/minecraft/entity/EntityLivingBase;DDDFF)V	178	com/alan/clients/Client.aLcom/alan/clients/Client;
+HOOK	net/minecraft/client/renderer/entity/RendererLivingEntity	doRender(Lnet/minecraft/entity/EntityLivingBase;DDDFF)V	182	com/alan/clients/Client.e()Lcom/alan/clients/newevent/bus/impl/EventBus;
+HOOK	net/minecraft/client/renderer/entity/RendererLivingEntity	doRender(Lnet/minecraft/entity/EntityLivingBase;DDDFF)V	182	com/alan/clients/newevent/bus/impl/EventBus.d(Ljava/lang/Object;)V
+HOOK	net/minecraft/client/renderer/entity/RendererLivingEntity	doRender(Lnet/minecraft/entity/EntityLivingBase;DDDFF)V	182	com/alan/clients/newevent/impl/render/HurtRenderEvent.dw()Z
+HOOK	net/minecraft/client/renderer/entity/RendererLivingEntity	setScoreTeamColor(Lnet/minecraft/entity/EntityLivingBase;)Z	184	com/alan/clients/util/font/impl/minecraft/FontRenderer.getFormatFromString(Ljava/lang/String;)Ljava/lang/String;
+HOOK	net/minecraft/client/renderer/entity/RendererLivingEntity	setScoreTeamColor(Lnet/minecraft/entity/EntityLivingBase;)Z	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.getColorCode(C)I
+HOOK	net/minecraft/client/renderer/entity/RendererLivingEntity	renderLayers(Lnet/minecraft/entity/EntityLivingBase;FFFFFFF)V	183	com/alan/clients/newevent/impl/render/RenderLayersEvent.<init>(Lnet/minecraft/entity/EntityLivingBase;Ljava/lang/Runnable;Ljava/lang/Runnable;)V
+HOOK	net/minecraft/client/renderer/entity/RendererLivingEntity	renderLayers(Lnet/minecraft/entity/EntityLivingBase;FFFFFFF)V	178	com/alan/clients/Client.aLcom/alan/clients/Client;
+HOOK	net/minecraft/client/renderer/entity/RendererLivingEntity	renderLayers(Lnet/minecraft/entity/EntityLivingBase;FFFFFFF)V	182	com/alan/clients/Client.e()Lcom/alan/clients/newevent/bus/impl/EventBus;
+HOOK	net/minecraft/client/renderer/entity/RendererLivingEntity	renderLayers(Lnet/minecraft/entity/EntityLivingBase;FFFFFFF)V	182	com/alan/clients/newevent/bus/impl/EventBus.d(Ljava/lang/Object;)V
+HOOK	net/minecraft/client/renderer/entity/RendererLivingEntity	renderLayers(Lnet/minecraft/entity/EntityLivingBase;FFFFFFF)V	182	com/alan/clients/newevent/impl/render/RenderLayersEvent.dI()Ljava/lang/Runnable;
+HOOK	net/minecraft/client/renderer/entity/RendererLivingEntity	renderLayers(Lnet/minecraft/entity/EntityLivingBase;FFFFFFF)V	182	com/alan/clients/newevent/impl/render/RenderLayersEvent.dJ()Ljava/lang/Runnable;
+HOOK	net/minecraft/client/renderer/entity/RendererLivingEntity	renderName(Lnet/minecraft/entity/EntityLivingBase;DDD)V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.getStringWidth(Ljava/lang/String;)I
+HOOK	net/minecraft/client/renderer/entity/RendererLivingEntity	renderName(Lnet/minecraft/entity/EntityLivingBase;DDD)V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.getStringWidth(Ljava/lang/String;)I
+HOOK	net/minecraft/client/renderer/entity/RendererLivingEntity	renderName(Lnet/minecraft/entity/EntityLivingBase;DDD)V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.a(Ljava/lang/String;DDI)I
+HOOK	net/minecraft/client/renderer/entity/RenderItem	a(Lnet/minecraft/item/ItemStack;Lnet/minecraft/client/resources/model/IBakedModel;I)V	183	com/alan/clients/newevent/impl/render/GlintEvent.<init>(ZZLnet/minecraft/item/ItemStack;Lnet/minecraft/client/resources/model/IBakedModel;)V
+HOOK	net/minecraft/client/renderer/entity/RenderItem	a(Lnet/minecraft/item/ItemStack;Lnet/minecraft/client/resources/model/IBakedModel;I)V	178	com/alan/clients/Client.aLcom/alan/clients/Client;
+HOOK	net/minecraft/client/renderer/entity/RenderItem	a(Lnet/minecraft/item/ItemStack;Lnet/minecraft/client/resources/model/IBakedModel;I)V	182	com/alan/clients/Client.e()Lcom/alan/clients/newevent/bus/impl/EventBus;
+HOOK	net/minecraft/client/renderer/entity/RenderItem	a(Lnet/minecraft/item/ItemStack;Lnet/minecraft/client/resources/model/IBakedModel;I)V	182	com/alan/clients/newevent/bus/impl/EventBus.d(Ljava/lang/Object;)V
+HOOK	net/minecraft/client/renderer/entity/RenderItem	a(Lnet/minecraft/item/ItemStack;Lnet/minecraft/client/resources/model/IBakedModel;I)V	182	com/alan/clients/newevent/impl/render/GlintEvent.dt()Z
+HOOK	net/minecraft/client/renderer/entity/RenderItem	a(Lnet/minecraft/item/ItemStack;Lnet/minecraft/client/resources/model/IBakedModel;I)V	182	com/alan/clients/newevent/impl/render/GlintEvent.du()Z
+HOOK	net/minecraft/client/renderer/entity/RenderItem	a(Lnet/minecraft/item/ItemStack;Lnet/minecraft/client/resources/model/IBakedModel;I)V	182	com/alan/clients/newevent/impl/render/GlintEvent.isCancelled()Z
+HOOK	net/minecraft/client/renderer/entity/RenderItem	renderItemModelTransform(Lnet/minecraft/item/ItemStack;Lnet/minecraft/client/resources/model/IBakedModel;Lnet/minecraft/client/renderer/block/model/ItemCameraTransforms$TransformType;)V	178	com/alan/clients/Client.aLcom/alan/clients/Client;
+HOOK	net/minecraft/client/renderer/entity/RenderItem	renderItemModelTransform(Lnet/minecraft/item/ItemStack;Lnet/minecraft/client/resources/model/IBakedModel;Lnet/minecraft/client/renderer/block/model/ItemCameraTransforms$TransformType;)V	182	com/alan/clients/Client.g()Lcom/alan/clients/module/api/manager/ModuleManager;
+HOOK	net/minecraft/client/renderer/entity/RenderItem	renderItemModelTransform(Lnet/minecraft/item/ItemStack;Lnet/minecraft/client/resources/model/IBakedModel;Lnet/minecraft/client/renderer/block/model/ItemCameraTransforms$TransformType;)V	182	com/alan/clients/module/api/manager/ModuleManager.c(Ljava/lang/Class;)Lcom/alan/clients/module/Module;
+HOOK	net/minecraft/client/renderer/entity/RenderItem	renderItemModelTransform(Lnet/minecraft/item/ItemStack;Lnet/minecraft/client/resources/model/IBakedModel;Lnet/minecraft/client/renderer/block/model/ItemCameraTransforms$TransformType;)V	182	com/alan/clients/module/impl/combat/KillAura.isEnabled()Z
+HOOK	net/minecraft/client/renderer/entity/RenderItem	renderItemModelTransform(Lnet/minecraft/item/ItemStack;Lnet/minecraft/client/resources/model/IBakedModel;Lnet/minecraft/client/renderer/block/model/ItemCameraTransforms$TransformType;)V	178	com/alan/clients/Client.aLcom/alan/clients/Client;
+HOOK	net/minecraft/client/renderer/entity/RenderItem	renderItemModelTransform(Lnet/minecraft/item/ItemStack;Lnet/minecraft/client/resources/model/IBakedModel;Lnet/minecraft/client/renderer/block/model/ItemCameraTransforms$TransformType;)V	182	com/alan/clients/Client.g()Lcom/alan/clients/module/api/manager/ModuleManager;
+HOOK	net/minecraft/client/renderer/entity/RenderItem	renderItemModelTransform(Lnet/minecraft/item/ItemStack;Lnet/minecraft/client/resources/model/IBakedModel;Lnet/minecraft/client/renderer/block/model/ItemCameraTransforms$TransformType;)V	182	com/alan/clients/module/api/manager/ModuleManager.c(Ljava/lang/Class;)Lcom/alan/clients/module/Module;
+HOOK	net/minecraft/client/renderer/entity/RenderItem	renderItemModelTransform(Lnet/minecraft/item/ItemStack;Lnet/minecraft/client/resources/model/IBakedModel;Lnet/minecraft/client/renderer/block/model/ItemCameraTransforms$TransformType;)V	180	com/alan/clients/module/impl/combat/KillAura.lVLcom/alan/clients/value/impl/ModeValue;
+HOOK	net/minecraft/client/renderer/entity/RenderItem	renderItemModelTransform(Lnet/minecraft/item/ItemStack;Lnet/minecraft/client/resources/model/IBakedModel;Lnet/minecraft/client/renderer/block/model/ItemCameraTransforms$TransformType;)V	182	com/alan/clients/value/impl/ModeValue.wo()Ljava/lang/Object;
+HOOK	net/minecraft/client/renderer/entity/RenderItem	renderItemModelTransform(Lnet/minecraft/item/ItemStack;Lnet/minecraft/client/resources/model/IBakedModel;Lnet/minecraft/client/renderer/block/model/ItemCameraTransforms$TransformType;)V	182	com/alan/clients/value/Mode.getName()Ljava/lang/String;
+HOOK	net/minecraft/client/renderer/entity/RenderItem	renderItemModelTransform(Lnet/minecraft/item/ItemStack;Lnet/minecraft/client/resources/model/IBakedModel;Lnet/minecraft/client/renderer/block/model/ItemCameraTransforms$TransformType;)V	178	com/alan/clients/Client.aLcom/alan/clients/Client;
+HOOK	net/minecraft/client/renderer/entity/RenderItem	renderItemModelTransform(Lnet/minecraft/item/ItemStack;Lnet/minecraft/client/resources/model/IBakedModel;Lnet/minecraft/client/renderer/block/model/ItemCameraTransforms$TransformType;)V	182	com/alan/clients/Client.g()Lcom/alan/clients/module/api/manager/ModuleManager;
+HOOK	net/minecraft/client/renderer/entity/RenderItem	renderItemModelTransform(Lnet/minecraft/item/ItemStack;Lnet/minecraft/client/resources/model/IBakedModel;Lnet/minecraft/client/renderer/block/model/ItemCameraTransforms$TransformType;)V	182	com/alan/clients/module/api/manager/ModuleManager.c(Ljava/lang/Class;)Lcom/alan/clients/module/Module;
+HOOK	net/minecraft/client/renderer/entity/RenderItem	renderItemModelTransform(Lnet/minecraft/item/ItemStack;Lnet/minecraft/client/resources/model/IBakedModel;Lnet/minecraft/client/renderer/block/model/ItemCameraTransforms$TransformType;)V	180	com/alan/clients/module/impl/combat/KillAura.jELnet/minecraft/entity/EntityLivingBase;
+HOOK	net/minecraft/client/renderer/entity/RenderItem	renderItemModelTransform(Lnet/minecraft/item/ItemStack;Lnet/minecraft/client/resources/model/IBakedModel;Lnet/minecraft/client/renderer/block/model/ItemCameraTransforms$TransformType;)V	178	com/alan/clients/Client.aLcom/alan/clients/Client;
+HOOK	net/minecraft/client/renderer/entity/RenderItem	renderItemModelTransform(Lnet/minecraft/item/ItemStack;Lnet/minecraft/client/resources/model/IBakedModel;Lnet/minecraft/client/renderer/block/model/ItemCameraTransforms$TransformType;)V	182	com/alan/clients/Client.g()Lcom/alan/clients/module/api/manager/ModuleManager;
+HOOK	net/minecraft/client/renderer/entity/RenderItem	renderItemModelTransform(Lnet/minecraft/item/ItemStack;Lnet/minecraft/client/resources/model/IBakedModel;Lnet/minecraft/client/renderer/block/model/ItemCameraTransforms$TransformType;)V	182	com/alan/clients/module/api/manager/ModuleManager.c(Ljava/lang/Class;)Lcom/alan/clients/module/Module;
+HOOK	net/minecraft/client/renderer/entity/RenderItem	renderItemModelTransform(Lnet/minecraft/item/ItemStack;Lnet/minecraft/client/resources/model/IBakedModel;Lnet/minecraft/client/renderer/block/model/ItemCameraTransforms$TransformType;)V	182	com/alan/clients/module/impl/combat/KillAura.eX()Z
+HOOK	net/minecraft/client/renderer/entity/RenderItem	renderItemOverlayIntoGUI(Lcom/alan/clients/util/font/impl/minecraft/FontRenderer;Lnet/minecraft/item/ItemStack;IILjava/lang/String;)V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.getStringWidth(Ljava/lang/String;)I
+HOOK	net/minecraft/client/renderer/entity/RenderItem	renderItemOverlayIntoGUI(Lcom/alan/clients/util/font/impl/minecraft/FontRenderer;Lnet/minecraft/item/ItemStack;IILjava/lang/String;)V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.b(Ljava/lang/String;DDI)I
+FIELD	net/minecraft/client/renderer/entity/RenderManager	bUN	Lcom/alan/clients/util/font/impl/minecraft/FontRenderer;
+HOOK	net/minecraft/client/renderer/entity/RenderPlayer	setModelVisibilities(Lnet/minecraft/client/entity/AbstractClientPlayer;)V	178	com/alan/clients/Client.aLcom/alan/clients/Client;
+HOOK	net/minecraft/client/renderer/entity/RenderPlayer	setModelVisibilities(Lnet/minecraft/client/entity/AbstractClientPlayer;)V	182	com/alan/clients/Client.g()Lcom/alan/clients/module/api/manager/ModuleManager;
+HOOK	net/minecraft/client/renderer/entity/RenderPlayer	setModelVisibilities(Lnet/minecraft/client/entity/AbstractClientPlayer;)V	182	com/alan/clients/module/api/manager/ModuleManager.c(Ljava/lang/Class;)Lcom/alan/clients/module/Module;
+HOOK	net/minecraft/client/renderer/entity/RenderPlayer	setModelVisibilities(Lnet/minecraft/client/entity/AbstractClientPlayer;)V	182	com/alan/clients/module/impl/combat/KillAura.isEnabled()Z
+HOOK	net/minecraft/client/renderer/entity/RenderPlayer	setModelVisibilities(Lnet/minecraft/client/entity/AbstractClientPlayer;)V	178	com/alan/clients/Client.aLcom/alan/clients/Client;
+HOOK	net/minecraft/client/renderer/entity/RenderPlayer	setModelVisibilities(Lnet/minecraft/client/entity/AbstractClientPlayer;)V	182	com/alan/clients/Client.g()Lcom/alan/clients/module/api/manager/ModuleManager;
+HOOK	net/minecraft/client/renderer/entity/RenderPlayer	setModelVisibilities(Lnet/minecraft/client/entity/AbstractClientPlayer;)V	182	com/alan/clients/module/api/manager/ModuleManager.c(Ljava/lang/Class;)Lcom/alan/clients/module/Module;
+HOOK	net/minecraft/client/renderer/entity/RenderPlayer	setModelVisibilities(Lnet/minecraft/client/entity/AbstractClientPlayer;)V	180	com/alan/clients/module/impl/combat/KillAura.lVLcom/alan/clients/value/impl/ModeValue;
+HOOK	net/minecraft/client/renderer/entity/RenderPlayer	setModelVisibilities(Lnet/minecraft/client/entity/AbstractClientPlayer;)V	182	com/alan/clients/value/impl/ModeValue.wo()Ljava/lang/Object;
+HOOK	net/minecraft/client/renderer/entity/RenderPlayer	setModelVisibilities(Lnet/minecraft/client/entity/AbstractClientPlayer;)V	182	com/alan/clients/value/Mode.getName()Ljava/lang/String;
+HOOK	net/minecraft/client/renderer/entity/RenderPlayer	setModelVisibilities(Lnet/minecraft/client/entity/AbstractClientPlayer;)V	178	com/alan/clients/Client.aLcom/alan/clients/Client;
+HOOK	net/minecraft/client/renderer/entity/RenderPlayer	setModelVisibilities(Lnet/minecraft/client/entity/AbstractClientPlayer;)V	182	com/alan/clients/Client.g()Lcom/alan/clients/module/api/manager/ModuleManager;
+HOOK	net/minecraft/client/renderer/entity/RenderPlayer	setModelVisibilities(Lnet/minecraft/client/entity/AbstractClientPlayer;)V	182	com/alan/clients/module/api/manager/ModuleManager.c(Ljava/lang/Class;)Lcom/alan/clients/module/Module;
+HOOK	net/minecraft/client/renderer/entity/RenderPlayer	setModelVisibilities(Lnet/minecraft/client/entity/AbstractClientPlayer;)V	180	com/alan/clients/module/impl/combat/KillAura.jELnet/minecraft/entity/EntityLivingBase;
+HOOK	net/minecraft/client/renderer/entity/RenderPlayer	setModelVisibilities(Lnet/minecraft/client/entity/AbstractClientPlayer;)V	178	com/alan/clients/Client.aLcom/alan/clients/Client;
+HOOK	net/minecraft/client/renderer/entity/RenderPlayer	setModelVisibilities(Lnet/minecraft/client/entity/AbstractClientPlayer;)V	182	com/alan/clients/Client.g()Lcom/alan/clients/module/api/manager/ModuleManager;
+HOOK	net/minecraft/client/renderer/entity/RenderPlayer	setModelVisibilities(Lnet/minecraft/client/entity/AbstractClientPlayer;)V	182	com/alan/clients/module/api/manager/ModuleManager.c(Ljava/lang/Class;)Lcom/alan/clients/module/Module;
+HOOK	net/minecraft/client/renderer/entity/RenderPlayer	setModelVisibilities(Lnet/minecraft/client/entity/AbstractClientPlayer;)V	182	com/alan/clients/module/impl/combat/KillAura.eX()Z
+HOOK	net/minecraft/client/renderer/entity/RenderPlayer	setModelVisibilities(Lnet/minecraft/client/entity/AbstractClientPlayer;)V	183	com/alan/clients/newevent/impl/render/ModelVisibilitiesEvent.<init>(Lnet/minecraft/item/ItemStack;I)V
+HOOK	net/minecraft/client/renderer/entity/RenderPlayer	setModelVisibilities(Lnet/minecraft/client/entity/AbstractClientPlayer;)V	178	com/alan/clients/Client.aLcom/alan/clients/Client;
+HOOK	net/minecraft/client/renderer/entity/RenderPlayer	setModelVisibilities(Lnet/minecraft/client/entity/AbstractClientPlayer;)V	182	com/alan/clients/Client.e()Lcom/alan/clients/newevent/bus/impl/EventBus;
+HOOK	net/minecraft/client/renderer/entity/RenderPlayer	setModelVisibilities(Lnet/minecraft/client/entity/AbstractClientPlayer;)V	182	com/alan/clients/newevent/bus/impl/EventBus.d(Ljava/lang/Object;)V
+HOOK	net/minecraft/client/renderer/entity/RenderPlayer	setModelVisibilities(Lnet/minecraft/client/entity/AbstractClientPlayer;)V	182	com/alan/clients/newevent/impl/render/ModelVisibilitiesEvent.dz()I
+HOOK	net/minecraft/client/renderer/entity/RenderPlayer	renderOffsetLivingLabel(Lnet/minecraft/client/entity/AbstractClientPlayer;DDDLjava/lang/String;FD)V	178	com/alan/clients/util/font/impl/minecraft/FontRenderer.aHUI
+HOOK	net/minecraft/client/renderer/entity/layers/LayerCape$1	<clinit>()V	184	com/alan/clients/component/impl/community/UserRank.values()[Lcom/alan/clients/component/impl/community/UserRank;
+HOOK	net/minecraft/client/renderer/entity/layers/LayerCape$1	<clinit>()V	178	com/alan/clients/component/impl/community/UserRank.DeveloperLcom/alan/clients/component/impl/community/UserRank;
+HOOK	net/minecraft/client/renderer/entity/layers/LayerCape$1	<clinit>()V	182	com/alan/clients/component/impl/community/UserRank.ordinal()I
+HOOK	net/minecraft/client/renderer/entity/layers/LayerCape$1	<clinit>()V	178	com/alan/clients/component/impl/community/UserRank.AdminLcom/alan/clients/component/impl/community/UserRank;
+HOOK	net/minecraft/client/renderer/entity/layers/LayerCape$1	<clinit>()V	182	com/alan/clients/component/impl/community/UserRank.ordinal()I
+HOOK	net/minecraft/client/renderer/entity/layers/LayerCape$1	<clinit>()V	178	com/alan/clients/component/impl/community/UserRank.GatoLcom/alan/clients/component/impl/community/UserRank;
+HOOK	net/minecraft/client/renderer/entity/layers/LayerCape$1	<clinit>()V	182	com/alan/clients/component/impl/community/UserRank.ordinal()I
+HOOK	net/minecraft/client/renderer/entity/layers/LayerCape	doRenderLayer(Lnet/minecraft/client/entity/AbstractClientPlayer;FFFFFFF)V	178	com/alan/clients/component/impl/community/UserLookupComponent.dcLjava/util/HashMap;
+HOOK	net/minecraft/client/renderer/entity/layers/LayerCape	doRenderLayer(Lnet/minecraft/client/entity/AbstractClientPlayer;FFFFFFF)V	182	com/alan/clients/component/impl/community/ClientUser.bT()Z
+HOOK	net/minecraft/client/renderer/entity/layers/LayerCape	doRenderLayer(Lnet/minecraft/client/entity/AbstractClientPlayer;FFFFFFF)V	182	com/alan/clients/component/impl/community/ClientUser.bV()Lcom/alan/clients/component/impl/community/UserRank;
+HOOK	net/minecraft/client/renderer/entity/layers/LayerCape	doRenderLayer(Lnet/minecraft/client/entity/AbstractClientPlayer;FFFFFFF)V	182	com/alan/clients/component/impl/community/UserRank.ordinal()I
+HOOK	net/minecraft/client/renderer/entity/layers/LayerCape	doRenderLayer(Lnet/minecraft/client/entity/AbstractClientPlayer;FFFFFFF)V	182	com/alan/clients/component/impl/community/ClientUser.ca()Z
+HOOK	net/minecraft/client/renderer/entity/layers/LayerCape	doRenderLayer(Lnet/minecraft/client/entity/AbstractClientPlayer;FFFFFFF)V	178	com/alan/clients/component/impl/community/CapeComponent.hbLjava/util/HashMap;
+HOOK	net/minecraft/client/renderer/entity/layers/LayerCape	doRenderLayer(Lnet/minecraft/client/entity/AbstractClientPlayer;FFFFFFF)V	182	com/alan/clients/component/impl/community/ClientUser.bX()Ljava/lang/String;
+HOOK	net/minecraft/client/renderer/entity/layers/LayerCape	doRenderLayer(Lnet/minecraft/client/entity/AbstractClientPlayer;FFFFFFF)V	182	com/alan/clients/component/impl/community/ClientUser.bY()[Ljava/lang/String;
+HOOK	net/minecraft/client/renderer/entity/layers/LayerCape	doRenderLayer(Lnet/minecraft/client/entity/AbstractClientPlayer;FFFFFFF)V	182	com/alan/clients/component/impl/community/ClientUser.bS()Lnet/minecraft/util/ResourceLocation;
+INTERFACE	net/minecraft/client/renderer/texture/TextureMap	com/alan/clients/util/interfaces/InstanceAccess
+HOOK	net/minecraft/client/renderer/tileentity/RenderItemFrame	renderName(Lnet/minecraft/entity/item/EntityItemFrame;DDD)V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.getStringWidth(Ljava/lang/String;)I
+HOOK	net/minecraft/client/renderer/tileentity/RenderItemFrame	renderName(Lnet/minecraft/entity/item/EntityItemFrame;DDD)V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.getStringWidth(Ljava/lang/String;)I
+HOOK	net/minecraft/client/renderer/tileentity/RenderItemFrame	renderName(Lnet/minecraft/entity/item/EntityItemFrame;DDD)V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.a(Ljava/lang/String;DDI)I
+FIELD	net/minecraft/client/renderer/tileentity/TileEntityRendererDispatcher	fontRenderer	Lcom/alan/clients/util/font/impl/minecraft/FontRenderer;
+HOOK	net/minecraft/client/renderer/tileentity/TileEntitySignRenderer	a(Lnet/minecraft/tileentity/TileEntitySign;DDDFI)V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.getStringWidth(Ljava/lang/String;)I
+HOOK	net/minecraft/client/renderer/tileentity/TileEntitySignRenderer	a(Lnet/minecraft/tileentity/TileEntitySign;DDDFI)V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.a(Ljava/lang/String;DDI)I
+HOOK	net/minecraft/client/renderer/tileentity/TileEntitySignRenderer	a(Lnet/minecraft/tileentity/TileEntitySign;DDDFI)V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.getStringWidth(Ljava/lang/String;)I
+HOOK	net/minecraft/client/renderer/tileentity/TileEntitySignRenderer	a(Lnet/minecraft/tileentity/TileEntitySign;DDDFI)V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.a(Ljava/lang/String;DDI)I
+HOOK	net/minecraft/client/resources/ResourcePackListEntry	drawEntry(IIIIIIIZ)V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.getStringWidth(Ljava/lang/String;)I
+HOOK	net/minecraft/client/resources/ResourcePackListEntry	drawEntry(IIIIIIIZ)V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.getStringWidth(Ljava/lang/String;)I
+HOOK	net/minecraft/client/resources/ResourcePackListEntry	drawEntry(IIIIIIIZ)V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.trimStringToWidth(Ljava/lang/String;I)Ljava/lang/String;
+HOOK	net/minecraft/client/resources/ResourcePackListEntry	drawEntry(IIIIIIIZ)V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.b(Ljava/lang/String;DDI)I
+HOOK	net/minecraft/client/resources/ResourcePackListEntry	drawEntry(IIIIIIIZ)V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.listFormattedStringToWidth(Ljava/lang/String;I)Ljava/util/List;
+HOOK	net/minecraft/client/resources/ResourcePackListEntry	drawEntry(IIIIIIIZ)V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.b(Ljava/lang/String;DDI)I
+INTERFACE	net/minecraft/client/resources/SkinManager	com/alan/clients/util/interfaces/InstanceAccess
+HOOK	net/minecraft/client/settings/GameSettings	setOptionValue(Lnet/minecraft/client/settings/GameSettings$Options;I)V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.C(Z)V
+HOOK	net/minecraft/client/settings/GameSettings	setOptionValueOF(Lnet/minecraft/client/settings/GameSettings$Options;)V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.onResourceManagerReload(Lnet/minecraft/client/resources/IResourceManager;)V
+HOOK	net/minecraft/client/settings/GameSettings	setOptionValueOF(Lnet/minecraft/client/settings/GameSettings$Options;)V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.onResourceManagerReload(Lnet/minecraft/client/resources/IResourceManager;)V
+INTERFACE	net/minecraft/enchantment/EnchantmentHelper	com/alan/clients/util/interfaces/InstanceAccess
+HOOK	net/minecraft/enchantment/EnchantmentHelper	getEfficiencyModifier(Lnet/minecraft/entity/EntityLivingBase;)I	178	com/alan/clients/Client.aLcom/alan/clients/Client;
+HOOK	net/minecraft/enchantment/EnchantmentHelper	getEfficiencyModifier(Lnet/minecraft/entity/EntityLivingBase;)I	182	com/alan/clients/Client.h()Lcom/alan/clients/component/ComponentManager;
+HOOK	net/minecraft/enchantment/EnchantmentHelper	getEfficiencyModifier(Lnet/minecraft/entity/EntityLivingBase;)I	182	com/alan/clients/component/ComponentManager.b(Ljava/lang/Class;)Lcom/alan/clients/component/Component;
+HOOK	net/minecraft/enchantment/EnchantmentHelper	getEfficiencyModifier(Lnet/minecraft/entity/EntityLivingBase;)I	184	com/alan/clients/component/impl/player/SlotComponent.getItemStack()Lnet/minecraft/item/ItemStack;
+FIELD	net/minecraft/entity/Entity	cqW	Lcom/alan/clients/util/type/EvictingList;
+FIELD	net/minecraft/entity/Entity	crj	Lrip/vantage/commons/util/time/StopWatch;
+FIELD	net/minecraft/entity/Entity	aie	Lrip/vantage/commons/util/time/StopWatch;
+FIELD	net/minecraft/entity/Entity	csp	Lrip/vantage/commons/util/time/StopWatch;
+FIELD	net/minecraft/entity/Entity	bN	Lrip/vantage/commons/util/time/StopWatch;
+HOOK	net/minecraft/entity/Entity	<init>(Lnet/minecraft/world/World;)V	183	com/alan/clients/util/type/EvictingList.<init>(I)V
+HOOK	net/minecraft/entity/Entity	<init>(Lnet/minecraft/world/World;)V	183	com/alan/clients/util/type/EvictingList.<init>(I)V
+HOOK	net/minecraft/entity/Entity	<init>(Lnet/minecraft/world/World;)V	183	rip/vantage/commons/util/time/StopWatch.<init>()V
+HOOK	net/minecraft/entity/Entity	<init>(Lnet/minecraft/world/World;)V	183	rip/vantage/commons/util/time/StopWatch.<init>()V
+HOOK	net/minecraft/entity/Entity	<init>(Lnet/minecraft/world/World;)V	183	rip/vantage/commons/util/time/StopWatch.<init>()V
+HOOK	net/minecraft/entity/Entity	<init>(Lnet/minecraft/world/World;)V	183	rip/vantage/commons/util/time/StopWatch.<init>()V
+HOOK	net/minecraft/entity/Entity	Tb()V	182	rip/vantage/commons/util/time/StopWatch.aX()V
+HOOK	net/minecraft/entity/Entity	Tc()V	182	rip/vantage/commons/util/time/StopWatch.aX()V
+HOOK	net/minecraft/entity/Entity	onEntityUpdate()V	183	com/alan/clients/util/vector/Vector3d.<init>(DDD)V
+HOOK	net/minecraft/entity/Entity	onEntityUpdate()V	184	de/florianmichael/vialoadingbase/ViaLoadingBase.getInstance()Lde/florianmichael/vialoadingbase/ViaLoadingBase;
+HOOK	net/minecraft/entity/Entity	onEntityUpdate()V	182	de/florianmichael/vialoadingbase/ViaLoadingBase.getTargetVersion()Lcom/viaversion/viaversion/api/protocol/version/ProtocolVersion;
+HOOK	net/minecraft/entity/Entity	aP(F)Lnet/minecraft/util/BlockPos;	184	de/florianmichael/vialoadingbase/ViaLoadingBase.getInstance()Lde/florianmichael/vialoadingbase/ViaLoadingBase;
+HOOK	net/minecraft/entity/Entity	aP(F)Lnet/minecraft/util/BlockPos;	182	de/florianmichael/vialoadingbase/ViaLoadingBase.getTargetVersion()Lcom/viaversion/viaversion/api/protocol/version/ProtocolVersion;
+HOOK	net/minecraft/entity/Entity	moveEntity(DDD)V	183	com/alan/clients/newevent/impl/motion/MotionEvent.<init>(Lnet/minecraft/util/Vec3;)V
+HOOK	net/minecraft/entity/Entity	moveEntity(DDD)V	178	com/alan/clients/Client.aLcom/alan/clients/Client;
+HOOK	net/minecraft/entity/Entity	moveEntity(DDD)V	182	com/alan/clients/Client.e()Lcom/alan/clients/newevent/bus/impl/EventBus;
+HOOK	net/minecraft/entity/Entity	moveEntity(DDD)V	182	com/alan/clients/newevent/bus/impl/EventBus.d(Ljava/lang/Object;)V
+HOOK	net/minecraft/entity/Entity	moveEntity(DDD)V	182	com/alan/clients/newevent/impl/motion/MotionEvent.isCancelled()Z
+HOOK	net/minecraft/entity/Entity	moveEntity(DDD)V	182	com/alan/clients/newevent/impl/motion/MotionEvent.cZ()Lnet/minecraft/util/Vec3;
+HOOK	net/minecraft/entity/Entity	moveEntity(DDD)V	183	com/alan/clients/newevent/impl/motion/SafeWalkEvent.<init>(D)V
+HOOK	net/minecraft/entity/Entity	moveEntity(DDD)V	178	com/alan/clients/Client.aLcom/alan/clients/Client;
+HOOK	net/minecraft/entity/Entity	moveEntity(DDD)V	182	com/alan/clients/Client.e()Lcom/alan/clients/newevent/bus/impl/EventBus;
+HOOK	net/minecraft/entity/Entity	moveEntity(DDD)V	182	com/alan/clients/newevent/bus/impl/EventBus.d(Ljava/lang/Object;)V
+HOOK	net/minecraft/entity/Entity	moveEntity(DDD)V	182	com/alan/clients/newevent/impl/motion/SafeWalkEvent.da()D
+HOOK	net/minecraft/entity/Entity	moveEntity(DDD)V	184	de/florianmichael/vialoadingbase/ViaLoadingBase.getInstance()Lde/florianmichael/vialoadingbase/ViaLoadingBase;
+HOOK	net/minecraft/entity/Entity	moveEntity(DDD)V	182	de/florianmichael/vialoadingbase/ViaLoadingBase.getTargetVersion()Lcom/viaversion/viaversion/api/protocol/version/ProtocolVersion;
+HOOK	net/minecraft/entity/Entity	moveEntity(DDD)V	184	de/florianmichael/vialoadingbase/ViaLoadingBase.getInstance()Lde/florianmichael/vialoadingbase/ViaLoadingBase;
+HOOK	net/minecraft/entity/Entity	moveEntity(DDD)V	182	de/florianmichael/vialoadingbase/ViaLoadingBase.getTargetVersion()Lcom/viaversion/viaversion/api/protocol/version/ProtocolVersion;
+HOOK	net/minecraft/entity/Entity	moveEntity(DDD)V	184	de/florianmichael/vialoadingbase/ViaLoadingBase.getInstance()Lde/florianmichael/vialoadingbase/ViaLoadingBase;
+HOOK	net/minecraft/entity/Entity	moveEntity(DDD)V	182	de/florianmichael/vialoadingbase/ViaLoadingBase.getTargetVersion()Lcom/viaversion/viaversion/api/protocol/version/ProtocolVersion;
+HOOK	net/minecraft/entity/Entity	moveEntity(DDD)V	184	de/florianmichael/vialoadingbase/ViaLoadingBase.getInstance()Lde/florianmichael/vialoadingbase/ViaLoadingBase;
+HOOK	net/minecraft/entity/Entity	moveEntity(DDD)V	182	de/florianmichael/vialoadingbase/ViaLoadingBase.getTargetVersion()Lcom/viaversion/viaversion/api/protocol/version/ProtocolVersion;
+HOOK	net/minecraft/entity/Entity	moveEntity(DDD)V	178	com/alan/clients/Client.aLcom/alan/clients/Client;
+HOOK	net/minecraft/entity/Entity	moveEntity(DDD)V	182	com/alan/clients/Client.e()Lcom/alan/clients/newevent/bus/impl/EventBus;
+HOOK	net/minecraft/entity/Entity	moveEntity(DDD)V	183	com/alan/clients/newevent/impl/other/StepEvent.<init>(D)V
+HOOK	net/minecraft/entity/Entity	moveEntity(DDD)V	182	com/alan/clients/newevent/bus/impl/EventBus.d(Ljava/lang/Object;)V
+HOOK	net/minecraft/entity/Entity	isInWater()Z	182	rip/vantage/commons/util/time/StopWatch.T(J)Z
+HOOK	net/minecraft/entity/Entity	isInWater()Z	183	com/alan/clients/newevent/impl/motion/WaterEvent.<init>(Z)V
+HOOK	net/minecraft/entity/Entity	isInWater()Z	178	com/alan/clients/Client.aLcom/alan/clients/Client;
+HOOK	net/minecraft/entity/Entity	isInWater()Z	182	com/alan/clients/Client.e()Lcom/alan/clients/newevent/bus/impl/EventBus;
+HOOK	net/minecraft/entity/Entity	isInWater()Z	182	com/alan/clients/newevent/bus/impl/EventBus.d(Ljava/lang/Object;)V
+HOOK	net/minecraft/entity/Entity	isInWater()Z	182	com/alan/clients/newevent/impl/motion/WaterEvent.isWater()Z
+HOOK	net/minecraft/entity/Entity	isInWater()Z	182	rip/vantage/commons/util/time/StopWatch.aX()V
+HOOK	net/minecraft/entity/Entity	handleWaterMovement()Z	184	de/florianmichael/vialoadingbase/ViaLoadingBase.getInstance()Lde/florianmichael/vialoadingbase/ViaLoadingBase;
+HOOK	net/minecraft/entity/Entity	handleWaterMovement()Z	182	de/florianmichael/vialoadingbase/ViaLoadingBase.getTargetVersion()Lcom/viaversion/viaversion/api/protocol/version/ProtocolVersion;
+HOOK	net/minecraft/entity/Entity	isInLava()Z	184	de/florianmichael/vialoadingbase/ViaLoadingBase.getInstance()Lde/florianmichael/vialoadingbase/ViaLoadingBase;
+HOOK	net/minecraft/entity/Entity	isInLava()Z	182	de/florianmichael/vialoadingbase/ViaLoadingBase.getTargetVersion()Lcom/viaversion/viaversion/api/protocol/version/ProtocolVersion;
+HOOK	net/minecraft/entity/Entity	moveFlying(FFF)V	184	de/florianmichael/vialoadingbase/ViaLoadingBase.getInstance()Lde/florianmichael/vialoadingbase/ViaLoadingBase;
+HOOK	net/minecraft/entity/Entity	moveFlying(FFF)V	182	de/florianmichael/vialoadingbase/ViaLoadingBase.getTargetVersion()Lcom/viaversion/viaversion/api/protocol/version/ProtocolVersion;
+HOOK	net/minecraft/entity/Entity	moveFlying(FFF)V	184	de/florianmichael/vialoadingbase/ViaLoadingBase.getInstance()Lde/florianmichael/vialoadingbase/ViaLoadingBase;
+HOOK	net/minecraft/entity/Entity	moveFlying(FFF)V	182	de/florianmichael/vialoadingbase/ViaLoadingBase.getTargetVersion()Lcom/viaversion/viaversion/api/protocol/version/ProtocolVersion;
+HOOK	net/minecraft/entity/Entity	moveFlying(FFF)V	178	com/alan/clients/util/interfaces/InstanceAccess.aEgLnet/minecraft/client/Minecraft;
+HOOK	net/minecraft/entity/Entity	moveFlying(FFF)V	183	com/alan/clients/newevent/impl/motion/StrafeEvent.<init>(FFFF)V
+HOOK	net/minecraft/entity/Entity	moveFlying(FFF)V	178	com/alan/clients/Client.aLcom/alan/clients/Client;
+HOOK	net/minecraft/entity/Entity	moveFlying(FFF)V	182	com/alan/clients/Client.e()Lcom/alan/clients/newevent/bus/impl/EventBus;
+HOOK	net/minecraft/entity/Entity	moveFlying(FFF)V	182	com/alan/clients/newevent/bus/impl/EventBus.d(Ljava/lang/Object;)V
+HOOK	net/minecraft/entity/Entity	moveFlying(FFF)V	182	com/alan/clients/newevent/impl/motion/StrafeEvent.getStrafe()F
+HOOK	net/minecraft/entity/Entity	moveFlying(FFF)V	182	com/alan/clients/newevent/impl/motion/StrafeEvent.getForward()F
+HOOK	net/minecraft/entity/Entity	moveFlying(FFF)V	182	com/alan/clients/newevent/impl/motion/StrafeEvent.getFriction()F
+HOOK	net/minecraft/entity/Entity	moveFlying(FFF)V	182	com/alan/clients/newevent/impl/motion/StrafeEvent.getYaw()F
+HOOK	net/minecraft/entity/Entity	moveFlying(FFF)V	182	com/alan/clients/newevent/impl/motion/StrafeEvent.isCancelled()Z
+HOOK	net/minecraft/entity/Entity	moveFlying(FFF)V	178	com/alan/clients/Client.aLcom/alan/clients/Client;
+HOOK	net/minecraft/entity/Entity	moveFlying(FFF)V	182	com/alan/clients/Client.e()Lcom/alan/clients/newevent/bus/impl/EventBus;
+HOOK	net/minecraft/entity/Entity	moveFlying(FFF)V	183	com/alan/clients/newevent/impl/motion/PostStrafeEvent.<init>()V
+HOOK	net/minecraft/entity/Entity	moveFlying(FFF)V	182	com/alan/clients/newevent/bus/impl/EventBus.d(Ljava/lang/Object;)V
+HOOK	net/minecraft/entity/Entity	Ty()Lcom/alan/clients/util/vector/Vector3d;	183	com/alan/clients/util/vector/Vector3d.<init>(DDD)V
+HOOK	net/minecraft/entity/Entity	getCollisionBorderSize()F	184	de/florianmichael/vialoadingbase/ViaLoadingBase.getInstance()Lde/florianmichael/vialoadingbase/ViaLoadingBase;
+HOOK	net/minecraft/entity/Entity	getCollisionBorderSize()F	182	de/florianmichael/vialoadingbase/ViaLoadingBase.getTargetVersion()Lcom/viaversion/viaversion/api/protocol/version/ProtocolVersion;
+HOOK	net/minecraft/entity/EntityLivingBase	getArmSwingAnimationEnd()I	183	com/alan/clients/newevent/impl/render/SwingAnimationEvent.<init>(I)V
+HOOK	net/minecraft/entity/EntityLivingBase	getArmSwingAnimationEnd()I	178	com/alan/clients/Client.aLcom/alan/clients/Client;
+HOOK	net/minecraft/entity/EntityLivingBase	getArmSwingAnimationEnd()I	182	com/alan/clients/Client.e()Lcom/alan/clients/newevent/bus/impl/EventBus;
+HOOK	net/minecraft/entity/EntityLivingBase	getArmSwingAnimationEnd()I	182	com/alan/clients/newevent/bus/impl/EventBus.d(Ljava/lang/Object;)V
+HOOK	net/minecraft/entity/EntityLivingBase	getArmSwingAnimationEnd()I	182	com/alan/clients/newevent/impl/render/SwingAnimationEvent.dK()I
+HOOK	net/minecraft/entity/EntityLivingBase	jump()V	183	com/alan/clients/newevent/impl/motion/JumpEvent.<init>(FF)V
+HOOK	net/minecraft/entity/EntityLivingBase	jump()V	178	com/alan/clients/Client.aLcom/alan/clients/Client;
+HOOK	net/minecraft/entity/EntityLivingBase	jump()V	182	com/alan/clients/Client.e()Lcom/alan/clients/newevent/bus/impl/EventBus;
+HOOK	net/minecraft/entity/EntityLivingBase	jump()V	182	com/alan/clients/newevent/bus/impl/EventBus.d(Ljava/lang/Object;)V
+HOOK	net/minecraft/entity/EntityLivingBase	jump()V	182	com/alan/clients/newevent/impl/motion/JumpEvent.getJumpMotion()F
+HOOK	net/minecraft/entity/EntityLivingBase	jump()V	182	com/alan/clients/newevent/impl/motion/JumpEvent.getYaw()F
+HOOK	net/minecraft/entity/EntityLivingBase	jump()V	182	com/alan/clients/newevent/impl/motion/JumpEvent.getYaw()F
+HOOK	net/minecraft/entity/EntityLivingBase	jump()V	182	com/alan/clients/newevent/impl/motion/JumpEvent.isCancelled()Z
+HOOK	net/minecraft/entity/EntityLivingBase	jump()V	184	de/florianmichael/vialoadingbase/ViaLoadingBase.getInstance()Lde/florianmichael/vialoadingbase/ViaLoadingBase;
+HOOK	net/minecraft/entity/EntityLivingBase	jump()V	182	de/florianmichael/vialoadingbase/ViaLoadingBase.getTargetVersion()Lcom/viaversion/viaversion/api/protocol/version/ProtocolVersion;
+HOOK	net/minecraft/entity/EntityLivingBase	jump()V	184	com/alan/clients/util/player/MoveUtil.direction()D
+HOOK	net/minecraft/entity/EntityLivingBase	moveEntityWithHeading(FF)V	184	de/florianmichael/vialoadingbase/ViaLoadingBase.getInstance()Lde/florianmichael/vialoadingbase/ViaLoadingBase;
+HOOK	net/minecraft/entity/EntityLivingBase	moveEntityWithHeading(FF)V	182	de/florianmichael/vialoadingbase/ViaLoadingBase.getTargetVersion()Lcom/viaversion/viaversion/api/protocol/version/ProtocolVersion;
+HOOK	net/minecraft/entity/EntityLivingBase	moveEntityWithHeading(FF)V	184	de/florianmichael/vialoadingbase/ViaLoadingBase.getInstance()Lde/florianmichael/vialoadingbase/ViaLoadingBase;
+HOOK	net/minecraft/entity/EntityLivingBase	moveEntityWithHeading(FF)V	182	de/florianmichael/vialoadingbase/ViaLoadingBase.getTargetVersion()Lcom/viaversion/viaversion/api/protocol/version/ProtocolVersion;
+HOOK	net/minecraft/entity/EntityLivingBase	moveEntityWithHeading(FF)V	184	de/florianmichael/vialoadingbase/ViaLoadingBase.getInstance()Lde/florianmichael/vialoadingbase/ViaLoadingBase;
+HOOK	net/minecraft/entity/EntityLivingBase	moveEntityWithHeading(FF)V	182	de/florianmichael/vialoadingbase/ViaLoadingBase.getTargetVersion()Lcom/viaversion/viaversion/api/protocol/version/ProtocolVersion;
+HOOK	net/minecraft/entity/EntityLivingBase	moveEntityWithHeading(FF)V	184	de/florianmichael/vialoadingbase/ViaLoadingBase.getInstance()Lde/florianmichael/vialoadingbase/ViaLoadingBase;
+HOOK	net/minecraft/entity/EntityLivingBase	moveEntityWithHeading(FF)V	182	de/florianmichael/vialoadingbase/ViaLoadingBase.getTargetVersion()Lcom/viaversion/viaversion/api/protocol/version/ProtocolVersion;
+HOOK	net/minecraft/entity/EntityLivingBase	onUpdate()V	178	com/alan/clients/component/impl/player/RotationComponent.fkLcom/alan/clients/util/vector/Vector2f;
+HOOK	net/minecraft/entity/EntityLivingBase	onUpdate()V	178	com/alan/clients/component/impl/player/RotationComponent.fkLcom/alan/clients/util/vector/Vector2f;
+HOOK	net/minecraft/entity/EntityLivingBase	onUpdate()V	180	com/alan/clients/util/vector/Vector2f.xF
+HOOK	net/minecraft/entity/EntityLivingBase	updateDistance(FF)F	178	com/alan/clients/component/impl/player/RotationComponent.fkLcom/alan/clients/util/vector/Vector2f;
+HOOK	net/minecraft/entity/EntityLivingBase	updateDistance(FF)F	178	com/alan/clients/component/impl/player/RotationComponent.fkLcom/alan/clients/util/vector/Vector2f;
+HOOK	net/minecraft/entity/EntityLivingBase	updateDistance(FF)F	180	com/alan/clients/util/vector/Vector2f.xF
+HOOK	net/minecraft/entity/EntityLivingBase	onLivingUpdate()V	183	com/alan/clients/newevent/impl/motion/MinimumMotionEvent.<init>(D)V
+HOOK	net/minecraft/entity/EntityLivingBase	onLivingUpdate()V	178	com/alan/clients/Client.aLcom/alan/clients/Client;
+HOOK	net/minecraft/entity/EntityLivingBase	onLivingUpdate()V	182	com/alan/clients/Client.e()Lcom/alan/clients/newevent/bus/impl/EventBus;
+HOOK	net/minecraft/entity/EntityLivingBase	onLivingUpdate()V	182	com/alan/clients/newevent/bus/impl/EventBus.d(Ljava/lang/Object;)V
+HOOK	net/minecraft/entity/EntityLivingBase	onLivingUpdate()V	182	com/alan/clients/newevent/impl/motion/MinimumMotionEvent.cY()D
+HOOK	net/minecraft/entity/EntityLivingBase	onLivingUpdate()V	184	de/florianmichael/vialoadingbase/ViaLoadingBase.getInstance()Lde/florianmichael/vialoadingbase/ViaLoadingBase;
+HOOK	net/minecraft/entity/EntityLivingBase	onLivingUpdate()V	182	de/florianmichael/vialoadingbase/ViaLoadingBase.getTargetVersion()Lcom/viaversion/viaversion/api/protocol/version/ProtocolVersion;
+INTERFACE	net/minecraft/entity/player/EntityPlayer	com/alan/clients/util/interfaces/InstanceAccess
+FIELD	net/minecraft/entity/player/EntityPlayer	cHT	Lrip/vantage/commons/util/time/StopWatch;
+HOOK	net/minecraft/entity/player/EntityPlayer	<init>(Lnet/minecraft/world/World;Lcom/mojang/authlib/GameProfile;)V	183	rip/vantage/commons/util/time/StopWatch.<init>()V
+HOOK	net/minecraft/entity/player/EntityPlayer	onItemUseFinish()V	184	com/alan/clients/component/impl/player/SlotComponent.bQ()I
+HOOK	net/minecraft/entity/player/EntityPlayer	onItemUseFinish()V	184	com/alan/clients/component/impl/player/SlotComponent.bQ()I
+HOOK	net/minecraft/entity/player/EntityPlayer	getToolDigEfficiency(Lnet/minecraft/block/Block;)F	184	com/alan/clients/component/impl/player/SlotComponent.getItemStack()Lnet/minecraft/item/ItemStack;
+HOOK	net/minecraft/entity/player/EntityPlayer	destroyCurrentEquippedItem()V	184	com/alan/clients/component/impl/player/SlotComponent.bQ()I
+HOOK	net/minecraft/entity/player/EntityPlayer	attackTargetEntityWithCurrentItem(Lnet/minecraft/entity/Entity;)V	183	com/alan/clients/newevent/impl/motion/HitSlowDownEvent.<init>(DZ)V
+HOOK	net/minecraft/entity/player/EntityPlayer	attackTargetEntityWithCurrentItem(Lnet/minecraft/entity/Entity;)V	178	com/alan/clients/Client.aLcom/alan/clients/Client;
+HOOK	net/minecraft/entity/player/EntityPlayer	attackTargetEntityWithCurrentItem(Lnet/minecraft/entity/Entity;)V	182	com/alan/clients/Client.e()Lcom/alan/clients/newevent/bus/impl/EventBus;
+HOOK	net/minecraft/entity/player/EntityPlayer	attackTargetEntityWithCurrentItem(Lnet/minecraft/entity/Entity;)V	182	com/alan/clients/newevent/bus/impl/EventBus.d(Ljava/lang/Object;)V
+HOOK	net/minecraft/entity/player/EntityPlayer	attackTargetEntityWithCurrentItem(Lnet/minecraft/entity/Entity;)V	182	com/alan/clients/newevent/impl/motion/HitSlowDownEvent.getSlowDown()D
+HOOK	net/minecraft/entity/player/EntityPlayer	attackTargetEntityWithCurrentItem(Lnet/minecraft/entity/Entity;)V	182	com/alan/clients/newevent/impl/motion/HitSlowDownEvent.getSlowDown()D
+HOOK	net/minecraft/entity/player/EntityPlayer	attackTargetEntityWithCurrentItem(Lnet/minecraft/entity/Entity;)V	182	com/alan/clients/newevent/impl/motion/HitSlowDownEvent.isSprint()Z
+HOOK	net/minecraft/entity/player/EntityPlayer	jump()V	184	de/florianmichael/vialoadingbase/ViaLoadingBase.getInstance()Lde/florianmichael/vialoadingbase/ViaLoadingBase;
+HOOK	net/minecraft/entity/player/EntityPlayer	jump()V	182	de/florianmichael/vialoadingbase/ViaLoadingBase.getTargetVersion()Lcom/viaversion/viaversion/api/protocol/version/ProtocolVersion;
+HOOK	net/minecraft/entity/player/EntityPlayer	jump()V	184	de/florianmichael/vialoadingbase/ViaLoadingBase.getInstance()Lde/florianmichael/vialoadingbase/ViaLoadingBase;
+HOOK	net/minecraft/entity/player/EntityPlayer	jump()V	182	de/florianmichael/vialoadingbase/ViaLoadingBase.getTargetVersion()Lcom/viaversion/viaversion/api/protocol/version/ProtocolVersion;
+HOOK	net/minecraft/entity/player/EntityPlayer	getAIMoveSpeed()F	178	com/alan/clients/Client.aLcom/alan/clients/Client;
+HOOK	net/minecraft/entity/player/EntityPlayer	getAIMoveSpeed()F	182	com/alan/clients/Client.g()Lcom/alan/clients/module/api/manager/ModuleManager;
+HOOK	net/minecraft/entity/player/EntityPlayer	getAIMoveSpeed()F	182	com/alan/clients/module/api/manager/ModuleManager.c(Ljava/lang/Class;)Lcom/alan/clients/module/Module;
+HOOK	net/minecraft/entity/player/EntityPlayer	getAIMoveSpeed()F	182	com/alan/clients/module/impl/player/Scaffold.isEnabled()Z
+HOOK	net/minecraft/entity/player/EntityPlayer	getAIMoveSpeed()F	180	com/alan/clients/module/impl/player/Scaffold.agtLcom/alan/clients/value/impl/BooleanValue;
+HOOK	net/minecraft/entity/player/EntityPlayer	getAIMoveSpeed()F	182	com/alan/clients/value/impl/BooleanValue.wo()Ljava/lang/Object;
+HOOK	net/minecraft/entity/player/EntityPlayer	getEyeHeight()F	178	com/alan/clients/component/impl/render/SmoothCameraComponent.bNLrip/vantage/commons/util/time/StopWatch;
+HOOK	net/minecraft/entity/player/EntityPlayer	getEyeHeight()F	182	rip/vantage/commons/util/time/StopWatch.T(J)Z
+HOOK	net/minecraft/entity/player/EntityPlayer	getEyeHeight()F	178	com/alan/clients/component/impl/render/SmoothCameraComponent.yD
+HOOK	net/minecraft/entity/player/EntityPlayer	getEyeHeight()F	182	rip/vantage/commons/util/time/StopWatch.T(J)Z
+INTERFACE	net/minecraft/entity/player/InventoryPlayer	com/alan/clients/util/interfaces/InstanceAccess
+HOOK	net/minecraft/entity/player/InventoryPlayer	getCurrentItem()Lnet/minecraft/item/ItemStack;	184	com/alan/clients/component/impl/player/SlotComponent.bQ()I
+HOOK	net/minecraft/entity/player/InventoryPlayer	getCurrentItem()Lnet/minecraft/item/ItemStack;	184	com/alan/clients/component/impl/player/SlotComponent.bQ()I
+HOOK	net/minecraft/entity/player/InventoryPlayer	getCurrentItem()Lnet/minecraft/item/ItemStack;	184	com/alan/clients/component/impl/player/SlotComponent.bQ()I
+HOOK	net/minecraft/entity/player/InventoryPlayer	setCurrentItem(Lnet/minecraft/item/Item;IZZ)V	184	com/alan/clients/component/impl/player/SlotComponent.bQ()I
+HOOK	net/minecraft/entity/player/InventoryPlayer	setCurrentItem(Lnet/minecraft/item/Item;IZZ)V	184	com/alan/clients/component/impl/player/SlotComponent.bQ()I
+HOOK	net/minecraft/entity/player/InventoryPlayer	getStrVsBlock(Lnet/minecraft/block/Block;)F	184	com/alan/clients/component/impl/player/SlotComponent.bQ()I
+HOOK	net/minecraft/entity/player/InventoryPlayer	getStrVsBlock(Lnet/minecraft/block/Block;)F	184	com/alan/clients/component/impl/player/SlotComponent.bQ()I
+HOOK	net/minecraft/entity/player/InventoryPlayer	canHeldItemHarvest(Lnet/minecraft/block/Block;)Z	184	com/alan/clients/component/impl/player/SlotComponent.getItemStack()Lnet/minecraft/item/ItemStack;
+HOOK	net/minecraft/inventory/Container	getNextTransactionID(Lnet/minecraft/entity/player/InventoryPlayer;)S	184	de/florianmichael/vialoadingbase/ViaLoadingBase.getInstance()Lde/florianmichael/vialoadingbase/ViaLoadingBase;
+HOOK	net/minecraft/inventory/Container	getNextTransactionID(Lnet/minecraft/entity/player/InventoryPlayer;)S	182	de/florianmichael/vialoadingbase/ViaLoadingBase.getTargetVersion()Lcom/viaversion/viaversion/api/protocol/version/ProtocolVersion;
+HOOK	net/minecraft/item/ItemBlock	onItemUse(Lnet/minecraft/item/ItemStack;Lnet/minecraft/entity/player/EntityPlayer;Lnet/minecraft/world/World;Lnet/minecraft/util/BlockPos;Lnet/minecraft/util/EnumFacing;FFF)Z	184	de/florianmichael/vialoadingbase/ViaLoadingBase.getInstance()Lde/florianmichael/vialoadingbase/ViaLoadingBase;
+HOOK	net/minecraft/item/ItemBlock	onItemUse(Lnet/minecraft/item/ItemStack;Lnet/minecraft/entity/player/EntityPlayer;Lnet/minecraft/world/World;Lnet/minecraft/util/BlockPos;Lnet/minecraft/util/EnumFacing;FFF)Z	182	de/florianmichael/vialoadingbase/ViaLoadingBase.getTargetVersion()Lcom/viaversion/viaversion/api/protocol/version/ProtocolVersion;
+HOOK	net/minecraft/item/ItemBlock	onItemUse(Lnet/minecraft/item/ItemStack;Lnet/minecraft/entity/player/EntityPlayer;Lnet/minecraft/world/World;Lnet/minecraft/util/BlockPos;Lnet/minecraft/util/EnumFacing;FFF)Z	184	de/florianmichael/viamcp/fixes/FixedSoundEngine.onItemUse(Lnet/minecraft/item/ItemBlock;Lnet/minecraft/item/ItemStack;Lnet/minecraft/entity/player/EntityPlayer;Lnet/minecraft/world/World;Lnet/minecraft/util/BlockPos;Lnet/minecraft/util/EnumFacing;FFF)Z
+HOOK	net/minecraft/item/ItemBlock	onItemUse(Lnet/minecraft/item/ItemStack;Lnet/minecraft/entity/player/EntityPlayer;Lnet/minecraft/world/World;Lnet/minecraft/util/BlockPos;Lnet/minecraft/util/EnumFacing;FFF)Z	184	de/florianmichael/viamcp/fixes/FixedSoundEngine.onItemUse(Lnet/minecraft/item/ItemBlock;Lnet/minecraft/item/ItemStack;Lnet/minecraft/entity/player/EntityPlayer;Lnet/minecraft/world/World;Lnet/minecraft/util/BlockPos;Lnet/minecraft/util/EnumFacing;FFF)Z
+HOOK	net/minecraft/network/EnumConnectionState	getFromPacket(Lnet/minecraft/network/Packet;)Lnet/minecraft/network/EnumConnectionState;	182	com/alan/clients/packet/CustomPacket.uM()Lnet/minecraft/network/EnumConnectionState;
+HOOK	net/minecraft/network/NetworkManager	setCompressionTreshold(I)V	183	de/florianmichael/vialoadingbase/netty/event/CompressionReorderEvent.<init>()V
+HOOK	net/minecraft/network/NetworkManager	a(Lnet/minecraft/network/Packet;[B)V	182	com/alan/clients/component/impl/monitoring/ReplayRecordingComponent.a(Lnet/minecraft/network/Packet;Lnet/minecraft/network/EnumConnectionState;[B)V
+HOOK	net/minecraft/network/NetworkManager	a(Lnet/minecraft/network/Packet;[B)V	178	com/alan/clients/Client.aLcom/alan/clients/Client;
+HOOK	net/minecraft/network/NetworkManager	a(Lnet/minecraft/network/Packet;[B)V	182	com/alan/clients/Client.h()Lcom/alan/clients/component/ComponentManager;
+HOOK	net/minecraft/network/NetworkManager	a(Lnet/minecraft/network/Packet;[B)V	178	com/alan/clients/Client.aLcom/alan/clients/Client;
+HOOK	net/minecraft/network/NetworkManager	a(Lnet/minecraft/network/Packet;[B)V	182	com/alan/clients/Client.h()Lcom/alan/clients/component/ComponentManager;
+HOOK	net/minecraft/network/NetworkManager	a(Lnet/minecraft/network/Packet;[B)V	182	com/alan/clients/component/ComponentManager.b(Ljava/lang/Class;)Lcom/alan/clients/component/Component;
+HOOK	net/minecraft/network/NetworkManager	B(Lnet/minecraft/network/Packet;)V	178	com/alan/clients/Client.aLcom/alan/clients/Client;
+HOOK	net/minecraft/network/NetworkManager	B(Lnet/minecraft/network/Packet;)V	182	com/alan/clients/Client.j()Lcom/alan/clients/security/CrashCheckManager;
+HOOK	net/minecraft/network/NetworkManager	B(Lnet/minecraft/network/Packet;)V	182	com/alan/clients/security/CrashCheckManager.k(Lnet/minecraft/network/Packet;)Z
+HOOK	net/minecraft/network/NetworkManager	B(Lnet/minecraft/network/Packet;)V	183	com/alan/clients/newevent/impl/packet/PacketReceiveEvent.<init>(Lnet/minecraft/network/Packet;Lnet/minecraft/network/NetworkManager;)V
+HOOK	net/minecraft/network/NetworkManager	B(Lnet/minecraft/network/Packet;)V	178	com/alan/clients/Client.aLcom/alan/clients/Client;
+HOOK	net/minecraft/network/NetworkManager	B(Lnet/minecraft/network/Packet;)V	182	com/alan/clients/Client.e()Lcom/alan/clients/newevent/bus/impl/EventBus;
+HOOK	net/minecraft/network/NetworkManager	B(Lnet/minecraft/network/Packet;)V	182	com/alan/clients/newevent/bus/impl/EventBus.d(Ljava/lang/Object;)V
+HOOK	net/minecraft/network/NetworkManager	B(Lnet/minecraft/network/Packet;)V	182	com/alan/clients/newevent/impl/packet/PacketReceiveEvent.isCancelled()Z
+HOOK	net/minecraft/network/NetworkManager	channelRead0(Lio/netty/channel/ChannelHandlerContext;Lnet/minecraft/network/Packet;)V	183	com/alan/clients/newevent/impl/packet/PacketReceiveEvent.<init>(Lnet/minecraft/network/Packet;Lnet/minecraft/network/NetworkManager;)V
+HOOK	net/minecraft/network/NetworkManager	channelRead0(Lio/netty/channel/ChannelHandlerContext;Lnet/minecraft/network/Packet;)V	178	com/alan/clients/Client.aLcom/alan/clients/Client;
+HOOK	net/minecraft/network/NetworkManager	channelRead0(Lio/netty/channel/ChannelHandlerContext;Lnet/minecraft/network/Packet;)V	182	com/alan/clients/Client.e()Lcom/alan/clients/newevent/bus/impl/EventBus;
+HOOK	net/minecraft/network/NetworkManager	channelRead0(Lio/netty/channel/ChannelHandlerContext;Lnet/minecraft/network/Packet;)V	182	com/alan/clients/newevent/bus/impl/EventBus.d(Ljava/lang/Object;)V
+HOOK	net/minecraft/network/NetworkManager	channelRead0(Lio/netty/channel/ChannelHandlerContext;Lnet/minecraft/network/Packet;)V	182	com/alan/clients/newevent/impl/packet/PacketReceiveEvent.isCancelled()Z
+HOOK	net/minecraft/network/NetworkManager	a(Lnet/minecraft/network/Packet;[Lio/netty/util/concurrent/GenericFutureListener;)V	183	com/alan/clients/newevent/impl/packet/PacketSendEvent.<init>(Lnet/minecraft/network/Packet;Lnet/minecraft/network/NetworkManager;)V
+HOOK	net/minecraft/network/NetworkManager	a(Lnet/minecraft/network/Packet;[Lio/netty/util/concurrent/GenericFutureListener;)V	178	com/alan/clients/Client.aLcom/alan/clients/Client;
+HOOK	net/minecraft/network/NetworkManager	a(Lnet/minecraft/network/Packet;[Lio/netty/util/concurrent/GenericFutureListener;)V	182	com/alan/clients/Client.e()Lcom/alan/clients/newevent/bus/impl/EventBus;
+HOOK	net/minecraft/network/NetworkManager	a(Lnet/minecraft/network/Packet;[Lio/netty/util/concurrent/GenericFutureListener;)V	182	com/alan/clients/newevent/bus/impl/EventBus.d(Ljava/lang/Object;)V
+HOOK	net/minecraft/network/NetworkManager	a(Lnet/minecraft/network/Packet;[Lio/netty/util/concurrent/GenericFutureListener;)V	182	com/alan/clients/newevent/impl/packet/PacketSendEvent.isCancelled()Z
+HOOK	net/minecraft/network/NetworkManager	a(Lnet/minecraft/network/Packet;[Lio/netty/util/concurrent/GenericFutureListener;)V	182	com/alan/clients/newevent/impl/packet/PacketSendEvent.dq()Lnet/minecraft/network/Packet;
+HOOK	net/minecraft/network/NetworkManager	a(Lnet/minecraft/network/Packet;[Lio/netty/util/concurrent/GenericFutureListener;)V	182	com/alan/clients/newevent/impl/packet/PacketSendEvent.dq()Lnet/minecraft/network/Packet;
+FIELD	net/minecraft/network/v	cZf	Lcom/alan/clients/newevent/impl/packet/PacketSendEvent;
+HOOK	net/minecraft/network/v	run()V	182	com/alan/clients/newevent/impl/packet/PacketSendEvent.dq()Lnet/minecraft/network/Packet;
+HOOK	net/minecraft/network/x	initChannel(Lio/netty/channel/Channel;)V	184	de/florianmichael/vialoadingbase/ViaLoadingBase.getInstance()Lde/florianmichael/vialoadingbase/ViaLoadingBase;
+HOOK	net/minecraft/network/x	initChannel(Lio/netty/channel/Channel;)V	182	de/florianmichael/vialoadingbase/ViaLoadingBase.getTargetVersion()Lcom/viaversion/viaversion/api/protocol/version/ProtocolVersion;
+HOOK	net/minecraft/network/x	initChannel(Lio/netty/channel/Channel;)V	184	de/florianmichael/vialoadingbase/ViaLoadingBase.getInstance()Lde/florianmichael/vialoadingbase/ViaLoadingBase;
+HOOK	net/minecraft/network/x	initChannel(Lio/netty/channel/Channel;)V	182	de/florianmichael/vialoadingbase/ViaLoadingBase.getTargetVersion()Lcom/viaversion/viaversion/api/protocol/version/ProtocolVersion;
+HOOK	net/minecraft/network/x	initChannel(Lio/netty/channel/Channel;)V	183	de/florianmichael/viamcp/MCPVLBPipeline.<init>(Lcom/viaversion/viaversion/api/connection/UserConnection;)V
+HOOK	net/minecraft/network/y	initChannel(Lio/netty/channel/Channel;)V	184	de/florianmichael/vialoadingbase/ViaLoadingBase.getInstance()Lde/florianmichael/vialoadingbase/ViaLoadingBase;
+HOOK	net/minecraft/network/y	initChannel(Lio/netty/channel/Channel;)V	182	de/florianmichael/vialoadingbase/ViaLoadingBase.getTargetVersion()Lcom/viaversion/viaversion/api/protocol/version/ProtocolVersion;
+HOOK	net/minecraft/network/y	initChannel(Lio/netty/channel/Channel;)V	184	de/florianmichael/vialoadingbase/ViaLoadingBase.getInstance()Lde/florianmichael/vialoadingbase/ViaLoadingBase;
+HOOK	net/minecraft/network/y	initChannel(Lio/netty/channel/Channel;)V	182	de/florianmichael/vialoadingbase/ViaLoadingBase.getTargetVersion()Lcom/viaversion/viaversion/api/protocol/version/ProtocolVersion;
+HOOK	net/minecraft/network/y	initChannel(Lio/netty/channel/Channel;)V	183	de/florianmichael/viamcp/MCPVLBPipeline.<init>(Lcom/viaversion/viaversion/api/connection/UserConnection;)V
+HOOK	net/minecraft/network/play/client/C0FPacketConfirmTransaction	writePacketData(Lnet/minecraft/network/PacketBuffer;)V	184	de/florianmichael/vialoadingbase/ViaLoadingBase.getInstance()Lde/florianmichael/vialoadingbase/ViaLoadingBase;
+HOOK	net/minecraft/network/play/client/C0FPacketConfirmTransaction	writePacketData(Lnet/minecraft/network/PacketBuffer;)V	182	de/florianmichael/vialoadingbase/ViaLoadingBase.getTargetVersion()Lcom/viaversion/viaversion/api/protocol/version/ProtocolVersion;
+HOOK	net/minecraft/network/play/server/S08PacketPlayerPosLook	readPacketData(Lnet/minecraft/network/PacketBuffer;)V	184	de/florianmichael/vialoadingbase/ViaLoadingBase.getInstance()Lde/florianmichael/vialoadingbase/ViaLoadingBase;
+HOOK	net/minecraft/network/play/server/S08PacketPlayerPosLook	readPacketData(Lnet/minecraft/network/PacketBuffer;)V	182	de/florianmichael/vialoadingbase/ViaLoadingBase.getTargetVersion()Lcom/viaversion/viaversion/api/protocol/version/ProtocolVersion;
+FIELD	net/minecraft/network/play/server/S21PacketChunkData	dcF	Lrip/vantage/network/handler/BackendWebSocket;
+HOOK	net/minecraft/network/play/server/S21PacketChunkData	<init>()V	184	rip/vantage/network/core/VantageNetwork.aKB()Lrip/vantage/network/core/VantageNetwork;
+HOOK	net/minecraft/network/play/server/S21PacketChunkData	<init>()V	182	rip/vantage/network/core/VantageNetwork.aKK()Lrip/vantage/network/handler/BackendWebSocket;
+HOOK	net/minecraft/network/play/server/S21PacketChunkData	<init>(II)V	184	rip/vantage/network/core/VantageNetwork.aKB()Lrip/vantage/network/core/VantageNetwork;
+HOOK	net/minecraft/network/play/server/S21PacketChunkData	<init>(II)V	182	rip/vantage/network/core/VantageNetwork.aKK()Lrip/vantage/network/handler/BackendWebSocket;
+HOOK	net/minecraft/network/play/server/S21PacketChunkData	<init>(Lnet/minecraft/world/chunk/Chunk;ZI)V	184	rip/vantage/network/core/VantageNetwork.aKB()Lrip/vantage/network/core/VantageNetwork;
+HOOK	net/minecraft/network/play/server/S21PacketChunkData	<init>(Lnet/minecraft/world/chunk/Chunk;ZI)V	182	rip/vantage/network/core/VantageNetwork.aKK()Lrip/vantage/network/handler/BackendWebSocket;
+HOOK	net/minecraft/network/play/server/S32PacketConfirmTransaction	readPacketData(Lnet/minecraft/network/PacketBuffer;)V	184	de/florianmichael/vialoadingbase/ViaLoadingBase.getInstance()Lde/florianmichael/vialoadingbase/ViaLoadingBase;
+HOOK	net/minecraft/network/play/server/S32PacketConfirmTransaction	readPacketData(Lnet/minecraft/network/PacketBuffer;)V	182	de/florianmichael/vialoadingbase/ViaLoadingBase.getTargetVersion()Lcom/viaversion/viaversion/api/protocol/version/ProtocolVersion;
+INTERFACE	net/minecraft/potion/PotionEffect	com/alan/clients/util/interfaces/InstanceAccess
+HOOK	net/minecraft/potion/PotionEffect	deincrementDuration()I	182	com/alan/clients/module/impl/movement/PotionExtender.isEnabled()Z
+HOOK	net/minecraft/potion/PotionEffect	deincrementDuration()I	180	com/alan/clients/module/impl/movement/PotionExtender.potionsLjava/util/HashMap;
+INTERFACE	net/minecraft/server/management/ItemInWorldManager	com/alan/clients/util/interfaces/InstanceAccess
+HOOK	net/minecraft/server/management/ItemInWorldManager	tryUseItem(Lnet/minecraft/entity/player/EntityPlayer;Lnet/minecraft/world/World;Lnet/minecraft/item/ItemStack;)Z	184	com/alan/clients/component/impl/player/SlotComponent.bQ()I
+HOOK	net/minecraft/server/management/ItemInWorldManager	tryUseItem(Lnet/minecraft/entity/player/EntityPlayer;Lnet/minecraft/world/World;Lnet/minecraft/item/ItemStack;)Z	184	com/alan/clients/component/impl/player/SlotComponent.bQ()I
+HOOK	net/minecraft/src/a	aoF()V	182	com/alan/clients/util/font/impl/minecraft/FontRenderer.a(Ljava/lang/String;DDI)I
+HOOK	net/minecraft/util/BlockPos	h(Lcom/alan/clients/util/vector/Vector3d;)Z	182	com/alan/clients/util/vector/Vector3d.getX()D
+HOOK	net/minecraft/util/BlockPos	h(Lcom/alan/clients/util/vector/Vector3d;)Z	182	com/alan/clients/util/vector/Vector3d.getY()D
+HOOK	net/minecraft/util/BlockPos	h(Lcom/alan/clients/util/vector/Vector3d;)Z	182	com/alan/clients/util/vector/Vector3d.getZ()D
+FIELD	net/minecraft/util/cb	dyF	Lrip/vantage/commons/util/time/StopWatch;
+HOOK	net/minecraft/util/cb	<init>()V	183	rip/vantage/commons/util/time/StopWatch.<init>()V
+HOOK	net/minecraft/util/MessageSerializer	encode(Lio/netty/channel/ChannelHandlerContext;Lnet/minecraft/network/Packet;Lio/netty/buffer/ByteBuf;)V	182	com/alan/clients/packet/CustomPacket.uL()I
+HOOK	net/minecraft/util/MovementInputFromOptions	updatePlayerMoveState()V	183	com/alan/clients/newevent/impl/input/MoveInputEvent.<init>(FFZZD)V
+HOOK	net/minecraft/util/MovementInputFromOptions	updatePlayerMoveState()V	178	com/alan/clients/Client.aLcom/alan/clients/Client;
+HOOK	net/minecraft/util/MovementInputFromOptions	updatePlayerMoveState()V	182	com/alan/clients/Client.e()Lcom/alan/clients/newevent/bus/impl/EventBus;
+HOOK	net/minecraft/util/MovementInputFromOptions	updatePlayerMoveState()V	182	com/alan/clients/newevent/bus/impl/EventBus.d(Ljava/lang/Object;)V
+HOOK	net/minecraft/util/MovementInputFromOptions	updatePlayerMoveState()V	182	com/alan/clients/newevent/impl/input/MoveInputEvent.getSneakSlowDownMultiplier()D
+HOOK	net/minecraft/util/MovementInputFromOptions	updatePlayerMoveState()V	182	com/alan/clients/newevent/impl/input/MoveInputEvent.getForward()F
+HOOK	net/minecraft/util/MovementInputFromOptions	updatePlayerMoveState()V	182	com/alan/clients/newevent/impl/input/MoveInputEvent.getStrafe()F
+HOOK	net/minecraft/util/MovementInputFromOptions	updatePlayerMoveState()V	182	com/alan/clients/newevent/impl/input/MoveInputEvent.isJump()Z
+HOOK	net/minecraft/util/MovementInputFromOptions	updatePlayerMoveState()V	182	com/alan/clients/newevent/impl/input/MoveInputEvent.isSneak()Z
+HOOK	net/minecraft/util/MovementInputFromOptions	updatePlayerMoveState()V	184	de/florianmichael/vialoadingbase/ViaLoadingBase.getInstance()Lde/florianmichael/vialoadingbase/ViaLoadingBase;
+HOOK	net/minecraft/util/MovementInputFromOptions	updatePlayerMoveState()V	182	de/florianmichael/vialoadingbase/ViaLoadingBase.getTargetVersion()Lcom/viaversion/viaversion/api/protocol/version/ProtocolVersion;
+HOOK	net/minecraft/util/StringUtils	b(Lcom/alan/clients/util/font/Font;Ljava/lang/String;D)Ljava/lang/String;	182	com/alan/clients/util/font/Font.getStringWidth(Ljava/lang/String;)I
+FIELD	net/minecraft/util/Timer	dzJ	Lrip/vantage/commons/util/time/StopWatch;
+HOOK	net/minecraft/util/Timer	cancel()V	182	rip/vantage/commons/util/time/StopWatch.aX()V
+HOOK	net/minecraft/util/Timer	<init>(F)V	183	rip/vantage/commons/util/time/StopWatch.<init>()V
+HOOK	net/minecraft/util/Timer	atx()V	182	rip/vantage/commons/util/time/StopWatch.T(J)Z
+INTERFACE	net/minecraft/world/World	com/alan/clients/util/interfaces/InstanceAccess
+INTERFACE	net/minecraft/world/World	com/alan/clients/util/interfaces/ExecutorAccess
+HOOK	net/minecraft/world/World	destroyBlock(Lnet/minecraft/util/BlockPos;Z)Z	184	de/florianmichael/viamcp/fixes/FixedSoundEngine.destroyBlock(Lnet/minecraft/world/World;Lnet/minecraft/util/BlockPos;Z)Z
+HOOK	net/minecraft/world/World	updateEntities()V	182	com/alan/clients/module/impl/render/FullBright.isEnabled()Z
+HOOK	net/minecraft/world/World	updateEntities()V	184	com/alan/clients/util/RayCastUtil.t(Lnet/minecraft/entity/Entity;)Z
+HOOK	net/minecraft/world/World	updateEntityWithOptionalForce(Lnet/minecraft/entity/Entity;Z)V	182	rip/vantage/commons/util/time/StopWatch.T(J)Z
+HOOK	net/minecraft/world/World	updateEntityWithOptionalForce(Lnet/minecraft/entity/Entity;Z)V	182	rip/vantage/commons/util/time/StopWatch.aX()V
+HOOK	net/minecraft/world/World	updateEntityWithOptionalForce(Lnet/minecraft/entity/Entity;Z)V	182	rip/vantage/commons/util/time/StopWatch.T(J)Z
+HOOK	net/minecraft/world/World	updateEntityWithOptionalForce(Lnet/minecraft/entity/Entity;Z)V	182	rip/vantage/commons/util/time/StopWatch.aX()V
+HOOK	net/minecraft/world/World	a(Lnet/minecraft/util/AxisAlignedBB;Lnet/minecraft/block/material/Material;Lnet/minecraft/entity/Entity;D)Z	184	de/florianmichael/vialoadingbase/ViaLoadingBase.getInstance()Lde/florianmichael/vialoadingbase/ViaLoadingBase;
+HOOK	net/minecraft/world/World	a(Lnet/minecraft/util/AxisAlignedBB;Lnet/minecraft/block/material/Material;Lnet/minecraft/entity/Entity;D)Z	182	de/florianmichael/vialoadingbase/ViaLoadingBase.getTargetVersion()Lcom/viaversion/viaversion/api/protocol/version/ProtocolVersion;
+HOOK	net/minecraft/world/World	aC(Lnet/minecraft/entity/Entity;)V	184	com/alan/clients/util/chat/ChatUtil.c(Ljava/lang/Object;[Ljava/lang/Object;)V
+HOOK	net/minecraft/world/WorldProvider	getFogColor(FF)Lnet/minecraft/util/Vec3;	178	com/alan/clients/Client.aLcom/alan/clients/Client;
+HOOK	net/minecraft/world/WorldProvider	getFogColor(FF)Lnet/minecraft/util/Vec3;	182	com/alan/clients/Client.g()Lcom/alan/clients/module/api/manager/ModuleManager;
+HOOK	net/minecraft/world/WorldProvider	getFogColor(FF)Lnet/minecraft/util/Vec3;	182	com/alan/clients/module/api/manager/ModuleManager.c(Ljava/lang/Class;)Lcom/alan/clients/module/Module;
+HOOK	net/minecraft/world/WorldProvider	getFogColor(FF)Lnet/minecraft/util/Vec3;	182	com/alan/clients/module/impl/render/Ambience.isEnabled()Z
+HOOK	net/minecraft/world/WorldProvider	getFogColor(FF)Lnet/minecraft/util/Vec3;	182	com/alan/clients/module/impl/render/Ambience.kH()Lcom/alan/clients/value/impl/ModeValue;
+HOOK	net/minecraft/world/WorldProvider	getFogColor(FF)Lnet/minecraft/util/Vec3;	182	com/alan/clients/value/impl/ModeValue.wo()Ljava/lang/Object;
+HOOK	net/minecraft/world/WorldProvider	getFogColor(FF)Lnet/minecraft/util/Vec3;	182	com/alan/clients/value/Mode.getName()Ljava/lang/String;
+INTERFACE	net/minecraft/world/chunk/Chunk	com/alan/clients/util/interfaces/ExecutorAccess
+FIELD	net/minecraft/client/gui/a	client_reference_audit
+FIELD	net/minecraft/client/multiplayer/WorldClient	client_reference_audit
+FIELD	net/minecraft/client/network/OldServerPinger	client_reference_audit
+FIELD	net/minecraft/client/renderer/GlStateManager	client_reference_audit
+FIELD	net/minecraft/client/renderer/entity/RenderSkeleton	client_reference_audit
+FIELD	net/minecraft/client/renderer/texture/TextureManager	client_reference_audit
+FIELD	net/minecraft/client/settings/KeyBinding	client_reference_audit
+FIELD	net/minecraft/client/shader/Framebuffer	client_reference_audit
+FIELD	net/minecraft/entity/player/EntityPlayer$EnumChatVisibility	client_reference_audit
+FIELD	net/minecraft/item/EnumAction	client_reference_audit
+FIELD	net/minecraft/item/Item$ToolMaterial	client_reference_audit
+FIELD	net/minecraft/item/ItemArmor$ArmorMaterial	client_reference_audit
+FIELD	net/minecraft/item/ItemFood	client_reference_audit
+FIELD	net/minecraft/item/ItemHoe	client_reference_audit
+FIELD	net/minecraft/item/ItemStack	client_reference_audit
+FIELD	net/minecraft/item/cn	client_reference_audit
+FIELD	net/minecraft/launchwrapper/IClassNameTransformer	client_reference_audit
+FIELD	net/minecraft/launchwrapper/IClassTransformer	client_reference_audit
+FIELD	net/minecraft/launchwrapper/ITweaker	client_reference_audit
+FIELD	net/minecraft/launchwrapper/Launch	client_reference_audit
+FIELD	net/minecraft/launchwrapper/LaunchClassLoader	client_reference_audit
+FIELD	net/minecraft/network/Packet	client_reference_audit
+FIELD	net/minecraft/network/play/client/C00PacketKeepAlive	client_reference_audit
+FIELD	net/minecraft/network/play/client/C02PacketUseEntity$Action	client_reference_audit
+FIELD	net/minecraft/network/play/client/C03PacketPlayer	client_reference_audit
+FIELD	net/minecraft/network/play/client/C03PacketPlayer$C04PacketPlayerPosition	client_reference_audit
+FIELD	net/minecraft/network/play/client/C03PacketPlayer$C05PacketPlayerLook	client_reference_audit
+FIELD	net/minecraft/network/play/client/C03PacketPlayer$C06PacketPlayerPosLook	client_reference_audit
+FIELD	net/minecraft/network/play/client/C07PacketPlayerDigging$Action	client_reference_audit
+FIELD	net/minecraft/network/play/client/C08PacketPlayerBlockPlacement	client_reference_audit
+FIELD	net/minecraft/network/play/client/C09PacketHeldItemChange	client_reference_audit
+FIELD	net/minecraft/network/play/client/C0BPacketEntityAction$Action	client_reference_audit
+FIELD	net/minecraft/network/play/client/C10PacketCreativeInventoryAction	client_reference_audit
+FIELD	net/minecraft/network/play/client/C11PacketEnchantItem	client_reference_audit
+FIELD	net/minecraft/network/play/client/C12PacketUpdateSign	client_reference_audit
+FIELD	net/minecraft/network/play/client/C16PacketClientStatus$EnumState	client_reference_audit
+FIELD	net/minecraft/network/play/client/C17PacketCustomPayload	client_reference_audit
+FIELD	net/minecraft/network/play/server/S02PacketChat	client_reference_audit
+FIELD	net/minecraft/network/play/server/S04PacketEntityEquipment	client_reference_audit
+FIELD	net/minecraft/network/play/server/S05PacketSpawnPosition	client_reference_audit
+FIELD	net/minecraft/network/play/server/S09PacketHeldItemChange	client_reference_audit
+FIELD	net/minecraft/network/play/server/S0APacketUseBed	client_reference_audit
+FIELD	net/minecraft/network/play/server/S0BPacketAnimation	client_reference_audit
+FIELD	net/minecraft/network/play/server/S0CPacketSpawnPlayer	client_reference_audit
+FIELD	net/minecraft/network/play/server/S0DPacketCollectItem	client_reference_audit
+FIELD	net/minecraft/network/play/server/S0FPacketSpawnMob	client_reference_audit
+FIELD	net/minecraft/network/play/server/S11PacketSpawnExperienceOrb	client_reference_audit
+FIELD	net/minecraft/network/play/server/S14PacketEntity	client_reference_audit
+FIELD	net/minecraft/network/play/server/S14PacketEntity$S16PacketEntityLook	client_reference_audit
+FIELD	net/minecraft/network/play/server/S14PacketEntity$S17PacketEntityLookMove	client_reference_audit
+FIELD	net/minecraft/network/play/server/S18PacketEntityTeleport	client_reference_audit
+FIELD	net/minecraft/network/play/server/S19PacketEntityStatus	client_reference_audit
+FIELD	net/minecraft/network/play/server/S1BPacketEntityAttach	client_reference_audit
+FIELD	net/minecraft/network/play/server/S1CPacketEntityMetadata	client_reference_audit
+FIELD	net/minecraft/network/play/server/S1DPacketEntityEffect	client_reference_audit
+FIELD	net/minecraft/network/play/server/S1EPacketRemoveEntityEffect	client_reference_audit
+FIELD	net/minecraft/network/play/server/S1FPacketSetExperience	client_reference_audit
+FIELD	net/minecraft/network/play/server/S25PacketBlockBreakAnim	client_reference_audit
+FIELD	net/minecraft/network/play/server/S33PacketUpdateSign	client_reference_audit
+FIELD	net/minecraft/network/play/server/S36PacketSignEditorOpen	client_reference_audit
+FIELD	net/minecraft/network/play/server/S38PacketPlayerListItem$Action	client_reference_audit
+FIELD	net/minecraft/network/play/server/S3CPacketUpdateScore$Action	client_reference_audit
+FIELD	net/minecraft/network/play/server/S3DPacketDisplayScoreboard	client_reference_audit
+FIELD	net/minecraft/network/play/server/S3EPacketTeams	client_reference_audit
+FIELD	net/minecraft/network/play/server/S40PacketDisconnect	client_reference_audit
+FIELD	net/minecraft/network/play/server/S42PacketCombatEvent$Event	client_reference_audit
+FIELD	net/minecraft/network/play/server/S43PacketCamera	client_reference_audit
+FIELD	net/minecraft/network/play/server/S45PacketTitle$Type	client_reference_audit
+FIELD	net/minecraft/network/play/server/S46PacketSetCompressionLevel	client_reference_audit
+FIELD	net/minecraft/network/play/server/S47PacketPlayerListHeaderFooter	client_reference_audit
+FIELD	net/minecraft/network/play/server/az	client_reference_audit
+FIELD	net/minecraft/util/EnumChatFormatting	client_reference_audit
+FIELD	net/minecraft/util/EnumFacing	client_reference_audit
+FIELD	net/minecraft/util/IChatComponent	client_reference_audit
+FIELD	net/minecraft/util/MovingObjectPosition$MovingObjectType	client_reference_audit
+FIELD	net/minecraft/util/Tuple	client_reference_audit
+FIELD	net/minecraft/util/Vec3	client_reference_audit
+FIELD	net/minecraft/util/s	client_reference_audit
+FIELD	net/minecraft/client/renderer/BlockModelRenderer$AmbientOcclusionFace	optifine_compatibility
+FIELD	net/minecraft/client/resources/I18n	optifine_compatibility
+FIELD	net/minecraft/client/renderer/entity/layers/LayerMooshroomMushroom	optifine_compatibility

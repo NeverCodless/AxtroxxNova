@@ -1,0 +1,10 @@
+[
+  {
+    "modid": "axtroxx",
+    "name": "Axtroxx Forge",
+    "description": "Axtroxx Forge 1.8.9 coremod/Mixin port",
+    "version": "${version}",
+    "mcversion": "1.8.9",
+    "authorList": ["Axtroxx"]
+  }
+]

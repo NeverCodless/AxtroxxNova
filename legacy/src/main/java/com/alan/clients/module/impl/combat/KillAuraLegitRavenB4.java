@@ -1,0 +1,120 @@
+package com.alan.clients.module.impl.combat;
+
+import com.alan.clients.Client;
+import com.alan.clients.module.Module;
+import com.alan.clients.module.api.Category;
+import com.alan.clients.module.api.ModuleInfo;
+import com.alan.clients.module.impl.other.TeamsExhibition;
+import com.alan.clients.newevent.Listener;
+import com.alan.clients.newevent.annotations.EventLink;
+import com.alan.clients.newevent.impl.motion.PreUpdateEvent;
+import com.alan.clients.util.social.FriendManager;
+import com.alan.clients.value.impl.BooleanValue;
+import com.alan.clients.value.impl.NumberValue;
+import net.minecraft.entity.Entity;
+import net.minecraft.entity.EntityLivingBase;
+import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.item.ItemAxe;
+import net.minecraft.item.ItemSword;
+import net.minecraft.util.AxisAlignedBB;
+import net.minecraft.util.MathHelper;
+
+/**
+ * KillAura Legit，移植自 RavenB4 的 Legit 旋转思路：
+ * 只朝准星附近目标缓慢转视角，转到位（≤5°）才攻击；不做 silent 旋转。
+ * 与 KillAura - RavenB4 / KillAura Switch - RavenB4 独立，适合外观自然的场景。
+ */
+@ModuleInfo(aliases = {"KillAura Legit - RavenB4"}, description = "慢速视角 Legit KillAura（RavenB4 变体）", category = Category.COMBAT)
+public final class KillAuraLegitRavenB4 extends Module {
+
+    private final NumberValue range = new NumberValue("Range", this, 3.0, 1.0, 6.0, 0.1);
+    private final NumberValue fov = new NumberValue("FOV", this, 120.0, 30.0, 360.0, 1.0);
+    private final NumberValue rotationSpeed = new NumberValue("Rotation Speed", this, 30.0, 1.0, 180.0, 1.0);
+    private final NumberValue aps = new NumberValue("APS", this, 10.0, 1.0, 20.0, 0.5);
+    private final BooleanValue requireMouse = new BooleanValue("Require mouse down", this, true);
+    private final BooleanValue weaponOnly = new BooleanValue("Weapon only", this, true);
+    private final BooleanValue players = new BooleanValue("Players", this, true);
+
+    private EntityLivingBase target;
+    private long lastAttack;
+
+    @EventLink
+    public final Listener<PreUpdateEvent> onPreUpdate = event -> {
+        if (aEg.thePlayer == null || aEg.theWorld == null || aEg.currentScreen != null
+                || this.requireMouse.wo() && !aEg.gameSettings.cgK.isKeyDown()
+                || this.weaponOnly.wo() && !this.holdingWeapon()) {
+            this.target = null;
+            return;
+        }
+        this.target = this.select();
+        if (this.target == null) {
+            return;
+        }
+        float[] wanted = this.rotationTo(this.target);
+        float yawDiff = MathHelper.wrapAngleTo180_float(wanted[0] - aEg.thePlayer.pl);
+        float pitchDiff = wanted[1] - aEg.thePlayer.rotationPitch;
+        if (Math.abs(yawDiff) > this.fov.wo().floatValue()) {
+            return;
+        }
+        float step = this.rotationSpeed.wo().floatValue();
+        aEg.thePlayer.pl += MathHelper.clamp_float(yawDiff, -step, step);
+        aEg.thePlayer.rotationPitch = MathHelper.clamp_float(
+                aEg.thePlayer.rotationPitch + MathHelper.clamp_float(pitchDiff, -step, step), -90.0F, 90.0F);
+        if (Math.abs(yawDiff) <= 5.0F && Math.abs(pitchDiff) <= 5.0F
+                && aEg.thePlayer.getDistanceToEntity(this.target) <= this.range.wo().doubleValue()
+                && System.currentTimeMillis() - this.lastAttack >= 1000.0 / this.aps.wo().doubleValue()) {
+            this.lastAttack = System.currentTimeMillis();
+            aEg.playerController.attackEntity(aEg.thePlayer, this.target);
+            aEg.thePlayer.swingItem();
+        }
+    };
+
+    private EntityLivingBase select() {
+        double maxSq = this.range.wo().doubleValue() * this.range.wo().doubleValue();
+        EntityLivingBase best = null;
+        double bestSq = maxSq;
+        for (Entity entity : aEg.theWorld.loadedEntityList) {
+            if (!(entity instanceof EntityLivingBase living) || living == aEg.thePlayer || living.isDead
+                    || living.getDistanceSqToEntity(aEg.thePlayer) > bestSq || Client.a.getBotManager().a(living)
+                    || !aEg.thePlayer.canEntityBeSeen(living)) {
+                continue;
+            }
+            if (living instanceof EntityPlayer player) {
+                if (!this.players.wo() || FriendManager.isFriend(player.getName()) || TeamsExhibition.isSameTeam(player)) {
+                    continue;
+                }
+            }
+            bestSq = living.getDistanceSqToEntity(aEg.thePlayer);
+            best = living;
+        }
+        return best;
+    }
+
+    private float[] rotationTo(EntityLivingBase entity) {
+        AxisAlignedBB box = entity.getEntityBoundingBox();
+        double x = MathHelper.clamp_double(aEg.thePlayer.posX, box.minX, box.maxX);
+        double y = MathHelper.clamp_double(aEg.thePlayer.posY + aEg.thePlayer.getEyeHeight(), box.minY, box.maxY);
+        double z = MathHelper.clamp_double(aEg.thePlayer.posZ, box.minZ, box.maxZ);
+        if (x == aEg.thePlayer.posX && z == aEg.thePlayer.posZ) {
+            x = (box.minX + box.maxX) * 0.5;
+            z = (box.minZ + box.maxZ) * 0.5;
+        }
+        double dx = x - aEg.thePlayer.posX;
+        double dy = y - (aEg.thePlayer.posY + aEg.thePlayer.getEyeHeight());
+        double dz = z - aEg.thePlayer.posZ;
+        return new float[]{
+                (float)Math.toDegrees(Math.atan2(dz, dx)) - 90.0F,
+                (float)-Math.toDegrees(Math.atan2(dy, Math.sqrt(dx * dx + dz * dz)))
+        };
+    }
+
+    private boolean holdingWeapon() {
+        var held = aEg.thePlayer.getHeldItem();
+        return held != null && (held.getItem() instanceof ItemSword || held.getItem() instanceof ItemAxe);
+    }
+
+    @Override
+    public void onDisable() {
+        this.target = null;
+    }
+}
