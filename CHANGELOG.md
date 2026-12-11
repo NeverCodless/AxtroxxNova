@@ -8,9 +8,15 @@
 | 注册模块 | 636（Forge；Nova 已冻结在 633） |
 | Nova 构建 | `./gradlew compileJava`（JDK21 / Gradle 9.6）通过 |
 | Forge 构建 | `./gradlew bundleForgeJar`（JDK17 / Gradle 7.6.4）通过 |
-| 产物 | `AxtroxxForge/build/libs/AxtroxxForge-B20.0-forge.1.jar`（86,464,013 B） |
+| 产物 | `AxtroxxForge/build/libs/AxtroxxForge-B20.0-forge.1.jar`（86,464,192 B） |
 | JVM 校验 | 全部 class 加载 ok=5613，VERIFY_ERR=0；LINK_ERR=35 均为外部平台 API（launchwrapper/Nashorn/Bukkit/Bungee/Sponge），无 `com.alan` 链接错误 |
 | 未验证 | 无图形环境，未跑真实 Forge 客户端 / Android(Pojav) / Windows / Linux |
+
+## 2026-12-12 — 深度检查修复：OldNotification 条目无界增长
+
+- `OldNotification - Augustus`：Render2D 不派发时（无世界/隐藏 GUI）通知条目不会被清理，反复开关会持续累积；
+  在 ModuleToggleEvent 里顺手修剪过期条目并限制 8 条上限。
+- 构建通过，产物 86,464,192 B；ok=5613 / VERIFY_ERR=0 / LINK_ERR=35。
 
 ## 2026-12-12 — 深度检查修复：NoClip 空指针
 

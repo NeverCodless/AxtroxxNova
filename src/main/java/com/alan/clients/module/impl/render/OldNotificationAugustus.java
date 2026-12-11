@@ -60,6 +60,13 @@ public final class OldNotificationAugustus extends Module {
         if (this.onlyInGame.wo() && (aEg.thePlayer == null || aEg.theWorld == null)) {
             return;
         }
+        // 渲染不派发时（无世界/隐藏 GUI）条目不会被清理，这里顺手修剪并限制上限，避免无界增长
+        long now = System.currentTimeMillis();
+        long life = this.animationDuration.wo().longValue() + Math.max(1L, this.animationTime.wo().longValue());
+        this.entries.removeIf(e -> now - e.createdAt > life);
+        while (this.entries.size() >= 8) {
+            this.entries.remove(0);
+        }
         this.entries.add(new Entry(module.getName() + " toggled " + (module.isEnabled() ? "on" : "off")));
     };
 
