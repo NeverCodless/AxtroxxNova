@@ -12,6 +12,11 @@
 | JVM 校验 | 全部 class 加载 ok=5613，VERIFY_ERR=0；LINK_ERR=35 均为外部平台 API（launchwrapper/Nashorn/Bukkit/Bungee/Sponge），无 `com.alan` 链接错误 |
 | 未验证 | 无图形环境，未跑真实 Forge 客户端 / Android(Pojav) / Windows / Linux |
 
+## 2026-12-12 — CI：GitHub Actions 构建与校验
+
+- 新增 `.github/workflows/build.yml`：push/PR 时用 JDK17 跑 `bundleForgeJar`，再用 `scripts/check_jar.py` 校验 636 个注册类都在 jar 中，
+  并上传 jar 作为 artifact。无代码/产物变更（86,464,470 B）。
+
 ## 2026-12-12 — 工具：jar 模块完整性检查
 
 - 新增 `scripts/check_jar.py`：解析 ModuleManager 的注册列表，逐类确认对应 class 已打进 jar（当前 636/636，impl 类 1020）。
