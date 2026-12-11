@@ -53,6 +53,9 @@ import org.lwjgl.util.glu.GLU;
 
 @ModuleInfo(aliases = {"module.render.bedplates.name", "Bed Plates"}, description = "module.render.bedplates.description", category = Category.RENDER)
 public class BedPlates extends Module {
+    // 床图标被每个未保护床位复用，避免反复 new ItemStack
+    private static final ItemStack BED_STACK = new ItemStack(Items.bed, 1, 0);
+
     private final BooleanValue whiteListOwnBed = new BooleanValue("Whitelist Own Bed", this, true);
     private final BooleanValue overlaysBloomBlur = new BooleanValue("Overlays (Bloom/Blur)", this, true);
     private final BooleanValue minimal = new BooleanValue("Minimal", this, false);
@@ -365,7 +368,7 @@ public class BedPlates extends Module {
         }
 
         if (i == 0) {
-            ItemStack itemstack2 = new ItemStack(Items.bed, 1, 0);
+            ItemStack itemstack2 = BED_STACK;
             double d12 = var3 - d2;
             double d13 = var5 - d3;
             double d14 = var7 - d4;
@@ -452,7 +455,7 @@ public class BedPlates extends Module {
         if (itemstack != null && itemstack.getItem() != null) {
             boolean flag = this.minimal.wo();
             if (flag && (var1.isIncomplete() || var1.isNotProtected())) {
-                itemstack = new ItemStack(Items.bed, 1, 0);
+                itemstack = BED_STACK;
             }
 
             double d0 = var1.getDistance();
