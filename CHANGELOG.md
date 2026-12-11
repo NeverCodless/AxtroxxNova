@@ -8,9 +8,14 @@
 | 注册模块 | 639（Forge；Nova 已冻结在 633） |
 | Nova 构建 | `./gradlew compileJava`（JDK21 / Gradle 9.6）通过 |
 | Forge 构建 | `./gradlew bundleForgeJar`（JDK17 / Gradle 7.6.4）通过 |
-| 产物 | `AxtroxxForge/build/libs/AxtroxxForge-B20.0-forge.1.jar`（86,478,586 B） |
+| 产物 | `AxtroxxForge/build/libs/AxtroxxForge-B20.0-forge.1.jar`（86,478,617 B） |
 | JVM 校验 | 全部 class 加载 ok=5616，VERIFY_ERR=0；LINK_ERR=35 均为外部平台 API（launchwrapper/Nashorn/Bukkit/Bungee/Sponge），无 `com.alan` 链接错误 |
 | 未验证 | 无图形环境，未跑真实 Forge 客户端 / Android(Pojav) / Windows / Linux |
+
+## 2026-12-12 — 深度检查优化：PlayerESP 彩虹色复用
+
+- `PlayerESP - RavenB4`：彩虹模式下每个玩家每帧都 `Color.getHSBColor`；改为每帧只算一次并传入，减少重复分配。
+- 构建通过，产物 86,478,617 B；ok=5616 / VERIFY_ERR=0 / LINK_ERR=35。
 
 ## 2026-12-12 — 补齐 PotionEffects 的标题行
 

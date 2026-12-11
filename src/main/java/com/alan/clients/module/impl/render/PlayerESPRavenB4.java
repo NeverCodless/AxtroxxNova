@@ -53,6 +53,10 @@ public final class PlayerESPRavenB4 extends Module {
             GlStateManager.disableTexture2D();
             GlStateManager.disableLighting();
             GlStateManager.disableDepth();
+            // 彩虹色每帧只需要一个，别在玩家循环里重复 getHSBColor
+            Color rainbowColor = this.rainbow.wo()
+                    ? Color.getHSBColor((System.currentTimeMillis() % 3000L) / 3000.0F, 1.0F, 1.0F)
+                    : null;
             GL11.glEnable(GL11.GL_BLEND);
             GL11.glBlendFunc(GL11.GL_SRC_ALPHA, GL11.GL_ONE_MINUS_SRC_ALPHA);
             GL11.glLineWidth(this.lineWidth.wo().floatValue());
@@ -70,7 +74,7 @@ public final class PlayerESPRavenB4 extends Module {
                 float width = player.width / 2.0F + 0.05F;
                 double height = player.height + 0.1;
 
-                Color c = this.tint(player, pt);
+                Color c = this.tint(player, pt, rainbowColor);
                 switch (style) {
                     case "2D":
                         this.drawQuad(x, y, z, width, height, c);
@@ -97,15 +101,15 @@ public final class PlayerESPRavenB4 extends Module {
         }
     };
 
-    private Color tint(EntityPlayer player, float pt) {
+    private Color tint(EntityPlayer player, float pt, Color rainbowColor) {
         Color base;
         if (this.teamColor.wo()) {
             base = this.teamTint(player);
             if (base == null) {
                 base = this.color.wo();
             }
-        } else if (this.rainbow.wo()) {
-            base = Color.getHSBColor((System.currentTimeMillis() % 3000L) / 3000.0F, 1.0F, 1.0F);
+        } else if (rainbowColor != null) {
+            base = rainbowColor;
         } else {
             base = this.color.wo();
         }
