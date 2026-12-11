@@ -8,7 +8,7 @@
 | 注册模块 | 640（Forge；Nova 已冻结在 633） |
 | Nova 构建 | `./gradlew compileJava`（JDK21 / Gradle 9.6）通过 |
 | Forge 构建 | `./gradlew bundleForgeJar`（JDK17 / Gradle 7.6.4）通过 |
-| 产物 | `AxtroxxForge/build/libs/AxtroxxForge-B20.0-forge.1.jar`（86,483,967 B） |
+| 产物 | `AxtroxxForge/build/libs/AxtroxxForge-B20.0-forge.1.jar`（86,484,788 B） |
 | JVM 校验 | 全部 class 加载 ok=5617，VERIFY_ERR=0；LINK_ERR=35 均为外部平台 API（launchwrapper/Nashorn/Bukkit/Bungee/Sponge），无 `com.alan` 链接错误 |
 | 未验证 | 无图形环境，未跑真实 Forge 客户端 / Android(Pojav) / Windows / Linux |
 
@@ -17,6 +17,15 @@
 - 审计 6 个 HUD/战斗模块的 Render2D/Render3D 监听器，发现 `SpeedometerAugustus`、`BreakIndicatorAugustus`、`BridgeInfoRavenB4`、`AutoBlockInMyau`、`TargetHUDBased`、`DamageNumbers` 在每帧渲染里调用 `String.format` 或 `EntityLivingBase.getName() + "xxx"`；
 - 已统一改为按“百分位/十分位/整数值”缓存格式化结果（值不变则复用）；`DamageNumbers` 把伤害文本移到 `Popup` 构造时一次性生成；
 - 构建通过，产物 86,483,591 B；`scripts/check_jar.py` 仍 640 注册 / 0 别名冲突 / 0 越界 / 0 非法默认值 / 0 缺失 @ModuleInfo。
+
+## 2026-12-12 — 深度检查修复：Netty 线程写玩家位置/速度（Tower + Flight）
+
+- 紧跟上轮 HurtCamera，再修三个 scaffold tower + flight 的 packet 线程写玩家字段：
+  - `player/scaffold/tower/NormalTower`：原 PacketSendEvent Netty 线程写 `thePlayer.motionY = -0.0784`；改为在 Netty 线程抓 entityId、位置、motionY 标量、BlockPos 坐标分量，真正的 motionY 钳制放到 `MainThreadUtil.run` 里。
+  - `player/scaffold/tower/MMCTower`：原 PacketSendEvent Netty 线程同时写 `cgG.pressed=false`、`setSprinting(false)`、`motionY=0.42`；全部迁回主线程。
+  - `movement/flight/MatrixHighJumpFlight`：S08 回 `restoreMotion=true` 后，C06 的 PacketSendEvent 原来在 Netty 线程里直接恢复 `motionX/Y/Z`；改为在主线程 PreMotionEvent 里统一恢复，packet 监听器只做模块字段快照。
+- 构建通过，产物 86,484,788 B；`scripts/check_jar.py` 仍 640 注册 / 0 错误。
+- 剩余同类风险：`AxtroxxBalanceTimerAbuseDisabler`（位置）、`Grim191181Flight`（motion/fallDistance，已经是主线程事件，安全）、`NoFallAugustus`（只改包 C03 字段）；下一轮继续扫。
 
 ## 2026-12-12 — 深度检查修复：Netty 线程写玩家字段
 

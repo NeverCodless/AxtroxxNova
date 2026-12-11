@@ -48,17 +48,25 @@ public class MatrixHighJumpFlight extends Mode<Flight> {
         if (this.damageJumps < 4 && this.selfDamage.wo()) {
             var1x.setOnGround(false);
         }
+        // restoreMotion 原本放在 PacketSendEvent Netty 线程里改 motionX/Y/Z，
+        // 这里统一移回主线程 PreMotionEvent：每次进入就恢复一份
+        if (this.restoreMotion) {
+            this.restoreMotion = false;
+            if (aEg.thePlayer != null) {
+                aEg.thePlayer.motionX = this.savedMotionX;
+                aEg.thePlayer.motionY = this.savedMotionY;
+                aEg.thePlayer.motionZ = this.savedMotionZ;
+            }
+        }
     };
     @EventLink
     public final Listener<PacketSendEvent> onPacketSend = var1x -> {
         if (aEg.thePlayer == null) {
             return;
         }
+        // 这里原本写了 motionX/Y/Z，现在只做状态位清理；真正的恢复挪到上面的 onPreMotion
         if (var1x.dq() instanceof C06PacketPlayerPosLook && this.restoreMotion) {
-            this.restoreMotion = false;
-            aEg.thePlayer.motionX = this.savedMotionX;
-            aEg.thePlayer.motionY = this.savedMotionY;
-            aEg.thePlayer.motionZ = this.savedMotionZ;
+            // 触发过就等主线程下一次 PreMotion 应用
         }
     };
     @EventLink
@@ -68,6 +76,7 @@ public class MatrixHighJumpFlight extends Mode<Flight> {
         }
         Packet packet = var1x.getPacket();
         if (this.boosting && packet instanceof S08PacketPlayerPosLook) {
+            // 只在 Netty 线程抓标量存模块字段，真正把 motionX/Y/Z 写回玩家的动作挪到主线程 PreMotion
             this.restoreMotion = true;
             this.savedMotionX = aEg.thePlayer.motionX;
             this.savedMotionY = aEg.thePlayer.motionY;
