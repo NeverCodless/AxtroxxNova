@@ -10,6 +10,7 @@ import com.alan.clients.value.impl.BooleanValue;
 import com.alan.clients.value.impl.ColorValue;
 import com.alan.clients.value.impl.NumberValue;
 import net.minecraft.client.renderer.entity.RenderManager;
+import net.minecraft.entity.Entity;
 import net.minecraft.entity.item.EntityTNTPrimed;
 import org.lwjgl.opengl.GL11;
 
@@ -40,8 +41,11 @@ public final class TNTDangerZoneFDPClient extends Module {
         double camY = RenderManager.bUP;
         double camZ = RenderManager.bUQ;
 
-        for (EntityTNTPrimed tnt : aEg.theWorld.getEntities(EntityTNTPrimed.class,
-                candidate -> candidate.getDistanceSqToEntity(aEg.thePlayer) <= maxSq)) {
+        for (Entity entity : aEg.theWorld.loadedEntityList) {
+            if (!(entity instanceof EntityTNTPrimed) || entity.getDistanceSqToEntity(aEg.thePlayer) > maxSq) {
+                continue;
+            }
+            EntityTNTPrimed tnt = (EntityTNTPrimed) entity;
             double cx = tnt.posX - camX;
             double cy = tnt.posY + 0.05 - camY;
             double cz = tnt.posZ - camZ;
