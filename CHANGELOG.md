@@ -12,6 +12,11 @@
 | JVM 校验 | 全部 class 加载 ok=5616，VERIFY_ERR=0；LINK_ERR=35 均为外部平台 API（launchwrapper/Nashorn/Bukkit/Bungee/Sponge），无 `com.alan` 链接错误 |
 | 未验证 | 无图形环境，未跑真实 Forge 客户端 / Android(Pojav) / Windows / Linux |
 
+## 2026-12-12 — 工具：check_jar 增加别名冲突校验
+
+- `scripts/check_jar.py`：注册类打包检查之外，新增 `@ModuleInfo` 数组别名唯一性校验；当前 639 注册、0 冲突（560 个显式别名）。
+  CI 会随构建自动执行该检查。无代码/产物变更（86,478,184 B）。
+
 ## 2026-12-12 — 新增移植 MurdererFinder（Augustus）
 
 - `MurdererFinder - Augustus`（`player/MurdererFinderAugustus`，Category.PLAYER）：扫描在场玩家手持物，

@@ -46,9 +46,30 @@ def main() -> None:
                          if n.startswith("com/alan/clients/module/impl/")
                          and n.endswith(".class") and "$" not in n)
 
-    print(f"registered={len(registered)} missing_in_jar={len(missing)} impl_classes_in_jar={impl_count}")
+    # 别名唯一性：同一别名被两个模块使用会让配置/搜索混乱
+    aliases = {}
+    dup = []
+    for dirpath, _, filenames in os.walk(IMPL):
+        for f in filenames:
+            if not f.endswith(".java"):
+                continue
+            text = open(os.path.join(dirpath, f), encoding="utf-8", errors="ignore").read()
+            m = re.search(r"@ModuleInfo\(\s*aliases\s*=\s*\{(.*?)\}\s*[,)]", text, re.S)
+            if not m:
+                continue
+            for a in re.findall(r'"([^"]+)"', m.group(1)):
+                aliases.setdefault(a.strip(), []).append(f)
+    for a, files in aliases.items():
+        if len(files) > 1:
+            dup.append(f"{a} -> {files}")
+
+    print(f"registered={len(registered)} missing_in_jar={len(missing)} impl_classes_in_jar={impl_count} "
+          f"aliases={len(aliases)} duplicate_aliases={len(dup)}")
     if missing:
         print("MISSING: " + ", ".join(missing[:30]))
+    for d in dup[:10]:
+        print("DUP_ALIAS: " + d)
+    if missing or dup:
         raise SystemExit(1)
 
 
