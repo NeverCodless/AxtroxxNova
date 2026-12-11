@@ -8,6 +8,7 @@ import com.alan.clients.newevent.annotations.EventLink;
 import com.alan.clients.newevent.impl.packet.PacketReceiveEvent;
 import com.alan.clients.value.impl.ModeValue;
 import com.alan.clients.value.impl.SubMode;
+import com.alan.clients.util.MainThreadUtil;
 import com.alan.clients.util.NetworkUtil;
 import com.alan.clients.util.ThreadUtil;
 import java.net.URLEncoder;
@@ -62,22 +63,34 @@ public class Translator extends Module {
         this.translatorThread
             .execute(
                 () -> {
-                    JSONArray jsonarray = new JSONArray(
-                        NetworkUtil.requestLine("https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=en&dt=t&q=" + URLEncoder.encode(var1), "GET")
-                    );
-                    String sxx = jsonarray.getJSONArray(0).getJSONArray(0).getString(0);
-                    s sx = new s(sxx);
-                    String s1 = new Locale(jsonarray.getString(2)).getDisplayLanguage(Locale.ENGLISH);
-                    if (!sxx.equals(var1)) {
-                        sx.appendText(" ");
-                        s sxx2 = new s(this.rz().getChatAccentColor() + "[T]");
-                        ChatStyle chatstyle = new ChatStyle();
-                        chatstyle.setChatHoverEvent(new HoverEvent(Action.SHOW_TEXT, new s("Translated from " + s1 + "\n" + var1)));
-                        sxx2.setChatStyle(chatstyle);
-                        sx.appendSibling(sxx2);
+                    final String sxx;
+                    final String s1;
+                    try {
+                        JSONArray jsonarray = new JSONArray(
+                            NetworkUtil.requestLine("https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=en&dt=t&q=" + URLEncoder.encode(var1), "GET")
+                        );
+                        sxx = jsonarray.getJSONArray(0).getJSONArray(0).getString(0);
+                        s1 = new Locale(jsonarray.getString(2)).getDisplayLanguage(Locale.ENGLISH);
+                    } catch (Throwable ignored) {
+                        // 网络/解析失败直接放弃这一条，不能让线程池里冒未捕获异常
+                        return;
                     }
-
-                    aEg.thePlayer.addChatMessage(sx);
+                    // 聊天组件与界面配置都在主线程构建和追加，避免跨线程改 GuiNewChat
+                    MainThreadUtil.run(() -> {
+                        if (aEg.thePlayer == null) {
+                            return;
+                        }
+                        s sx = new s(sxx);
+                        if (!sxx.equals(var1)) {
+                            sx.appendText(" ");
+                            s sxx2 = new s(this.rz().getChatAccentColor() + "[T]");
+                            ChatStyle chatstyle = new ChatStyle();
+                            chatstyle.setChatHoverEvent(new HoverEvent(Action.SHOW_TEXT, new s("Translated from " + s1 + "\n" + var1)));
+                            sxx2.setChatStyle(chatstyle);
+                            sx.appendSibling(sxx2);
+                        }
+                        aEg.thePlayer.addChatMessage(sx);
+                    });
                 }
             );
     }

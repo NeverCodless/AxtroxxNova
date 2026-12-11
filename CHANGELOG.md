@@ -8,9 +8,15 @@
 | 注册模块 | 635（Forge；Nova 已冻结在 633） |
 | Nova 构建 | `./gradlew compileJava`（JDK21 / Gradle 9.6）通过 |
 | Forge 构建 | `./gradlew bundleForgeJar`（JDK17 / Gradle 7.6.4）通过 |
-| 产物 | `AxtroxxForge/build/libs/AxtroxxForge-B20.0-forge.1.jar`（86,457,966 B） |
+| 产物 | `AxtroxxForge/build/libs/AxtroxxForge-B20.0-forge.1.jar`（86,458,175 B） |
 | JVM 校验 | 全部 class 加载 ok=5611，VERIFY_ERR=0；LINK_ERR=35 均为外部平台 API（launchwrapper/Nashorn/Bukkit/Bungee/Sponge），无 `com.alan` 链接错误 |
 | 未验证 | 无图形环境，未跑真实 Forge 客户端 / Android(Pojav) / Windows / Linux |
+
+## 2026-12-12 — 深度检查修复：Translator 跨线程聊天
+
+- `Translator`：翻译请求仍在后台线程执行，但翻译结果的聊天组件构建与 `addChatMessage` 移到主线程
+  （`MainThreadUtil.run`，并在主线程判空 thePlayer），避免与渲染线程同时改 GuiNewChat；网络/解析异常改为吞掉不抛。
+- 构建通过，产物 86,458,175 B；校验 ok=5611 / VERIFY_ERR=0 / LINK_ERR=35。
 
 ## 2026-12-12 — 新增移植 AquaMessenger（Augustus）+ OldNotification 并发修复
 
