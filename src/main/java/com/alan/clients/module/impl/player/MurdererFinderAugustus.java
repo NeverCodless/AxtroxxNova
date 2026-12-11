@@ -26,18 +26,24 @@ import net.minecraft.item.ItemStack;
 @ModuleInfo(aliases = {"MurdererFinder - Augustus"}, description = "Murder Mystery 凶器识别（移植自 Augustus）", category = Category.PLAYER)
 public final class MurdererFinderAugustus extends Module {
 
-    private static final Set<Item> WEAPONS = new HashSet<>();
+    // 惰性构建：模块类可能在 Items 注册完成前被加载，静态块里直接取 Item 不安全
+    private static Set<Item> WEAPONS;
 
-    static {
-        add(Items.iron_sword, Items.stone_sword, Items.diamond_sword, Items.golden_sword, Items.wooden_sword);
-        add(Items.cooked_chicken, Item.getItemById(364), Items.cooked_fish, Items.bone, Items.blaze_rod);
-        add(Items.netherbrick, Items.carrot_on_a_stick, Items.boat, Items.golden_pickaxe, Items.diamond_pickaxe);
-        add(Items.book, Items.apple, Items.prismarine_shard, Items.quartz, Items.name_tag);
-        add(Items.diamond_shovel, Items.pumpkin_pie, Items.diamond_hoe, Items.carrot);
-        add(Items.fish, Items.shears, Items.iron_shovel, Items.golden_carrot, Items.stick);
-        add(Items.stone_shovel, Items.cookie, Items.diamond_axe, Items.wooden_axe);
-        add(Item.getItemById(130), Item.getItemById(19), Item.getItemById(32), Item.getItemById(382),
-                Item.getItemById(351), Item.getByNameOrId("double_plant"));
+    private static Set<Item> weapons() {
+        if (WEAPONS == null) {
+            Set<Item> set = new HashSet<>();
+            add(set, Items.iron_sword, Items.stone_sword, Items.diamond_sword, Items.golden_sword, Items.wooden_sword);
+            add(set, Items.cooked_chicken, Item.getItemById(364), Items.cooked_fish, Items.bone, Items.blaze_rod);
+            add(set, Items.netherbrick, Items.carrot_on_a_stick, Items.boat, Items.golden_pickaxe, Items.diamond_pickaxe);
+            add(set, Items.book, Items.apple, Items.prismarine_shard, Items.quartz, Items.name_tag);
+            add(set, Items.diamond_shovel, Items.pumpkin_pie, Items.diamond_hoe, Items.carrot);
+            add(set, Items.fish, Items.shears, Items.iron_shovel, Items.golden_carrot, Items.stick);
+            add(set, Items.stone_shovel, Items.cookie, Items.diamond_axe, Items.wooden_axe);
+            add(set, Item.getItemById(130), Item.getItemById(19), Item.getItemById(32), Item.getItemById(382),
+                    Item.getItemById(351), Item.getByNameOrId("double_plant"));
+            WEAPONS = set;
+        }
+        return WEAPONS;
     }
 
     private final BooleanValue acousticWarning = new BooleanValue("Acoustic Warning", this, true);
@@ -61,7 +67,7 @@ public final class MurdererFinderAugustus extends Module {
                 continue;
             }
             Item item = held.getItem();
-            if (item != null && (WEAPONS.contains(item) || item instanceof ItemDye)) {
+            if (item != null && (weapons().contains(item) || item instanceof ItemDye)) {
                 this.detected.add(player.getName());
             }
         }
@@ -83,10 +89,10 @@ public final class MurdererFinderAugustus extends Module {
         return this.isEnabled() && this.detected.contains(name);
     }
 
-    private static void add(Item... items) {
+    private static void add(Set<Item> set, Item... items) {
         for (Item item : items) {
             if (item != null) {
-                WEAPONS.add(item);
+                set.add(item);
             }
         }
     }
