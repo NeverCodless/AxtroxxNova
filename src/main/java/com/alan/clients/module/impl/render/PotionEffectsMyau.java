@@ -109,7 +109,9 @@ public final class PotionEffectsMyau extends Module {
                     + (this.text.wo() ? font.getStringWidth(label) : 0) + PADDING * 2;
             this.panelWidth = Math.max(this.panelWidth, width);
         }
-        this.panelHeight = rowHeight * this.rows.size() + PADDING;
+        // 参考顶部有 "Potions" 标题，占一行高度
+        this.panelWidth = Math.max(this.panelWidth, font.getStringWidth("Potions") + PADDING * 2);
+        this.panelHeight = rowHeight * (this.rows.size() + 1) + PADDING;
     };
 
     private String label(PotionEffect effect, Potion potion) {
@@ -136,6 +138,8 @@ public final class PotionEffectsMyau extends Module {
         Font font = this.font();
         int rowHeight = this.text.wo() ? Math.max(ICON_SIZE, font.height() > 0 ? (int) font.height() : 9) + PADDING : ICON_SIZE + PADDING;
         int rowY = y + PADDING / 2;
+        font.a("Potions", x + PADDING, rowY + (rowHeight - PADDING - font.height()) / 2.0, 0xFFFFFFFF);
+        rowY += rowHeight;
         for (Row row : this.rows) {
             int textX = x + PADDING;
             if (row.icon != null) {
