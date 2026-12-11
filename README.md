@@ -25,6 +25,11 @@ export JAVA_HOME=/path/to/jdk-17
 2. 把构建出的 jar 放进 `.minecraft/mods/`。
 3. 用 Forge 1.8.9 启动游戏。
 
+## 发布
+
+构建后把 jar 与 `CHANGELOG.md` 放进 `dist/`，执行 `scripts/release.sh` 即可创建/刷新 GitHub Release
+（tag `B20.0-forge.1`，需要先 `gh auth login`）。
+
 ## 目录结构
 
 ```
