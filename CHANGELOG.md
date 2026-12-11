@@ -8,9 +8,15 @@
 | 注册模块 | 633 / 633（双栈一致，PARITY_OK） |
 | Nova 构建 | `./gradlew compileJava`（JDK21 / Gradle 9.6）通过 |
 | Forge 构建 | `./gradlew bundleForgeJar`（JDK17 / Gradle 7.6.4）通过 |
-| 产物 | `AxtroxxForge/build/libs/AxtroxxForge-B20.0-forge.1.jar`（86,451,776 B） |
+| 产物 | `AxtroxxForge/build/libs/AxtroxxForge-B20.0-forge.1.jar`（86,451,862 B） |
 | JVM 校验 | 全部 class 加载 ok=5608，VERIFY_ERR=0；LINK_ERR=35 均为外部平台 API（launchwrapper/Nashorn/Bukkit/Bungee/Sponge），无 `com.alan` 链接错误 |
 | 未验证 | 无图形环境，未跑真实 Forge 客户端 / Android(Pojav) / Windows / Linux |
+
+## 2026-12-12 — 深度检查修复：Water Bucket（RavenB4）
+
+- 切槽放水/收回后补 `syncCurrentPlayItem()`，否则服务端仍按旧槽处理，放水可能失败或误用物品。
+- `use()` 成功右键后补 `sendUseItem`，与参考一致，确保服务端登记物品使用。
+- 构建：`bundleForgeJar` 通过，产物 86,451,862 B；校验 ok=5608 / VERIFY_ERR=0 / LINK_ERR=35。
 
 ## 2026-12-11 — 安全修复：移除硬编码微软 OAuth 密钥
 

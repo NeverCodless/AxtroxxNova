@@ -64,6 +64,8 @@ public final class WaterBucketRavenB4 extends Module {
         if (this.switchToItem.wo() && slot != aEg.thePlayer.inventory.currentItem) {
             this.previousSlot = aEg.thePlayer.inventory.currentItem;
             aEg.thePlayer.inventory.currentItem = slot;
+            // 切槽必须同步 C09，否则服务端仍按旧槽处理放水/收回
+            aEg.playerController.syncCurrentPlayItem();
         }
         if (this.use(target)) {
             this.stage = 1;
@@ -112,6 +114,8 @@ public final class WaterBucketRavenB4 extends Module {
             return false;
         }
         aEg.thePlayer.swingItem();
+        // 参考同时发一次 useItem，确保服务端登记物品使用
+        aEg.playerController.sendUseItem(aEg.thePlayer, aEg.theWorld, held);
         return true;
     }
 
@@ -133,6 +137,7 @@ public final class WaterBucketRavenB4 extends Module {
     private void restoreSlot() {
         if (this.previousSlot != -1 && this.previousSlot < InventoryPlayer.getHotbarSize()) {
             aEg.thePlayer.inventory.currentItem = this.previousSlot;
+            aEg.playerController.syncCurrentPlayItem();
         }
         this.previousSlot = -1;
     }
