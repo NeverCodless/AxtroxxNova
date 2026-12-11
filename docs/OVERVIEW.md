@@ -82,6 +82,7 @@ MotionBlur/Shadow/Blur、CustomGlint 等）或外部基建（Raven 的 Profile/S
 
 - 构建后用类加载校验遍历每个 class：当前基准 `ok=5613 / VERIFY_ERR=0 / LINK_ERR=35`（35 个均为外部平台 API）。
 - 注册数：`grep -c 'this.register(' ModuleManager.java` = 636。
+- GitHub Actions（`.github/workflows/build.yml`）在 push 时自动构建并跑上述校验，首次运行已通过。
 - `CHANGELOG.md` 有逐轮记录。
 
 ## 新增模块

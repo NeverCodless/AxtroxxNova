@@ -15,7 +15,7 @@
 ## 2026-12-12 — CI：GitHub Actions 构建与校验
 
 - 新增 `.github/workflows/build.yml`：push/PR 时用 JDK17 跑 `bundleForgeJar`，再用 `scripts/check_jar.py` 校验 636 个注册类都在 jar 中，
-  并上传 jar 作为 artifact。无代码/产物变更（86,464,470 B）。
+  并上传 jar 作为 artifact。首次运行已通过：https://github.com/NeverCodless/AxtroxxNova/actions/runs/48835433688 。无代码/产物变更（86,464,470 B）。
 
 ## 2026-12-12 — 工具：jar 模块完整性检查
 
