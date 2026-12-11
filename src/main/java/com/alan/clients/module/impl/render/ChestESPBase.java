@@ -40,12 +40,8 @@ public abstract class ChestESPBase extends Module {
         if (aEg.thePlayer == null || aEg.theWorld == null) {
             return;
         }
-        List<TileEntity> tiles;
-        try {
-            tiles = new ArrayList<>(aEg.theWorld.loadedTileEntityList);
-        } catch (Exception exception) {
-            return;
-        }
+        // 渲染线程与 tile 列表同线程（主线程）修改，直接遍历即可，避免每帧复制整份列表
+        List<TileEntity> tiles = aEg.theWorld.loadedTileEntityList;
 
         double max = this.range.wo().doubleValue();
         GlStateManager.pushMatrix();
