@@ -204,26 +204,33 @@ public final class PlayerESPRavenB4 extends Module {
         float max = Math.max(1.0F, player.getMaxHealth());
         float health = Math.max(0.0F, Math.min(max, player.getHealth()));
         double fraction = health / max;
-        double bx = x + w + 0.08;
+        double bx = w + 0.08;
         double half = 0.03;
-        // 背板
-        GL11.glColor4f(0.0F, 0.0F, 0.0F, 0.6F);
-        GL11.glBegin(GL11.GL_QUADS);
-        GL11.glVertex3d(bx - half, y, z);
-        GL11.glVertex3d(bx + half, y, z);
-        GL11.glVertex3d(bx + half, y + h, z);
-        GL11.glVertex3d(bx - half, y + h, z);
-        GL11.glEnd();
-        // 血量部分按比例从底部填充，绿->黄->红
-        float hue = (float) (fraction / 3.0);
-        Color hc = Color.getHSBColor(hue, 1.0F, 1.0F);
-        GL11.glColor4f(hc.getRed() / 255.0F, hc.getGreen() / 255.0F, hc.getBlue() / 255.0F, 0.95F);
-        GL11.glBegin(GL11.GL_QUADS);
-        GL11.glVertex3d(bx - half, y, z);
-        GL11.glVertex3d(bx + half, y, z);
-        GL11.glVertex3d(bx + half, y + h * fraction, z);
-        GL11.glVertex3d(bx - half, y + h * fraction, z);
-        GL11.glEnd();
+        // 跟随相机朝向，避免血条只在正对 +Z 时可见
+        GlStateManager.pushMatrix();
+        try {
+            GlStateManager.translate(x, y, z);
+            GlStateManager.rotate(-aEg.getRenderManager().playerViewY, 0.0F, 1.0F, 0.0F);
+            GL11.glColor4f(0.0F, 0.0F, 0.0F, 0.6F);
+            GL11.glBegin(GL11.GL_QUADS);
+            GL11.glVertex3d(bx - half, 0.0, 0.0);
+            GL11.glVertex3d(bx + half, 0.0, 0.0);
+            GL11.glVertex3d(bx + half, h, 0.0);
+            GL11.glVertex3d(bx - half, h, 0.0);
+            GL11.glEnd();
+            // 血量部分按比例从底部填充，绿->黄->红
+            float hue = (float) (fraction / 3.0);
+            Color hc = Color.getHSBColor(hue, 1.0F, 1.0F);
+            GL11.glColor4f(hc.getRed() / 255.0F, hc.getGreen() / 255.0F, hc.getBlue() / 255.0F, 0.95F);
+            GL11.glBegin(GL11.GL_QUADS);
+            GL11.glVertex3d(bx - half, 0.0, 0.0);
+            GL11.glVertex3d(bx + half, 0.0, 0.0);
+            GL11.glVertex3d(bx + half, h * fraction, 0.0);
+            GL11.glVertex3d(bx - half, h * fraction, 0.0);
+            GL11.glEnd();
+        } finally {
+            GlStateManager.popMatrix();
+        }
     }
 
     private void line(double x1, double y1, double z1, double x2, double y2, double z2) {
