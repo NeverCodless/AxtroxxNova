@@ -7,6 +7,7 @@ import com.alan.clients.newevent.Listener;
 import com.alan.clients.newevent.annotations.EventLink;
 import com.alan.clients.newevent.impl.motion.PreUpdateEvent;
 import com.alan.clients.newevent.impl.packet.PacketSendEvent;
+import com.alan.clients.util.MainThreadUtil;
 import com.alan.clients.util.packet.PacketUtil;
 import com.alan.clients.value.impl.ModeValue;
 import com.alan.clients.value.impl.BooleanValue;
@@ -115,7 +116,14 @@ public final class NoFallAugustus extends Module {
                     this.sendNaN();
                 } else {
                     packet.setOnGround(true);
-                    aEg.thePlayer.fallDistance = 0.0F;
+                    // Verus 模式下把 fallDistance 清零让后续包继续走正常逻辑。
+                    // PacketSendEvent 可能跑在 Netty 线程（取决于事件分发），这里一律迁到主线程。
+                    final int entityId = aEg.thePlayer.getEntityId();
+                    MainThreadUtil.run(() -> {
+                        if (aEg.thePlayer != null && aEg.thePlayer.getEntityId() == entityId) {
+                            aEg.thePlayer.fallDistance = 0.0F;
+                        }
+                    });
                 }
             }
         }
@@ -123,7 +131,6 @@ public final class NoFallAugustus extends Module {
 
     private void sendNaN() {
         PacketUtil.send(new C04PacketPlayerPosition(aEg.thePlayer.posX, Double.NaN, aEg.thePlayer.posZ, false));
-        aEg.thePlayer.fallDistance = 0.0F;
     }
 
     @Override

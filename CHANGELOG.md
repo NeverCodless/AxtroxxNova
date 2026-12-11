@@ -8,7 +8,7 @@
 | 注册模块 | 640（Forge；Nova 已冻结在 633） |
 | Nova 构建 | `./gradlew compileJava`（JDK21 / Gradle 9.6）通过 |
 | Forge 构建 | `./gradlew bundleForgeJar`（JDK17 / Gradle 7.6.4）通过 |
-| 产物 | `AxtroxxForge/build/libs/AxtroxxForge-B20.0-forge.1.jar`（86,485,102 B） |
+| 产物 | `AxtroxxForge/build/libs/AxtroxxForge-B20.0-forge.1.jar`（86,485,298 B） |
 | JVM 校验 | 全部 class 加载 ok=5617，VERIFY_ERR=0；LINK_ERR=35 均为外部平台 API（launchwrapper/Nashorn/Bukkit/Bungee/Sponge），无 `com.alan` 链接错误 |
 | 未验证 | 无图形环境，未跑真实 Forge 客户端 / Android(Pojav) / Windows / Linux |
 
@@ -18,8 +18,13 @@
 - 已统一改为按“百分位/十分位/整数值”缓存格式化结果（值不变则复用）；`DamageNumbers` 把伤害文本移到 `Popup` 构造时一次性生成；
 - 构建通过，产物 86,483,591 B；`scripts/check_jar.py` 仍 640 注册 / 0 别名冲突 / 0 越界 / 0 非法默认值 / 0 缺失 @ModuleInfo。
 
-## 2026-12-12 — 深度检查修复：Netty→主线程状态同步（WTap + Grim/MMC Velocity）
+## 2026-12-12 — 深度检查修复：NoFallAugustus Verus 分支 Netty→主线程清零 fallDistance
 
+- `player/NoFallAugustus`：PacketSendEvent 在 Netty 线程上直写 `fallDistance`；Verus 分支里 `packet.setOnGround(true)` 后面紧跟 `fallDistance = 0.0F` 也在 Netty 线程。改为 `MainThreadUtil.run` 里做清零，lambda 内再用 entityId 复核防止玩家被切世界。
+- 顺带修掉 `sendNaN()` 末尾的冗余 `fallDistance = 0.0F`（主调方 PacketSendEvent 里已经统一走主线程清零）。
+- 构建通过，产物 86,485,298 B；`scripts/check_jar.py` 仍 640 / 0 错误。
+
+## 2026-12-12 — 深度检查修复：Netty→主线程状态同步（WTap + Grim/MMC Velocity）
 - 紧跟上一轮 Netty 线程写玩家字段，继续扫“同一模块字段被 Netty 线程写、主线程读”的竞争点：
   - `combat/WtapMyau`：PacketSendEvent（Netty）原来直接写 `active / stopForward / delayTicks / durationTicks / lastAttack`，MoveInputEvent（主线程）读/写同一批字段；全部迁到 `MainThreadUtil.run`，Netty 线程只抓 `entityId / now / currentlyActive / gap` 标量。
   - `combat/velocity/MMCVelocity`：`receivedVelocity` 在 Netty 写、主线程 PreMotionEvent 读，加 `volatile`。
