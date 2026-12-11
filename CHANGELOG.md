@@ -12,6 +12,10 @@
 | JVM 校验 | 全部 class 加载 ok=5613，VERIFY_ERR=0；LINK_ERR=35 均为外部平台 API（launchwrapper/Nashorn/Bukkit/Bungee/Sponge），无 `com.alan` 链接错误 |
 | 未验证 | 无图形环境，未跑真实 Forge 客户端 / Android(Pojav) / Windows / Linux |
 
+## 2026-12-12 — 文档：仓库内项目概览
+
+- 新增 `docs/OVERVIEW.md`（Forge 口径）：构建/运行、目录、模块与事件系统、混淆映射要点、移植状态、验证基准、新增模块流程；README 加入链接。无代码变更，产物不变（86,463,913 B）。
+
 ## 2026-12-12 — 新增移植 PotionEffects（Myau）
 
 - `PotionEffects - Myau`（`render/PotionEffectsMyau`，Category.RENDER）：药水效果列表 HUD，图标（普通/喷溅）+ 名称与等级 +
