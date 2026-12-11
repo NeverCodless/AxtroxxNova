@@ -74,7 +74,12 @@ public final class AutoUseAugustus extends Module {
     };
 
     private boolean hasPotion() {
-        PotionEffect effect = aEg.thePlayer.getActivePotionEffect(Potion.potionTypes[this.potionId.wo().intValue()]);
+        // 配置里的 Potion ID 可以手改，越界或未知 ID 直接视为“没有该效果”，避免数组越界崩客户端
+        int id = this.potionId.wo().intValue();
+        if (id < 0 || id >= Potion.potionTypes.length || Potion.potionTypes[id] == null) {
+            return false;
+        }
+        PotionEffect effect = aEg.thePlayer.getActivePotionEffect(Potion.potionTypes[id]);
         return effect != null && effect.getDuration() > 40;
     }
 
