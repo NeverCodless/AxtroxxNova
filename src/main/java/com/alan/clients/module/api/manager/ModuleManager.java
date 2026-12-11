@@ -363,6 +363,7 @@ import com.alan.clients.module.impl.player.FastBreak;
 import com.alan.clients.module.impl.player.FastUse;
 import com.alan.clients.module.impl.player.FastUseAugustus;
 import com.alan.clients.module.impl.player.PartySpammerAugustus;
+import com.alan.clients.module.impl.player.MurdererFinderAugustus;
 import com.alan.clients.module.impl.player.KillMessageAugustus;
 import com.alan.clients.module.impl.player.HealthBypass;
 import com.alan.clients.module.impl.player.KillSoundLeaderClient;
@@ -919,6 +920,7 @@ public class ModuleManager {
         this.register(FastUse.class, new FastUse());
         this.register(FastUseAugustus.class, new FastUseAugustus());
         this.register(PartySpammerAugustus.class, new PartySpammerAugustus());
+        this.register(MurdererFinderAugustus.class, new MurdererFinderAugustus());
         this.register(KillMessageAugustus.class, new KillMessageAugustus());
         this.register(NoFall.class, new NoFall());
         this.register(InventorySync.class, new InventorySync());

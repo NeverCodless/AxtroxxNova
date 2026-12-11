@@ -5,12 +5,19 @@
 | 项 | 值 |
 |---|---|
 | 版本 | B20.0（Nova）/ B20.0-forge.1（Forge） |
-| 注册模块 | 638（Forge；Nova 已冻结在 633） |
+| 注册模块 | 639（Forge；Nova 已冻结在 633） |
 | Nova 构建 | `./gradlew compileJava`（JDK21 / Gradle 9.6）通过 |
 | Forge 构建 | `./gradlew bundleForgeJar`（JDK17 / Gradle 7.6.4）通过 |
-| 产物 | `AxtroxxForge/build/libs/AxtroxxForge-B20.0-forge.1.jar`（86,474,694 B） |
-| JVM 校验 | 全部 class 加载 ok=5615，VERIFY_ERR=0；LINK_ERR=35 均为外部平台 API（launchwrapper/Nashorn/Bukkit/Bungee/Sponge），无 `com.alan` 链接错误 |
+| 产物 | `AxtroxxForge/build/libs/AxtroxxForge-B20.0-forge.1.jar`（86,478,184 B） |
+| JVM 校验 | 全部 class 加载 ok=5616，VERIFY_ERR=0；LINK_ERR=35 均为外部平台 API（launchwrapper/Nashorn/Bukkit/Bungee/Sponge），无 `com.alan` 链接错误 |
 | 未验证 | 无图形环境，未跑真实 Forge 客户端 / Android(Pojav) / Windows / Linux |
+
+## 2026-12-12 — 新增移植 MurdererFinder（Augustus）
+
+- `MurdererFinder - Augustus`（`player/MurdererFinderAugustus`，Category.PLAYER）：扫描在场玩家手持物，
+  命中 Hypixel MM 凶器物品集合（含染料）即记为凶手，首次发现可选播放提示音（香草 random.orb 替代自带资源，音量 0~100 映射）；
+  参考的授权时间戳校验未复刻。`Items.cooked_beef` 在此混淆 jar 不存在，改用物品 id 364。
+- 注册 639；构建通过，产物 86,478,184 B；校验 ok=5616 / VERIFY_ERR=0 / LINK_ERR=35。
 
 ## 2026-12-12 — 深度检查修复：PotionEffects 清空延迟
 
