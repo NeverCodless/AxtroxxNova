@@ -12,6 +12,11 @@
 | JVM 校验 | 全部 class 加载 ok=5617，VERIFY_ERR=0；LINK_ERR=35 均为外部平台 API（launchwrapper/Nashorn/Bukkit/Bungee/Sponge），无 `com.alan` 链接错误 |
 | 未验证 | 无图形环境，未跑真实 Forge 客户端 / Android(Pojav) / Windows / Linux |
 
+## 2026-12-12 — 工具：check_jar 增加设置项静态校验
+
+- `scripts/check_jar.py` 现同时校验：注册类打包、别名冲突、`BoundsNumberValue` min>max、`ModeValue` 默认值不在子模式内；
+  当前 640 注册 / 0 冲突 / 0 越界 / 0 非法默认值，CI 随构建自动执行。无代码/产物变更（86,481,892 B）。
+
 ## 2026-12-12 — 深度检查修复：BedNuker 误清方块
 
 - `BedNuker - Myau`：破除完成后只按“非空气”就 setBlockToAir，若期间目标被替换成其它方块会误清；收紧为仍是床才清。

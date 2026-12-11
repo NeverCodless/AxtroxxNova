@@ -63,13 +63,36 @@ def main() -> None:
         if len(files) > 1:
             dup.append(f"{a} -> {files}")
 
+    # 设置项静态校验：NumberValue 边界、ModeValue 默认值
+    num_bad = []
+    mode_bad = []
+    bounds_pat = re.compile(r'new BoundsNumberValue\(\s*"([^"]+)"\s*,\s*this\s*,\s*-?[\d.]+F?\s*,\s*-?[\d.]+F?\s*,\s*(-?[\d.]+)F?\s*,\s*(-?[\d.]+)F?')
+    mode_pat = re.compile(r'new ModeValue\([^;]*?\)\s*((?:\.add\(new SubMode\("[^"]+"\)\)\s*)+)\.setDefault\("([^"]+)"\)', re.S)
+    for dirpath, _, filenames in os.walk(IMPL):
+        for f in filenames:
+            if not f.endswith(".java"):
+                continue
+            text = open(os.path.join(dirpath, f), encoding="utf-8", errors="ignore").read()
+            for m in bounds_pat.finditer(text):
+                name, lo, hi = m.group(1), float(m.group(2)), float(m.group(3))
+                if lo > hi:
+                    num_bad.append(f"{f}: {name} min>max ({lo}>{hi})")
+            for m in mode_pat.finditer(text):
+                subs = set(re.findall(r'new SubMode\("([^"]+)"\)', m.group(1)))
+                if m.group(2) not in subs:
+                    mode_bad.append(f"{f}: default {m.group(2)} not in {sorted(subs)}")
+
     print(f"registered={len(registered)} missing_in_jar={len(missing)} impl_classes_in_jar={impl_count} "
-          f"aliases={len(aliases)} duplicate_aliases={len(dup)}")
+          f"aliases={len(aliases)} duplicate_aliases={len(dup)} bad_bounds={len(num_bad)} bad_mode_default={len(mode_bad)}")
     if missing:
         print("MISSING: " + ", ".join(missing[:30]))
     for d in dup[:10]:
         print("DUP_ALIAS: " + d)
-    if missing or dup:
+    for b in num_bad[:10]:
+        print("BAD_BOUNDS: " + b)
+    for b in mode_bad[:10]:
+        print("BAD_MODE_DEFAULT: " + b)
+    if missing or dup or num_bad or mode_bad:
         raise SystemExit(1)
 
 
