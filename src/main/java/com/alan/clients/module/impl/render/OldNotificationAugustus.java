@@ -93,7 +93,8 @@ public final class OldNotificationAugustus extends Module {
             double x = "Right".equals(this.side.wo().getName())
                     ? sr.getScaledWidth() - width - 4.0
                     : 4.0;
-            double yPos = baseY + i * 24.0;
+            // 默认 Y=100 在屏幕底部，向下堆叠会出屏；改为向上堆叠并夹在屏幕内
+            double yPos = Math.min(baseY - i * 24.0, sr.getScaledHeight() - 24.0);
             Color base = this.color.wo();
             Color blended = new Color(base.getRed(), base.getGreen(), base.getBlue(),
                     (int) (base.getAlpha() * alpha));
