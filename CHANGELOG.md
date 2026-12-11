@@ -12,6 +12,11 @@
 | JVM 校验 | 全部 class 加载 ok=5615，VERIFY_ERR=0；LINK_ERR=35 均为外部平台 API（launchwrapper/Nashorn/Bukkit/Bungee/Sponge），无 `com.alan` 链接错误 |
 | 未验证 | 无图形环境，未跑真实 Forge 客户端 / Android(Pojav) / Windows / Linux |
 
+## 2026-12-12 — 工具：一键发布脚本
+
+- 新增 `scripts/publish.sh`：构建 → 复制 dist → 生成 release notes → 校验注册类 → 提交推送 → 移动 tag →（有认证时）发/刷 Release。
+  无代码/产物变更（86,474,425 B）。
+
 ## 2026-12-12 — 深度检查优化：PotionEffects 图标缓存
 
 - `PotionEffects - Myau`：每次刷新都会给每个效果 new ItemStack 图标，改为按 meta 缓存复用。
