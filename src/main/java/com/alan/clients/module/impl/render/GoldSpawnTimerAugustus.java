@@ -80,6 +80,11 @@ public final class GoldSpawnTimerAugustus extends Module {
         if (seconds < 0) {
             seconds = 0;
         }
+        // 参考靠记分板判断对局是否还在；这里用 15 分钟上限兜底，避免对局结束后 HUD 一直挂着
+        if (seconds > 900) {
+            this.tracking = false;
+            return;
+        }
         String text = (1 + (seconds >= 60 ? 29 - seconds % 30 : 59 - seconds % 60)) + " sec";
         float size = this.scale.wo().floatValue();
         if (this.cachedFont == null || this.cachedFontSize != size) {
