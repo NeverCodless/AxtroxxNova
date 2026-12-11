@@ -43,6 +43,16 @@ public final class BridgeInfoRavenB4 extends Module {
     private double distance, enemyDistance;
     private int blocks;
 
+    // 渲染线程按千分位缓存格式化结果，避免每帧两次 String.format
+    private int lastDistanceKey = Integer.MIN_VALUE;
+    private int lastEnemyDistanceKey = Integer.MIN_VALUE;
+    private String distanceText = "";
+    private String enemyDistanceText = "";
+    private String enemyText = "Enemy: ";
+    private String blocksText = "Blocks: 0";
+    private String lastEnemy;
+    private int lastBlocks = -1;
+
     @EventLink
     public final Listener<PacketReceiveEvent> onPacketReceive = event -> {
         if (!(event.getPacket() instanceof c)) {
@@ -127,10 +137,29 @@ public final class BridgeInfoRavenB4 extends Module {
         double y = (height - 60.0) * (this.posY.wo().doubleValue() / 100.0);
         int color = 0xFF00A0A8;
         double line = 11.0 * this.scale.wo().doubleValue();
-        font.a("Enemy: " + this.enemy, x, y, color);
-        font.a(String.format(java.util.Locale.ROOT, "Distance: %.1f", this.distance), x, y + line, color);
-        font.a(String.format(java.util.Locale.ROOT, "Enemy dist: %.1f", this.enemyDistance), x, y + line * 2, color);
-        font.a("Blocks: " + this.blocks, x, y + line * 3, color);
+        String enemy = this.enemy;
+        if (!enemy.equals(this.lastEnemy)) {
+            this.lastEnemy = enemy;
+            this.enemyText = "Enemy: " + enemy;
+        }
+        font.a(this.enemyText, x, y, color);
+        int distanceKey = (int) Math.round(this.distance * 10.0);
+        if (distanceKey != this.lastDistanceKey) {
+            this.lastDistanceKey = distanceKey;
+            this.distanceText = String.format(java.util.Locale.ROOT, "Distance: %.1f", distanceKey / 10.0);
+        }
+        int enemyDistanceKey = (int) Math.round(this.enemyDistance * 10.0);
+        if (enemyDistanceKey != this.lastEnemyDistanceKey) {
+            this.lastEnemyDistanceKey = enemyDistanceKey;
+            this.enemyDistanceText = String.format(java.util.Locale.ROOT, "Enemy dist: %.1f", enemyDistanceKey / 10.0);
+        }
+        font.a(this.distanceText, x, y + line, color);
+        font.a(this.enemyDistanceText, x, y + line * 2, color);
+        if (this.blocks != this.lastBlocks) {
+            this.lastBlocks = this.blocks;
+            this.blocksText = "Blocks: " + this.blocks;
+        }
+        font.a(this.blocksText, x, y + line * 3, color);
     };
 
     @EventLink

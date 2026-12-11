@@ -32,6 +32,10 @@ public final class BreakIndicatorAugustus extends Module {
     private final NumberValue decimalPlaces = new NumberValue("Decimal Places", this, 0.0, 0.0, 4.0, 1.0);
     private final ColorValue backgroundColor = new ColorValue("BackgroundColor", this, new Color(0, 0, 0, 100));
 
+    private int lastDamageBits = Integer.MIN_VALUE;
+    private int lastDecimals = -1;
+    private String text;
+
     @EventLink
     public final Listener<Render2DEvent> onRender2D = event -> {
         if (aEg.playerController == null || aEg.objectMouseOver == null
@@ -43,7 +47,15 @@ public final class BreakIndicatorAugustus extends Module {
         if (damage <= 0.0F) {
             return;
         }
-        String text = String.format("%." + (int) this.decimalPlaces.wo().intValue() + "f%%", damage * 100.0F);
+        // 破坏进度每个 tick 才变一次，相邻帧重复渲染同一数值，缓存格式化结果
+        int bits = Float.floatToIntBits(damage);
+        int decimals = (int) this.decimalPlaces.wo().intValue();
+        if (bits != this.lastDamageBits || decimals != this.lastDecimals || this.text == null) {
+            this.lastDamageBits = bits;
+            this.lastDecimals = decimals;
+            this.text = String.format("%." + decimals + "f%%", damage * 100.0F);
+        }
+        String text = this.text;
         Font font = FontManager.MAIN.a((int)(14.0 * this.scale.wo().floatValue()), FontWeight.REGULAR);
         int width = font.getStringWidth(text);
         int height = (int)(font.height() * this.scale.wo().floatValue());

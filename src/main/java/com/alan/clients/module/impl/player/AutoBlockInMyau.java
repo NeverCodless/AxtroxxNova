@@ -70,6 +70,8 @@ public final class AutoBlockInMyau extends Module {
     private float serverYaw;
     private float serverPitch;
     private float progress;
+    private int cachedPercent = -1;
+    private String cachedText = "Blocking: 0%";
     private float aimYaw;
     private float aimPitch;
     private BlockPos targetBlock;
@@ -222,7 +224,13 @@ public final class AutoBlockInMyau extends Module {
             return;
         }
         ScaledResolution sr = event.getScaledResolution();
-        String text = String.format("Blocking: %.0f%%", this.progress * 100.0F);
+        // progress 只在 tick 里更新，按整百分比缓存，避免每帧 String.format
+        int percent = Math.round(this.progress * 100.0F);
+        if (percent != this.cachedPercent) {
+            this.cachedPercent = percent;
+            this.cachedText = String.format(java.util.Locale.ROOT, "Blocking: %d%%", percent);
+        }
+        String text = this.cachedText;
         float width = FontManager.MAIN.a(20, FontWeight.REGULAR).getStringWidth(text);
         float x = sr.getScaledWidth() / 2.0F - width / 2.0F;
         float y = sr.getScaledHeight() / 5.0F * 2.0F;

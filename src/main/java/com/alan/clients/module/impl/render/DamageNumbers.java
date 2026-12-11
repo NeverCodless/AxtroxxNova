@@ -87,7 +87,7 @@ public final class DamageNumbers extends Module {
             }
             float progress = (now - popup.createdAt) / (float)LIFETIME;
             int alpha = (int)(255.0F * Math.max(0.0F, 1.0F - progress));
-            String text = popup.damage >= 1.0F ? String.valueOf(Math.round(popup.damage)) : String.format("%.1f", popup.damage);
+            String text = popup.text;
             float width = FONT.getStringWidth(text);
             float drawX = (float)screen.x - width / 2.0F;
             float drawY = (float)screen.y - progress * 26.0F;
@@ -132,11 +132,14 @@ public final class DamageNumbers extends Module {
     private static final class Popup {
         private final EntityLivingBase target;
         private final float damage;
+        private final String text;
         private final long createdAt = System.currentTimeMillis();
 
         private Popup(EntityLivingBase target, float damage) {
             this.target = target;
             this.damage = damage;
+            // 伤害值在弹窗生命周期内不变，格式化一次即可，别放在每帧渲染里
+            this.text = damage >= 1.0F ? String.valueOf(Math.round(damage)) : String.format(java.util.Locale.ROOT, "%.1f", damage);
         }
     }
 }

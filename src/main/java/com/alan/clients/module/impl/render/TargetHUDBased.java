@@ -59,6 +59,14 @@ public abstract class TargetHUDBased extends Module {
     private final Font healthFont = FontManager.MAIN.a(14, FontWeight.REGULAR);
     private final Font smallFont = FontManager.MAIN.a(12, FontWeight.REGULAR);
 
+    // 渲染线程按“十分位”缓存血量和距离文本，避免每帧 String.format
+    private int lastHealthKey = Integer.MIN_VALUE;
+    private String healthText = "0.0";
+    private int lastHealthInt = Integer.MIN_VALUE;
+    private String healthIntText = "0";
+    private int lastDistanceKey = Integer.MIN_VALUE;
+    private String distanceText = "0.0m";
+
     protected TargetHUDBased(int rgb) {
         this.style = new ModeValue("Style", this)
                 .add(new SubMode("Minimal"))
@@ -125,9 +133,24 @@ public abstract class TargetHUDBased extends Module {
         double x = this.position.apP.x;
         double y = this.position.apP.y;
         String name = target.getName();
-        String healthText = String.format("%.1f", this.displayedHealth);
+        int healthKey = Math.round(this.displayedHealth * 10.0F);
+        if (healthKey != this.lastHealthKey) {
+            this.lastHealthKey = healthKey;
+            this.healthText = String.format("%.1f", healthKey / 10.0F);
+        }
+        int healthInt = (int) this.displayedHealth;
+        if (healthInt != this.lastHealthInt) {
+            this.lastHealthInt = healthInt;
+            this.healthIntText = String.valueOf(healthInt);
+        }
         float maxHealth = Math.max(1.0f, target.getMaxHealth());
         float fraction = Math.min(1.0f, Math.max(0.0f, this.displayedHealth / maxHealth));
+        double targetDistance = this.showDistance.wo() ? PlayerUtil.v(target) : 0.0D;
+        int distanceKey = (int) Math.round(targetDistance * 10.0D);
+        if (distanceKey != this.lastDistanceKey) {
+            this.lastDistanceKey = distanceKey;
+            this.distanceText = String.format("%.1fm", distanceKey / 10.0F);
+        }
 
         switch (this.style.wo().getName()) {
             case "Opai": {
@@ -137,7 +160,7 @@ public abstract class TargetHUDBased extends Module {
                 RenderUtil.roundedRectangle(x, y, 176.0, 50.0, 6.0, BG_ROUNDED);
                 this.drawHead(target, x + 4.0, y + 4.0);
                 this.nameFont.a(name, x + 40.0, y + 6.0, this.color.wo().getRGB());
-                String health = String.valueOf((int)this.displayedHealth);
+                String health = this.healthIntText;
                 this.healthFont.a(health, x + 168.0 - this.healthFont.getStringWidth(health), y + 7.0, -1);
                 if (this.showArmor.wo()) {
                     this.drawArmor(target, x + 40.0, y + 23.0);
@@ -145,7 +168,7 @@ public abstract class TargetHUDBased extends Module {
                 RenderUtil.d(x + 40.0, y + 41.0, 132.0, 5.0, BG_BAR);
                 RenderUtil.d(x + 40.0, y + 41.0, 132.0 * fraction, 5.0, this.color.wo());
                 if (this.showDistance.wo()) {
-                    this.smallFont.a(String.format("%.1fm", PlayerUtil.v(target)), x + 148.0, y + 39.0, TEXT_EXTRA.getRGB());
+                    this.smallFont.a(this.distanceText, x + 148.0, y + 39.0, TEXT_EXTRA.getRGB());
                 }
                 break;
             }
@@ -156,7 +179,7 @@ public abstract class TargetHUDBased extends Module {
                 RenderUtil.d(x + 8, y + 26, 132.0, 7.0, BG_BAR);
                 RenderUtil.d(x + 8, y + 26, 132.0 * fraction, 7.0, this.healthColor(fraction));
                 String extra = (this.showArmor.wo() ? "ARMOR " + target.getTotalArmorValue() : "")
-                        + (this.showDistance.wo() ? "  " + String.format("%.1fm", PlayerUtil.v(target)) : "");
+                        + (this.showDistance.wo() ? "  " + this.distanceText : "");
                 FontManager.MAIN.a(12, FontWeight.REGULAR).a(extra, x + 8, y + 36, TEXT_EXTRA.getRGB());
                 break;
             }

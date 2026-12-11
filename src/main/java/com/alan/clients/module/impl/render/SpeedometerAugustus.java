@@ -30,6 +30,8 @@ public final class SpeedometerAugustus extends Module {
     private double lastZ;
     private boolean primed;
     private double bps;
+    private int textKey = Integer.MIN_VALUE;
+    private String text = "0.00 b/s";
 
     @EventLink
     public final Listener<TickEvent> onTick = event -> {
@@ -61,7 +63,13 @@ public final class SpeedometerAugustus extends Module {
         if (aEg.thePlayer == null || aEg.gameSettings.hideGUI) {
             return;
         }
-        String text = String.format(java.util.Locale.ROOT, "%.2f b/s", this.bps);
+        // 帧率高于 tick 率，速度在相邻帧之间通常没变；按百分位缓存格式化结果
+        int key = (int) Math.round(this.bps * 100.0);
+        if (key != this.textKey) {
+            this.textKey = key;
+            this.text = String.format(java.util.Locale.ROOT, "%.2f b/s", key / 100.0);
+        }
+        String text = this.text;
         int width = event.getScaledResolution().getScaledWidth();
         int height = event.getScaledResolution().getScaledHeight();
         double drawX = (width - 80.0) * (this.posX.wo().doubleValue() / 100.0);
