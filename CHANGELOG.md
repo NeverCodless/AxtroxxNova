@@ -12,6 +12,11 @@
 | JVM 校验 | 全部 class 加载 ok=5616，VERIFY_ERR=0；LINK_ERR=35 均为外部平台 API（launchwrapper/Nashorn/Bukkit/Bungee/Sponge），无 `com.alan` 链接错误 |
 | 未验证 | 无图形环境，未跑真实 Forge 客户端 / Android(Pojav) / Windows / Linux |
 
+## 2026-12-12 — 文档：移植状态清单
+
+- 新增 `docs/PORTING_STATUS.md`：近期新增模块清单 + 因渲染钩子/基建/安全策略跳过的模块及原因；README 加入链接。
+  无代码/产物变更（86,478,617 B）。
+
 ## 2026-12-12 — 深度检查优化：PlayerESP 彩虹色复用
 
 - `PlayerESP - RavenB4`：彩虹模式下每个玩家每帧都 `Color.getHSBColor`；改为每帧只算一次并传入，减少重复分配。
