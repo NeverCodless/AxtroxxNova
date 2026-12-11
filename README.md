@@ -27,7 +27,7 @@ export JAVA_HOME=/path/to/jdk-17
 
 ## 发布
 
-构建后可用 `python3 scripts/check_jar.py` 校验注册模块是否都在 jar 里；把 jar 与 `CHANGELOG.md` 放进 `dist/`，执行 `scripts/release.sh` 即可创建/刷新 GitHub Release
+push 后 GitHub Actions（`.github/workflows/build.yml`）会自动构建并跑这条校验；本地也可用 `python3 scripts/check_jar.py` 校验；把 jar 与 `CHANGELOG.md` 放进 `dist/`，执行 `scripts/release.sh` 即可创建/刷新 GitHub Release
 （tag `B20.0-forge.1`）。有 gh 时用 `gh auth login`；没有 gh 时设置 `GITHUB_TOKEN` 后执行同一脚本，会走 API 直传。
 
 更多开发细节（模块/事件/混淆映射/移植状态）见 [docs/OVERVIEW.md](docs/OVERVIEW.md)。
