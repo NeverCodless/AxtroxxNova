@@ -8,9 +8,15 @@
 | 注册模块 | 635（Forge；Nova 已冻结在 633） |
 | Nova 构建 | `./gradlew compileJava`（JDK21 / Gradle 9.6）通过 |
 | Forge 构建 | `./gradlew bundleForgeJar`（JDK17 / Gradle 7.6.4）通过 |
-| 产物 | `AxtroxxForge/build/libs/AxtroxxForge-B20.0-forge.1.jar`（86,459,098 B） |
+| 产物 | `AxtroxxForge/build/libs/AxtroxxForge-B20.0-forge.1.jar`（86,459,053 B） |
 | JVM 校验 | 全部 class 加载 ok=5611，VERIFY_ERR=0；LINK_ERR=35 均为外部平台 API（launchwrapper/Nashorn/Bukkit/Bungee/Sponge），无 `com.alan` 链接错误 |
 | 未验证 | 无图形环境，未跑真实 Forge 客户端 / Android(Pojav) / Windows / Linux |
+
+## 2026-12-12 — 深度检查优化：PartySpammer 每 tick 列表复制
+
+- `PartySpammer - Augustus`：onTick 原先每 tick `new ArrayList<>(玩家列表)` 只为取 size，改为直接读 live map 规模，
+  真正发送前才按需填充 pending，消除每 tick 分配。
+- 构建通过，产物 86,459,053 B；校验 ok=5611 / VERIFY_ERR=0 / LINK_ERR=35。
 
 ## 2026-12-12 — 深度检查修复：timer.dzD 未复位的 32 个模块
 

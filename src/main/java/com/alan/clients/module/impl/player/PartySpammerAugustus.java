@@ -35,12 +35,12 @@ public final class PartySpammerAugustus extends Module {
         if (aEg.thePlayer == null || aEg.getNetHandler() == null || aEg.thePlayer.isDead) {
             return;
         }
-        List<NetworkPlayerInfo> players = new ArrayList<>(aEg.getNetHandler().getPlayerInfoMap());
-        if (players.size() <= 1) {
+        // 每 tick 复制整个玩家列表没必要：直接读 live map 的规模，真正发送前再按需填充
+        if (aEg.getNetHandler().getPlayerInfoMap().size() <= 1) {
             return;
         }
         if (this.pending.isEmpty()) {
-            this.pending.addAll(players);
+            this.pending.addAll(aEg.getNetHandler().getPlayerInfoMap());
         }
         int delay = this.inviteDelay.wo().intValue();
         int inviteInterval = Math.max(1, delay / 50 * 2);
