@@ -42,6 +42,7 @@ public final class PotionEffectsMyau extends Module {
     private static final int ICON_SIZE = 9;
 
     private final List<Row> rows = new ArrayList<>();
+    private final List<PotionEffect> effectsBuffer = new ArrayList<>();
     private int panelWidth;
     private int panelHeight;
 
@@ -57,6 +58,10 @@ public final class PotionEffectsMyau extends Module {
 
     @EventLink
     public final Listener<TickEvent> onTick = event -> {
+        // 文本含倒计时，但没必要每 tick 重建：250ms 刷新一次即可，且复用缓冲列表减少分配
+        if (!this.rows.isEmpty() && aEg.thePlayer != null && aEg.thePlayer.ticksExisted % 5 != 0) {
+            return;
+        }
         this.rows.clear();
         this.panelWidth = 0;
         this.panelHeight = 0;
@@ -67,8 +72,10 @@ public final class PotionEffectsMyau extends Module {
         if (active == null || active.isEmpty()) {
             return;
         }
-        List<PotionEffect> effects = new ArrayList<>(active);
-        effects.sort(Comparator.comparingInt(PotionEffect::getDuration).reversed());
+        this.effectsBuffer.clear();
+        this.effectsBuffer.addAll(active);
+        this.effectsBuffer.sort(Comparator.comparingInt(PotionEffect::getDuration).reversed());
+        List<PotionEffect> effects = this.effectsBuffer;
         Font font = FontManager.MAIN.a(14, FontWeight.REGULAR);
         int rowHeight = this.text.wo() ? Math.max(ICON_SIZE, font.height() > 0 ? (int) font.height() : 9) + PADDING : ICON_SIZE + PADDING;
         for (PotionEffect effect : effects) {
