@@ -1,16 +1,22 @@
 # Axtroxx 更新日志
 
-## 当前快照（2026-12-03，双栈）
+## 当前快照（2026-12-12，Forge）
 
 | 项 | 值 |
 |---|---|
 | 版本 | B20.0（Nova）/ B20.0-forge.1（Forge） |
-| 注册模块 | 633 / 633（双栈一致，PARITY_OK） |
+| 注册模块 | 634（Forge；Nova 已冻结在 633） |
 | Nova 构建 | `./gradlew compileJava`（JDK21 / Gradle 9.6）通过 |
 | Forge 构建 | `./gradlew bundleForgeJar`（JDK17 / Gradle 7.6.4）通过 |
-| 产物 | `AxtroxxForge/build/libs/AxtroxxForge-B20.0-forge.1.jar`（86,451,862 B） |
-| JVM 校验 | 全部 class 加载 ok=5608，VERIFY_ERR=0；LINK_ERR=35 均为外部平台 API（launchwrapper/Nashorn/Bukkit/Bungee/Sponge），无 `com.alan` 链接错误 |
+| 产物 | `AxtroxxForge/build/libs/AxtroxxForge-B20.0-forge.1.jar`（86,456,518 B） |
+| JVM 校验 | 全部 class 加载 ok=5610，VERIFY_ERR=0；LINK_ERR=35 均为外部平台 API（launchwrapper/Nashorn/Bukkit/Bungee/Sponge），无 `com.alan` 链接错误 |
 | 未验证 | 无图形环境，未跑真实 Forge 客户端 / Android(Pojav) / Windows / Linux |
+
+## 2026-12-12 — 新增移植 OldNotification（Augustus，Basic 样式）
+
+- `OldNotification - Augustus`（`render/OldNotificationAugustus`，Category.RENDER）：模块开关时在屏幕滑入通知，
+  支持左右、Y 百分比、淡入/停留/淡出时长与颜色；参考的 Windows（系统托盘）模式不复刻。
+- 注册 634（Forge 单栈）；构建 `bundleForgeJar` 通过，产物 86,456,518 B；校验 ok=5610 / VERIFY_ERR=0 / LINK_ERR=35。
 
 ## 2026-12-12 — 深度检查修复：Water Bucket（RavenB4）
 
