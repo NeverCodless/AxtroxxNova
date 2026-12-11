@@ -63,6 +63,20 @@ def main() -> None:
         if len(files) > 1:
             dup.append(f"{a} -> {files}")
 
+    # 注册类必须带 @ModuleInfo，否则 UI/序列化会出错
+    missing_info = []
+    for cls in registered:
+        path = None
+        for dirpath, _, filenames in os.walk(IMPL):
+            if cls + ".java" in filenames:
+                path = os.path.join(dirpath, cls + ".java")
+                break
+        if path is None:
+            missing_info.append(cls)
+            continue
+        if "@ModuleInfo" not in open(path, encoding="utf-8", errors="ignore").read():
+            missing_info.append(cls)
+
     # 设置项静态校验：NumberValue 边界、ModeValue 默认值
     num_bad = []
     mode_bad = []
@@ -83,7 +97,8 @@ def main() -> None:
                     mode_bad.append(f"{f}: default {m.group(2)} not in {sorted(subs)}")
 
     print(f"registered={len(registered)} missing_in_jar={len(missing)} impl_classes_in_jar={impl_count} "
-          f"aliases={len(aliases)} duplicate_aliases={len(dup)} bad_bounds={len(num_bad)} bad_mode_default={len(mode_bad)}")
+          f"aliases={len(aliases)} duplicate_aliases={len(dup)} bad_bounds={len(num_bad)} bad_mode_default={len(mode_bad)} "
+          f"missing_module_info={len(missing_info)}")
     if missing:
         print("MISSING: " + ", ".join(missing[:30]))
     for d in dup[:10]:
@@ -92,7 +107,9 @@ def main() -> None:
         print("BAD_BOUNDS: " + b)
     for b in mode_bad[:10]:
         print("BAD_MODE_DEFAULT: " + b)
-    if missing or dup or num_bad or mode_bad:
+    for b in missing_info[:10]:
+        print("MISSING_MODULE_INFO: " + b)
+    if missing or dup or num_bad or mode_bad or missing_info:
         raise SystemExit(1)
 
 
