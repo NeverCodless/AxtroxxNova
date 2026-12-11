@@ -233,6 +233,7 @@ import com.alan.clients.module.impl.combat.FastBowHydrogen;
 import com.alan.clients.module.impl.combat.JumpResetRaven;
 import com.alan.clients.module.impl.combat.AutoWeaponMoonLight;
 import com.alan.clients.module.impl.combat.AutoRodMoonLight;
+import com.alan.clients.module.impl.combat.ThrowRodAugustus;
 import com.alan.clients.module.impl.combat.IgniteAirClient;
 import com.alan.clients.module.impl.combat.AutoTrapAirClient;
 import com.alan.clients.module.impl.movement.Stasis;
@@ -905,6 +906,7 @@ public class ModuleManager {
         this.register(JumpResetRaven.class, new JumpResetRaven());
         this.register(AutoWeaponMoonLight.class, new AutoWeaponMoonLight());
         this.register(AutoRodMoonLight.class, new AutoRodMoonLight());
+        this.register(ThrowRodAugustus.class, new ThrowRodAugustus());
         this.register(IgniteAirClient.class, new IgniteAirClient());
         this.register(AutoTrapAirClient.class, new AutoTrapAirClient());
         this.register(AntiSuffocate.class, new AntiSuffocate());
