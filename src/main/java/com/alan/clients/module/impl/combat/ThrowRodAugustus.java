@@ -1,12 +1,15 @@
 package com.alan.clients.module.impl.combat;
 
+import com.alan.clients.Client;
 import com.alan.clients.module.Module;
 import com.alan.clients.module.api.Category;
 import com.alan.clients.module.api.ModuleInfo;
 import com.alan.clients.newevent.Listener;
 import com.alan.clients.newevent.annotations.EventLink;
+import com.alan.clients.module.impl.other.TeamsExhibition;
 import com.alan.clients.newevent.impl.motion.PreUpdateEvent;
 import com.alan.clients.util.packet.PacketUtil;
+import com.alan.clients.value.impl.BooleanValue;
 import com.alan.clients.value.impl.NumberValue;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.init.Items;
@@ -27,6 +30,7 @@ public final class ThrowRodAugustus extends Module {
     private final NumberValue range = new NumberValue("Range", this, 4.5, 1.0, 6.0, 0.5);
     private final NumberValue predict = new NumberValue("Predict", this, 0.5, 0.0, 2.0, 0.1);
     private final NumberValue cooldown = new NumberValue("Cooldown (ms)", this, 500.0, 100.0, 2000.0, 50.0);
+    private final BooleanValue teams = new BooleanValue("Teams", this, true);
 
     private long lastThrow;
 
@@ -39,6 +43,14 @@ public final class ThrowRodAugustus extends Module {
         KillAura aura = this.e(KillAura.class);
         EntityLivingBase target = aura == null ? null : aura.jE;
         if (target == null || target.isDead) {
+            return;
+        }
+        // 与其它瞄准模块一致：跳过队友与机器人，避免把队友钓过来
+        if (this.teams.wo() && target instanceof net.minecraft.entity.player.EntityPlayer
+                && TeamsExhibition.isSameTeam((net.minecraft.entity.player.EntityPlayer) target)) {
+            return;
+        }
+        if (Client.a != null && Client.a.getBotManager().a(target)) {
             return;
         }
         double max = this.range.wo().doubleValue();
