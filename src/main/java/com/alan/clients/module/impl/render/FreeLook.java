@@ -44,6 +44,9 @@ public final class FreeLook extends Module {
 
     @Override
     public void onEnable() {
+        if (aEg.gameSettings == null || aEg.thePlayer == null) {
+            return;
+        }
         this.previousPerspective = aEg.gameSettings.thirdPersonView;
         this.originalYaw = this.Il = aEg.thePlayer.pl;
         this.originalPitch = this.Im = aEg.thePlayer.rotationPitch;
@@ -60,6 +63,8 @@ public final class FreeLook extends Module {
             aEg.thePlayer.pl = this.originalYaw;
             aEg.thePlayer.rotationPitch = this.originalPitch;
         }
-        aEg.gameSettings.thirdPersonView = this.previousPerspective;
+        if (aEg.gameSettings != null) {
+            aEg.gameSettings.thirdPersonView = this.previousPerspective;
+        }
     }
 }

@@ -66,6 +66,9 @@ public final class FreeCam extends Module {
 
     @Override
     public void onEnable() {
+        if (aEg.thePlayer == null || aEg.gameSettings == null) {
+            return;
+        }
         this.position = new Vector3d(aEg.thePlayer.posX, aEg.thePlayer.posY, aEg.thePlayer.posZ);
         this.delta = new Vector3d(aEg.thePlayer.motionX, aEg.thePlayer.motionY, aEg.thePlayer.motionZ);
         this.rotation = new Vector2f(aEg.thePlayer.pl, aEg.thePlayer.rotationPitch);

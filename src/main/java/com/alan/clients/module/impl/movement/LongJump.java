@@ -64,14 +64,16 @@ public class LongJump extends Module {
 
     @Override
     public void onEnable() {
-        if (this.fakeDamage.wo() && aEg.thePlayer.ticksExisted > 1) {
+        if (aEg.thePlayer != null && this.fakeDamage.wo() && aEg.thePlayer.ticksExisted > 1) {
             PlayerUtil.fakeDamage();
         }
     }
 
     @Override
     public void onDisable() {
-        aEg.timer.dzD = 1.0F;
+        if (aEg.timer != null) {
+            aEg.timer.dzD = 1.0F;
+        }
         this.inAir = false;
     }
 }

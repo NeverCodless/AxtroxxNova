@@ -8,7 +8,7 @@
 | 注册模块 | 640（Forge；Nova 已冻结在 633） |
 | Nova 构建 | `./gradlew compileJava`（JDK21 / Gradle 9.6）通过 |
 | Forge 构建 | `./gradlew bundleForgeJar`（JDK17 / Gradle 7.6.4）通过 |
-| 产物 | `AxtroxxForge/build/libs/AxtroxxForge-B20.0-forge.1.jar`（86,483,591 B） |
+| 产物 | `AxtroxxForge/build/libs/AxtroxxForge-B20.0-forge.1.jar`（86,483,678 B） |
 | JVM 校验 | 全部 class 加载 ok=5617，VERIFY_ERR=0；LINK_ERR=35 均为外部平台 API（launchwrapper/Nashorn/Bukkit/Bungee/Sponge），无 `com.alan` 链接错误 |
 | 未验证 | 无图形环境，未跑真实 Forge 客户端 / Android(Pojav) / Windows / Linux |
 
@@ -17,6 +17,18 @@
 - 审计 6 个 HUD/战斗模块的 Render2D/Render3D 监听器，发现 `SpeedometerAugustus`、`BreakIndicatorAugustus`、`BridgeInfoRavenB4`、`AutoBlockInMyau`、`TargetHUDBased`、`DamageNumbers` 在每帧渲染里调用 `String.format` 或 `EntityLivingBase.getName() + "xxx"`；
 - 已统一改为按“百分位/十分位/整数值”缓存格式化结果（值不变则复用）；`DamageNumbers` 把伤害文本移到 `Popup` 构造时一次性生成；
 - 构建通过，产物 86,483,591 B；`scripts/check_jar.py` 仍 640 注册 / 0 别名冲突 / 0 越界 / 0 非法默认值 / 0 缺失 @ModuleInfo。
+
+## 2026-12-12 — 深度检查修复：onEnable/onDisable 裸解引用
+
+- 全局审计 onEnable/onDisable，锁定 6 处最危险的 null 解引用：
+  - `GodMode` onEnable 直接 `aEg.thePlayer.pl`，空玩家时 NPE；
+  - `WatchdogFlyDisabler` onEnable 直接 `setPosition`；
+  - `FreeCam` onEnable 读 `thePlayer.posX`、`gameSettings.cgG`；
+  - `FreeLook` onEnable 读 `gameSettings.thirdPersonView`、`thePlayer.pl`；onDisable 也没 null-guard；
+  - `Ambience` onDisable 直接 `theWorld.setRainStrength` 等；
+  - `LongJump` onEnable 读 `thePlayer.ticksExisted`、onDisable 读 `timer.dzD`。
+- 统一加入口 guard（`aEg.thePlayer == null` / `aEg.theWorld == null` / `aEg.gameSettings == null` / `aEg.timer == null` 就 return 或跳过相应字段）；已有 guard 的（NoClip、SpinBot）保持原样。
+- 构建通过，产物 86,483,678 B；`scripts/check_jar.py` 仍 640 注册 / 0 错误。
 
 ## 2026-12-12 — 文档：移植清单补齐
 

@@ -82,6 +82,9 @@ public final class Ambience extends Module {
 
     @Override
     public void onDisable() {
+        if (aEg.theWorld == null) {
+            return;
+        }
         aEg.theWorld.setRainStrength(0.0F);
         aEg.theWorld.getWorldInfo().setCleanWeatherTime(Integer.MAX_VALUE);
         aEg.theWorld.getWorldInfo().setRainTime(0);
