@@ -26,7 +26,8 @@ public class PotionExtender extends Module {
         if (!this.potions.isEmpty()) {
             this.potions.keySet().removeIf(effect -> !active.contains(effect));
         }
-        for (PotionEffect potioneffect : active) {
+        // 下面会 removePotionEffect，直接遍历 live 集合会 ConcurrentModificationException，先拷一份
+        for (PotionEffect potioneffect : new java.util.ArrayList<>(active)) {
             if (this.potions.containsKey(potioneffect)) {
                 StopWatch ax = this.potions.get(potioneffect);
                 if (ax.T(this.extendDuration.wo().longValue() * 1000L)) {
