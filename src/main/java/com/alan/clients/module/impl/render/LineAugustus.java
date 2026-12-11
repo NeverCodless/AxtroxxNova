@@ -52,6 +52,8 @@ public final class LineAugustus extends Module {
             () -> this.activateAuraLine.wo());
     private final ColorValue auraColor = new ColorValue("Aura Color", this, new Color(255, 80, 80, 255),
             () -> this.activateAuraLine.wo());
+    private final NumberValue auraWidth = new NumberValue("Aura Line Width", this, 1.5, 0.1, 4.0, 0.1,
+            () -> this.activateAuraLine.wo());
     private final NumberValue auraLineTime = new NumberValue("Aura Line Time", this, 3000.0, 500.0, 20000.0, 100.0,
             () -> this.activateAuraLine.wo());
     private final BooleanValue resetOnTeleportAura = new BooleanValue("Reset Aura On Teleport", this, true,
@@ -140,7 +142,7 @@ public final class LineAugustus extends Module {
                         this.lineTime.wo().longValue(), now);
             }
             if (this.activateAuraLine.wo() && this.renderRotations.size() > 1) {
-                drawFadingLine(this.renderRotations, this.auraColor.wo(), 2.0F,
+                drawFadingLine(this.renderRotations, this.auraColor.wo(), this.auraWidth.wo().floatValue(),
                         this.auraLineTime.wo().longValue(), now);
             }
             if (this.activateAuraLine.wo()) {
