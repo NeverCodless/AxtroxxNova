@@ -5,7 +5,7 @@
 Axtroxx 是 Minecraft **1.8.9 Forge** 客户端 mod，基于开源项目 Rise 6.9.5 二次开发。
 仓库只有 Forge 技术栈（Java 8 字节码，Gradle 7.6.4 构建），产物为 `AxtroxxForge-B20.0-forge.1.jar`。
 
-- 模块：637 个
+- 模块：638 个
 - 版本：B20.0（artifact `forge.1`）
 - 构建 JDK：17（运行 Gradle）；产物按 Java 8 输出
 - 离线依赖：`libs/`、`gradle/` 已内置
@@ -80,8 +80,8 @@ MotionBlur/Shadow/Blur、CustomGlint 等）或外部基建（Raven 的 Profile/S
 
 ## 验证
 
-- 构建后用类加载校验遍历每个 class：当前基准 `ok=5614 / VERIFY_ERR=0 / LINK_ERR=35`（35 个均为外部平台 API）。
-- 注册数：`grep -c 'this.register(' ModuleManager.java` = 637。
+- 构建后用类加载校验遍历每个 class：当前基准 `ok=5615 / VERIFY_ERR=0 / LINK_ERR=35`（35 个均为外部平台 API）。
+- 注册数：`grep -c 'this.register(' ModuleManager.java` = 638。
 - GitHub Actions（`.github/workflows/build.yml`）在 push 时自动构建并跑上述校验，首次运行已通过。
 - `CHANGELOG.md` 有逐轮记录。
 
