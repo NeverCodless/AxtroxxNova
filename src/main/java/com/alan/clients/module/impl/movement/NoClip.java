@@ -44,6 +44,9 @@ public class NoClip extends Module {
     public final Listener<PushOutOfBlockEvent> onPushOutOfBlock = CancellableEvent::setCancelled;
     @EventLink
     public final Listener<PreUpdateEvent> onPreUpdate = var1 -> {
+        if (aEg.thePlayer == null || aEg.theWorld == null || aEg.playerController == null) {
+            return;
+        }
         aEg.thePlayer.noClip = true;
         if (this.block.wo()) {
             int i = SlotUtil.vx();
@@ -55,6 +58,7 @@ public class NoClip extends Module {
             SlotComponent.setSlot(i);
             RotationComponent.setRotations(new Vector2f(aEg.thePlayer.pl, 90.0F), 2.0 + Math.random(), MovementFix.NORMAL);
             if (RotationComponent.fk.y >= 89.0F
+                && aEg.objectMouseOver != null
                 && aEg.objectMouseOver.typeOfHit == MovingObjectType.BLOCK
                 && aEg.thePlayer.posY == aEg.objectMouseOver.getBlockPos().up().getY()) {
                 PlayerControllerMP playercontrollermp = aEg.playerController;
