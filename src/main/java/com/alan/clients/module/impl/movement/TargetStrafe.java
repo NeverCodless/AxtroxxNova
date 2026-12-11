@@ -44,12 +44,13 @@ public class TargetStrafe extends Module {
     private boolean colliding;
     private boolean active;
     private boolean forcedThirdPerson = false;
+    private int previousPerspective = 0;
     @EventLink(value = 1)
     public final Listener<WorldChangeEvent> onWorldChange = var1 -> {
         // 只还原自己强制过的视角，别覆盖玩家手动开的 F5
         if (this.forcedThirdPerson) {
             this.forcedThirdPerson = false;
-            aEg.gameSettings.thirdPersonView = 0;
+            aEg.gameSettings.thirdPersonView = this.previousPerspective;
         }
     };
     @EventLink(value = 1)
@@ -57,10 +58,13 @@ public class TargetStrafe extends Module {
         if (this.target == null) {
             if (aEg.gameSettings.thirdPersonView == 1 && this.forcedThirdPerson) {
                 this.forcedThirdPerson = false;
-                aEg.gameSettings.thirdPersonView = 0;
+                aEg.gameSettings.thirdPersonView = this.previousPerspective;
             }
         } else {
             if (this.autoThirdPersonCamera.wo()) {
+                if (!this.forcedThirdPerson) {
+                    this.previousPerspective = aEg.gameSettings.thirdPersonView;
+                }
                 aEg.gameSettings.thirdPersonView = 1;
                 this.forcedThirdPerson = true;
             }
@@ -94,6 +98,9 @@ public class TargetStrafe extends Module {
                         this.target = null;
                     } else {
                         if (this.autoThirdPersonCamera.wo()) {
+                            if (!this.forcedThirdPerson) {
+                                this.previousPerspective = aEg.gameSettings.thirdPersonView;
+                            }
                             aEg.gameSettings.thirdPersonView = 1;
                             this.forcedThirdPerson = true;
                         }
@@ -151,7 +158,7 @@ public class TargetStrafe extends Module {
     public void onDisable() {
         if (this.forcedThirdPerson) {
             this.forcedThirdPerson = false;
-            aEg.gameSettings.thirdPersonView = 0;
+            aEg.gameSettings.thirdPersonView = this.previousPerspective;
         }
     }
 
