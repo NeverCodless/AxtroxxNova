@@ -12,6 +12,11 @@
 | JVM 校验 | 全部 class 加载 ok=5615，VERIFY_ERR=0；LINK_ERR=35 均为外部平台 API（launchwrapper/Nashorn/Bukkit/Bungee/Sponge），无 `com.alan` 链接错误 |
 | 未验证 | 无图形环境，未跑真实 Forge 客户端 / Android(Pojav) / Windows / Linux |
 
+## 2026-12-12 — 工具：Release 说明自动生成
+
+- 新增 `scripts/make_notes.py`：从 CHANGELOG 最新两条 + 当前注册数/产物大小生成 `dist/release-notes.md`；
+  `scripts/release.sh` 发布前自动调用（跳过「当前快照」段）。无代码/产物变更（86,474,154 B）。
+
 ## 2026-12-12 — 深度检查优化：ChestESP 每帧列表复制
 
 - `ChestESPBase`：Render3D 每次渲染都复制整份 `loadedTileEntityList`；渲染与修改同在主线程，改为直接遍历，去掉每帧分配。

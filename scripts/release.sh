@@ -10,6 +10,7 @@ JAR="dist/AxtroxxForge-B20.0-forge.1.jar"
 NOTES="dist/release-notes.md"
 
 [ -f "$JAR" ] || { echo "缺少 $JAR，请先构建并复制到 dist/"; exit 1; }
+python3 scripts/make_notes.py
 [ -f "$NOTES" ] || { echo "缺少 $NOTES"; exit 1; }
 if ! command -v gh >/dev/null || ! gh auth status >/dev/null 2>&1; then
   if [ -n "${GITHUB_TOKEN:-}${GH_TOKEN:-}" ]; then
