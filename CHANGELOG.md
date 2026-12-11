@@ -5,12 +5,19 @@
 | 项 | 值 |
 |---|---|
 | 版本 | B20.0（Nova）/ B20.0-forge.1（Forge） |
-| 注册模块 | 634（Forge；Nova 已冻结在 633） |
+| 注册模块 | 635（Forge；Nova 已冻结在 633） |
 | Nova 构建 | `./gradlew compileJava`（JDK21 / Gradle 9.6）通过 |
 | Forge 构建 | `./gradlew bundleForgeJar`（JDK17 / Gradle 7.6.4）通过 |
-| 产物 | `AxtroxxForge/build/libs/AxtroxxForge-B20.0-forge.1.jar`（86,456,518 B） |
-| JVM 校验 | 全部 class 加载 ok=5610，VERIFY_ERR=0；LINK_ERR=35 均为外部平台 API（launchwrapper/Nashorn/Bukkit/Bungee/Sponge），无 `com.alan` 链接错误 |
+| 产物 | `AxtroxxForge/build/libs/AxtroxxForge-B20.0-forge.1.jar`（86,457,966 B） |
+| JVM 校验 | 全部 class 加载 ok=5611，VERIFY_ERR=0；LINK_ERR=35 均为外部平台 API（launchwrapper/Nashorn/Bukkit/Bungee/Sponge），无 `com.alan` 链接错误 |
 | 未验证 | 无图形环境，未跑真实 Forge 客户端 / Android(Pojav) / Windows / Linux |
+
+## 2026-12-12 — 新增移植 AquaMessenger（Augustus）+ OldNotification 并发修复
+
+- `AquaMessenger - Augustus`（`other/AquaMessengerAugustus`，Category.PLAYER）：启用后首个有效 tick 在本地聊天发一次
+  安全提示「Attention: chat messages are unsecure!」。
+- `OldNotification - Augustus`：通知列表改为 `CopyOnWriteArrayList`，模块在 Netty 线程自关触发 ModuleToggleEvent 时不会与渲染线程冲突。
+- 注册 635（Forge 单栈）；构建通过，产物 86,457,966 B；校验 ok=5611 / VERIFY_ERR=0 / LINK_ERR=35。
 
 ## 2026-12-12 — 新增移植 OldNotification（Augustus，Basic 样式）
 

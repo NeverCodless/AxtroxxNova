@@ -17,8 +17,8 @@ import com.alan.clients.value.impl.ModeValue;
 import com.alan.clients.value.impl.NumberValue;
 import com.alan.clients.value.impl.SubMode;
 import java.awt.Color;
-import java.util.ArrayList;
 import java.util.List;
+import java.util.concurrent.CopyOnWriteArrayList;
 import net.minecraft.client.gui.ScaledResolution;
 
 /**
@@ -38,7 +38,8 @@ public final class OldNotificationAugustus extends Module {
     private final ColorValue color = new ColorValue("Color", this, new Color(0x7E85DE));
     private final BooleanValue onlyInGame = new BooleanValue("Only In Game", this, true);
 
-    private final List<Entry> entries = new ArrayList<>();
+    // ModuleToggleEvent 可能在 Netty 线程（模块自关）触发，用并发列表避免与渲染线程冲突
+    private final List<Entry> entries = new CopyOnWriteArrayList<>();
 
     private static final class Entry {
         final String text;

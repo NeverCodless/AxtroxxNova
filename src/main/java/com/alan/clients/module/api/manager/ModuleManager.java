@@ -507,6 +507,7 @@ import com.alan.clients.module.impl.movement.NoPush;
 import com.alan.clients.module.impl.other.AntiFML;
 import com.alan.clients.module.impl.other.AutoLog;
 import com.alan.clients.module.impl.other.AutoLeaveAugustus;
+import com.alan.clients.module.impl.other.AquaMessengerAugustus;
 import com.alan.clients.module.impl.other.AutoDisableAugustus;
 import com.alan.clients.module.impl.other.PanicAugustus;
 import com.alan.clients.module.impl.player.AutoArmor;
@@ -1199,6 +1200,7 @@ public class ModuleManager {
         this.register(AntiFML.class, new AntiFML());
         this.register(AutoLog.class, new AutoLog());
         this.register(AutoLeaveAugustus.class, new AutoLeaveAugustus());
+        this.register(AquaMessengerAugustus.class, new AquaMessengerAugustus());
         this.register(AutoDisableAugustus.class, new AutoDisableAugustus());
         this.register(PanicAugustus.class, new PanicAugustus());
         this.register(NoFallAugustus.class, new NoFallAugustus());
