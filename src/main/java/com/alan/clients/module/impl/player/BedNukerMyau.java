@@ -91,7 +91,8 @@ public final class BedNukerMyau extends Module {
                                 C07PacketPlayerDigging.Action.STOP_DESTROY_BLOCK, this.targetBed, this.hitFacing(this.targetBed)));
                         this.doSwing();
                         Block block = aEg.theWorld.getBlockState(this.targetBed).getBlock();
-                        if (block.getMaterial() != Material.air) {
+                        // 只清“仍是床”的方块；期间被替换成别的方块时交给服务端同步
+                        if (block instanceof BlockBed) {
                             aEg.theWorld.setBlockToAir(this.targetBed);
                         }
                         this.breakStage = 2;
