@@ -50,7 +50,11 @@ public final class GoldSpawnTimerAugustus extends Module {
         if (!(event.getPacket() instanceof c)) {
             return;
         }
-        String text = ((c) event.getPacket()).getChatComponent().getFormattedText();
+        net.minecraft.util.IChatComponent component = ((c) event.getPacket()).getChatComponent();
+        if (component == null) {
+            return;
+        }
+        String text = component.getFormattedText();
         if (text == null || !text.contains(START_MARKER)) {
             return;
         }

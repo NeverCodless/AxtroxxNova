@@ -54,7 +54,11 @@ public final class KillMessageAugustus extends Module {
         if (!(event.getPacket() instanceof c)) {
             return;
         }
-        String text = ((c) event.getPacket()).getChatComponent().getUnformattedText();
+        net.minecraft.util.IChatComponent component = ((c) event.getPacket()).getChatComponent();
+        if (component == null) {
+            return;
+        }
+        String text = component.getUnformattedText();
         String ownName = aEg.thePlayer.getName();
         if (text == null || ownName == null || !text.contains(ownName)) {
             return;

@@ -85,7 +85,11 @@ public final class PartySpammerAugustus extends Module {
         if (!this.hidePartyMessage.wo() || !(event.getPacket() instanceof c)) {
             return;
         }
-        String text = ((c) event.getPacket()).getChatComponent().getUnformattedText();
+        net.minecraft.util.IChatComponent component = ((c) event.getPacket()).getChatComponent();
+        if (component == null) {
+            return;
+        }
+        String text = component.getUnformattedText();
         if (text != null && (text.contains("Party") || text.contains("party"))) {
             event.setCancelled();
         }
