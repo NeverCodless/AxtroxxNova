@@ -4,13 +4,22 @@
 
 | 项 | 值 |
 |---|---|
-| 版本 | `AxtroxxNova-B22.1`（小版本 0~9，满 10 归 0 且大版本 +1） |
+| 版本 | `AxtroxxNova-B22.2`（小版本 0~9，满 10 归 0 且大版本 +1） |
 | 注册模块 | 641（Forge；Nova 已冻结在 633） |
 | Nova 构建 | `./gradlew compileJava`（JDK21 / Gradle 9.6）通过 |
 | Forge 构建 | `./gradlew bundleForgeJar`（JDK17 / Gradle 7.6.4）通过 |
-| 产物 | `build/libs/AxtroxxNova-B22.1.jar`（102,018,977 B，含最小运行期依赖） |
+| 产物 | `build/libs/AxtroxxNova-B22.2.jar`（102,019,106 B，含最小运行期依赖） |
 | JVM 校验 | Java 8 隔离 classpath（仅 mod jar + MC/Forge 库）加载 ok=8243 / other=0；缺失 35 项全为外部平台 API（launchwrapper/FML/Bukkit/Bungee/Sponge/Velocity），无项目类缺失 |
 | 未验证 | 无图形环境，未跑真实 Forge 客户端 / Android(Pojav) / Windows / Linux |
+
+## 2026-12-12 — 深度检查修复：全局状态关闭残留（B22.2）
+
+- `Module.setEnabled`：原先任何异常都按「启用失败」回滚，关闭失败时也会被误处理；改为按方向区分——启用失败才回滚并解绑，关闭失败只记日志（监听已在 superDisable 解绑、enabled 已置 false）。
+- `ClipAugustus`：`timer.dzD=100` 只在 IntaveInstant 写、也只在 IntaveInstant 还原；玩家开着模块中途切模式后关闭，timer 永久停在 100。改用 `timerBoosted` 标记启用时是否改过，关闭按标记还原。
+- `WatchdogFlight`：`crd=true` 从不复位 → 关闭后永久禁止自动下蹲/掉落。补 onDisable 复位。
+- `WatchdogVelocity`：`alwaysCancelVertical` 分支同样写 `crd=true` 未复位，补齐。
+- 全局 `crd` 写入审计：6 个写入点现已全部配对复位（Fences / WatchdogCriticals / Timer / WatchdogFlight / WatchdogVelocity / WatchdogJumpComponent 经 Scaffold 生命周期覆盖）。
+- Java 8 隔离 classpath：`ok=8243 / other=0`，非平台缺失 0；`check_jar` 641/0。
 
 ## 2026-12-12 — 版本号自动同步 + 小屏/后台除零保护（B22.1）
 

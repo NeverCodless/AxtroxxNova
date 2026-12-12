@@ -30,6 +30,8 @@ public final class ClipAugustus extends Module {
     private final NumberValue time = new NumberValue("Time (ms)", this, 50.0, 0.0, 1000.0, 50.0);
 
     private long enabledAt;
+    /** 记录启用时是否改过全局 timer：中途切模式后 onDisable 条件会不成立，必须靠这个还原。 */
+    private boolean timerBoosted;
 
     @EventLink
     public final Listener<PacketReceiveEvent> onPacketReceive = event -> {
@@ -54,15 +56,18 @@ public final class ClipAugustus extends Module {
     @Override
     public void onEnable() {
         this.enabledAt = System.currentTimeMillis();
+        this.timerBoosted = false;
         if ("IntaveInstant".equals(this.mode.wo().getName()) && aEg.timer != null) {
             aEg.timer.dzD = 100.0F;
+            this.timerBoosted = true;
         }
     }
 
     @Override
     public void onDisable() {
-        if ("IntaveInstant".equals(this.mode.wo().getName()) && aEg.timer != null) {
+        if (this.timerBoosted && aEg.timer != null) {
             aEg.timer.dzD = 1.0F;
         }
+        this.timerBoosted = false;
     }
 }

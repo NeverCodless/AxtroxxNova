@@ -72,22 +72,27 @@ public abstract class Module implements InstanceAccess, ExecutorAccess, Toggleab
             } catch (Throwable throwable) {
                 // 主菜单/切服时 thePlayer 为空，部分模块的 onEnable 会直接解引用；
                 // 这里兜住，避免点一下 GUI 或读一次配置就把客户端崩掉。
-                System.out.println("[Module] " + this.getName() + " toggle failed: " + throwable);
+                System.out.println("[Module] " + this.getName() + " " + (enabled ? "enable" : "disable")
+                        + " failed: " + throwable);
                 throwable.printStackTrace();
-                // 回滚：启用失败(onEnable 抛错)时取消启用，并解绑事件监听与已注册的值消费者，
-                // 避免“已注册但未初始化”的监听器在游戏内每帧出错、以及值消费者残留
-                this.enabled = false;
-                try {
-                    Client.a.e().c(this);
-                    this.values.stream().filter(var0 -> var0 instanceof ModeValue)
-                            .forEach(var0 -> ((ModeValue)var0).wo().unregister());
-                    this.values.stream().filter(var0 -> var0 instanceof BooleanValue).forEach(var0 -> {
-                        BooleanValue booleanValue = (BooleanValue)var0;
-                        if (booleanValue.wu() != null) {
-                            booleanValue.wu().unregister();
-                        }
-                    });
-                } catch (Throwable ignored) {
+                if (enabled) {
+                    // 启用失败：取消启用并解绑监听/值消费者，避免“已注册但未初始化”的监听器每帧出错
+                    this.enabled = false;
+                    try {
+                        Client.a.e().c(this);
+                        this.values.stream().filter(var0 -> var0 instanceof ModeValue)
+                                .forEach(var0 -> ((ModeValue)var0).wo().unregister());
+                        this.values.stream().filter(var0 -> var0 instanceof BooleanValue).forEach(var0 -> {
+                            BooleanValue booleanValue = (BooleanValue)var0;
+                            if (booleanValue.wu() != null) {
+                                booleanValue.wu().unregister();
+                            }
+                        });
+                    } catch (Throwable ignored) {
+                    }
+                } else {
+                    // 关闭失败：监听已在 superDisable 里解绑、enabled 已置 false；
+                    // 不要把它当“启用失败”回滚（否则会误改状态），只记录日志即可
                 }
             }
         }

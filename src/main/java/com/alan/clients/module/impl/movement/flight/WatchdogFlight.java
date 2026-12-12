@@ -362,6 +362,10 @@ public class WatchdogFlight extends Mode<Flight> {
 
         this.boostTicks = this.previousSlot = -1;
         this.velocityReceived = active = this.placedFireball = false;
+        // crd 是持久字段（onEnable/更新里写 true），关闭必须复位，否则永久禁止自动下蹲/掉落
+        if (aEg.thePlayer != null) {
+            aEg.thePlayer.crd = false;
+        }
     }
 
     private int getFireballSlot() {

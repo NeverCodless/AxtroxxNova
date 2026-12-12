@@ -556,6 +556,10 @@ public final class WatchdogVelocity extends Mode<Velocity> {
         this.backtrackBlocked = false;
         this.backtrackStart = -1L;
         this.stackCount = 0;
+        // alwaysCancelVertical 分支会写 crd=true，关闭必须复位，否则永久禁止自动下蹲/掉落
+        if (aEg.thePlayer != null) {
+            aEg.thePlayer.crd = false;
+        }
     }
 
     public WatchdogVelocity(String var1, Velocity velocity) {
