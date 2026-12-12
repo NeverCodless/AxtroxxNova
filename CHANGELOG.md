@@ -4,13 +4,29 @@
 
 | 项 | 值 |
 |---|---|
-| 版本 | `AxtroxxNova-B23.9`（小版本 0~9，满 10 归 0 且大版本 +1） |
+| 版本 | `AxtroxxNova-B24.0`（小版本 0~9，满 10 归 0 且大版本 +1） |
 | 注册模块 | 641（Forge；Nova 已冻结在 633） |
 | Nova 构建 | `./gradlew compileJava`（JDK21 / Gradle 9.6）通过 |
 | Forge 构建 | `./gradlew bundleForgeJar`（JDK17 / Gradle 7.6.4）通过 |
-| 产物 | `build/libs/AxtroxxNova-B23.9.jar`（102,034,593 B，含最小运行期依赖） |
+| 产物 | `build/libs/AxtroxxNova-B24.0.jar`（102,034,593 B，含最小运行期依赖） |
 | JVM 校验 | Java 8 隔离 classpath（仅 mod jar + MC/Forge 库）加载 ok=8243 / other=0；缺失 35 项全为外部平台 API（launchwrapper/FML/Bukkit/Bungee/Sponge/Velocity），无项目类缺失 |
 | 未验证 | 无图形环境，未跑真实 Forge 客户端 / Android(Pojav) / Windows / Linux |
+
+## 2026-12-12 — B24.0 大版本轮（汇总 B23.1~B23.9）
+
+满 10 进位的大版本轮，汇总并推送自 B23.0 起全部改动：
+
+- **B23.1** `ChestAuraBase` 每 tick 列表分配 → 复用字段。
+- **B23.2** `SamplerDev` 描述串用 AntiAFK 键修复；`check_jar` 新增 `missing_desc_key`。
+- **B23.3** `zh_ZH` 补齐 15 个缺失键；`check_jar` 新增 `locale_gaps`。
+- **B23.4** `locale_gaps` 放宽到所有语言包，回填 fr/es/tk/sv/pl/ru 共 672 键。
+- **B23.5** `check_jar` 新增 `missing_category`（Category 枚举键）。
+- **B23.6** FPS/CPS 计数器字体缓存（注意不能用 static final，会循环初始化）。
+- **B23.7** `TargetHUDBased` 字体复用，渲染块查找归零。
+- **B23.8** `ProtocolFixComponent.onTick` 主菜单 NPE（核心组件）。
+- **B23.9** `EntityKillEventComponent` 主菜单 NPE。
+- 收尾核查：TickEvent 在主菜单派发（runTick 注入），4 个 TickEvent 监听器全部已判空。
+- 构建通过，产物 `AxtroxxNova-B24.0.jar`（102,034,593 B）；Java 8 隔离 classpath `ok=8243 / other=0`；`check_jar` 641/0，七道门禁全通过。
 
 ## 2026-12-12 — 深度检查修复：EntityKillEventComponent 主菜单 NPE（B23.9）
 
