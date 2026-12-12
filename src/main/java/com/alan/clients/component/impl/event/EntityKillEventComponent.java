@@ -15,6 +15,11 @@ public class EntityKillEventComponent extends Component implements ExecutorAcces
     Entity target = null;
     @EventLink(value = 1)
     public final Listener<PreMotionEvent> onPreMotionEvent = var1 -> {
+        // 退出到主菜单时 theWorld 为 null，且不一定派发 WorldChangeEvent，target 可能残留
+        if (aEg.theWorld == null) {
+            this.target = null;
+            return;
+        }
         if (this.target != null && !aEg.theWorld.loadedEntityList.contains(this.target)) {
             Client.a.e().d(new KillEvent(this.target));
             this.target = null;
