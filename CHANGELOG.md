@@ -4,13 +4,25 @@
 
 | 项 | 值 |
 |---|---|
-| 版本 | `AxtroxxNova-B30.9`（小版本 0~9，满 10 归 0 且大版本 +1） |
+| 版本 | `AxtroxxNova-B31.0`（小版本 0~9，满 10 归 0 且大版本 +1） |
 | 注册模块 | 641（Forge；Nova 已冻结在 633） |
 | Nova 构建 | `./gradlew compileJava`（JDK21 / Gradle 9.6）通过 |
 | Forge 构建 | `./gradlew bundleForgeJar`（JDK17 / Gradle 7.6.4）通过 |
 | 产物 | `build/libs/AxtroxxNova-B25.3.jar`（102,035,729 B，含最小运行期依赖） |
 | JVM 校验 | Java 8 隔离 classpath（仅 mod jar + MC/Forge 库）加载 ok=8243 / other=0；缺失 35 项全为外部平台 API（launchwrapper/FML/Bukkit/Bungee/Sponge/Velocity），无项目类缺失 |
 | 未验证 | 无图形环境，未跑真实 Forge 客户端 / Android(Pojav) / Windows / Linux |
+
+## 2026-12-13 — 汇总 B30.1–B30.9（B31.0，大版本）
+
+本轮大版本汇总 B30.1–B30.9 的全部修复：
+
+- `ThrowableAura` 静默切槽不发 C09，投掷物实际投不出去（B30.1）。
+- 线程可见性：`StopWatch.millis`、9 个模块静态标志、组件层 12 个静态标志全部改 `volatile`（B30.2/B30.3/B30.5）。
+- `Tick Base` 借用 Back Track 的描述键、`Aim Back Track` 描述键拼错（B30.6）。
+- 两个 HitBoxes 模块别名只差大小写，`.bind`/配置键互相抢（B30.8）。
+- `KillAura` 选取距离可能被压到 0（B30.9）。
+- 门禁从十二道扩到**十四道**：新增 `static_visibility`（Netty 写静态必须 volatile，覆盖 module + component、Receive + Send）、`desc_mismatch`（描述键必须归属自身模块），并把 `dup_first_alias` 改为大小写不敏感；三道都做了负向测试。
+- Java 8 隔离 classpath：`ok=8243 / other=0`；`check_jar` 641/0，十四道门禁全通过。
 
 ## 2026-12-13 — 修复：KillAura 选取距离可能归零（B30.9）
 
