@@ -134,8 +134,8 @@ def main() -> None:
                     continue
                 loc_keys = _load_keys(os.path.join(text_dir, f))
                 miss = [k for k in en_keys if k not in loc_keys]
-                # 只把中文当硬性要求；其它语言允许渐进补齐
-                if f.startswith("zh") and miss:
+                # 所有语言包都必须覆盖 en_US（缺键会显示原始 i18n key）
+                if miss:
                     missing_locale.append(f"{f}: {len(miss)} keys, e.g. {miss[:3]}")
 
     # 注册类必须带 @ModuleInfo，否则 UI/序列化会出错
