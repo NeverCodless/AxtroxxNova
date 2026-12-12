@@ -2264,8 +2264,17 @@ public class KillAura extends Module {
          this.unblock(false);
       }
 
-      aEg.gameSettings.cgI.setPressed(false);
+      // 按物理输入还原右键（不能强置 false：玩家仍按住右键时会让"使用物品"卡死到下次按键事件）
+      if (aEg.gameSettings != null && aEg.gameSettings.cgI != null) {
+         aEg.gameSettings.cgI.setPressed(net.minecraft.client.settings.GameSettings.isKeyDown(aEg.gameSettings.cgI));
+      }
       PacketQueueComponent.cR = false;
+      // 这些静态标志被 Speed/Sprint/NoSlow 等模块直接读取（不判 KillAura 是否启用），必须复位
+      blocking = false;
+      attacking = false;
+      inReach = false;
+      blockPacketSent = false;
+      canAttack = false;
       this.lastHitTicks.clear();
       this.espTargets.clear();
       if (this.watchdogFallbackActive) {
