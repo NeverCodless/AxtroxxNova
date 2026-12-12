@@ -135,6 +135,15 @@ public class Sprint extends Module {
         predictionTicks = 0;
         Ep = false;
         this.El = true;
-        aEg.gameSettings.cgI.setPressed(false);
+        // 本模块会强制按下/松开疾跑(cgG)与右键(cgI)；关闭时按物理输入还原，
+        // 否则玩家松手后疾跑/使用物品会卡在模拟状态直到下一次按键事件
+        if (aEg.gameSettings != null) {
+            if (aEg.gameSettings.cgG != null) {
+                aEg.gameSettings.cgG.setPressed(net.minecraft.client.settings.GameSettings.isKeyDown(aEg.gameSettings.cgG));
+            }
+            if (aEg.gameSettings.cgI != null) {
+                aEg.gameSettings.cgI.setPressed(net.minecraft.client.settings.GameSettings.isKeyDown(aEg.gameSettings.cgI));
+            }
+        }
     }
 }
