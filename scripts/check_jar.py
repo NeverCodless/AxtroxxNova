@@ -106,9 +106,36 @@ def main() -> None:
                 if m.group(2) not in subs:
                     mode_bad.append(f"{f}: default {m.group(2)} not in {sorted(subs)}")
 
+    # 包线程监听器里直接写 thePlayer 字段是跨线程数据竞争（必须包 MainThreadUtil.run）
+    netty_writes = []
+    listener_pat = re.compile(r"Listener<\s*(?:PacketReceiveEvent|PacketSendEvent)\s*>\s+\w+\s*=\s*\w+\s*->\s*\{")
+    write_pat = re.compile(r"aEg\.thePlayer\.\w+\s*=(?!=)")
+    for dirpath, _, filenames in os.walk(IMPL):
+        for f in filenames:
+            if not f.endswith(".java"):
+                continue
+            text = open(os.path.join(dirpath, f), encoding="utf-8", errors="ignore").read()
+            for m in listener_pat.finditer(text):
+                pos = m.end() - 1
+                depth = 0
+                j = pos
+                while j < len(text):
+                    if text[j] == "{":
+                        depth += 1
+                    elif text[j] == "}":
+                        depth -= 1
+                        if depth == 0:
+                            break
+                    j += 1
+                body = text[pos:j]
+                if "MainThreadUtil.run" in body:
+                    continue
+                if write_pat.search(body):
+                    netty_writes.append(f)
+
     print(f"registered={len(registered)} missing_in_jar={len(missing)} impl_classes_in_jar={impl_count} "
           f"aliases={len(aliases)} duplicate_aliases={len(dup)} bad_bounds={len(num_bad)} bad_mode_default={len(mode_bad)} "
-          f"missing_module_info={len(missing_info)}")
+          f"missing_module_info={len(missing_info)} netty_player_writes={len(netty_writes)}")
     if missing:
         print("MISSING: " + ", ".join(missing[:30]))
     for d in dup[:10]:
@@ -119,7 +146,9 @@ def main() -> None:
         print("BAD_MODE_DEFAULT: " + b)
     for b in missing_info[:10]:
         print("MISSING_MODULE_INFO: " + b)
-    if missing or dup or num_bad or mode_bad or missing_info:
+    for w in netty_writes[:10]:
+        print("NETTY_PLAYER_WRITE: " + w)
+    if missing or dup or num_bad or mode_bad or missing_info or netty_writes:
         raise SystemExit(1)
 
 

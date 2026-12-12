@@ -4,13 +4,19 @@
 
 | 项 | 值 |
 |---|---|
-| 版本 | `AxtroxxNova-B20.6`（小版本 0~9，满 10 归 0 且大版本 +1） |
+| 版本 | `AxtroxxNova-B20.7`（小版本 0~9，满 10 归 0 且大版本 +1） |
 | 注册模块 | 641（Forge；Nova 已冻结在 633） |
 | Nova 构建 | `./gradlew compileJava`（JDK21 / Gradle 9.6）通过 |
 | Forge 构建 | `./gradlew bundleForgeJar`（JDK17 / Gradle 7.6.4）通过 |
-| 产物 | `build/libs/AxtroxxNova-B20.6.jar`（86,488,419 B） |
+| 产物 | `build/libs/AxtroxxNova-B20.7.jar`（86,488,419 B） |
 | JVM 校验 | 全部 class 加载 ok=5617，VERIFY_ERR=0；LINK_ERR=35 均为外部平台 API（launchwrapper/Nashorn/Bukkit/Bungee/Sponge），无 `com.alan` 链接错误 |
 | 未验证 | 无图形环境，未跑真实 Forge 客户端 / Android(Pojav) / Windows / Linux |
+
+## 2026-12-12 — 工具：check_jar 增加跨线程写门禁
+
+- `scripts/check_jar.py` 新增 `netty_player_writes` 检查：PacketReceive/PacketSend 监听器体内（未包 `MainThreadUtil.run`）出现 `aEg.thePlayer.<field> =` 即失败。当前 0 命中，把前几轮的跨线程修复固化成回归门禁。
+- 同时复核 271 个 i18n 模块 key 在 `en_US.properties` 中全部存在；渲染热路径无每帧 `String.format`/集合创建/模块表遍历残留。
+- 构建通过（代码无变更，仅版本号/脚本），产物 `AxtroxxNova-B20.7.jar`（86,488,419 B）；`check_jar` 641 注册 / 0 错误 / netty_player_writes=0。
 
 ## 2026-12-12 — 深度检查修复：热路径日志刷屏
 
