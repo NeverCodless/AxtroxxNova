@@ -277,7 +277,10 @@ public class ConfigFile extends File implements Bindable {
                         continue;
                     }
 
-                    jsonobject3.addProperty("value", ((ListValue) (value)).wo().toString());
+                    Object selected = ((ListValue) (value)).wo();
+                    // 模式名必须落盘为 name；直接 toString 依赖实现类覆写，容易被漏
+                    jsonobject3.addProperty("value",
+                            selected instanceof Mode ? ((Mode) selected).getName() : selected.toString());
                 }
 
                 String s = value.wq() != null

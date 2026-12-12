@@ -35,6 +35,15 @@ public abstract class Mode<T> implements InstanceAccess, ExecutorAccess, Togglea
     public void onDisable() {
     }
 
+    /**
+     * 配置保存用 ((ListValue)value).wo().toString() 落盘；没有这个方法会写成
+     * "com.alan...SubMode@1a2b3c"，重启后模式名永远匹配不上，整份模式选择失效。
+     */
+    @Override
+    public String toString() {
+        return this.name;
+    }
+
     @Generated
     public String getName() {
         return this.name;

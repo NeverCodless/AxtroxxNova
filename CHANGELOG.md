@@ -4,13 +4,20 @@
 
 | 项 | 值 |
 |---|---|
-| 版本 | `AxtroxxNova-B29.5`（小版本 0~9，满 10 归 0 且大版本 +1） |
+| 版本 | `AxtroxxNova-B29.6`（小版本 0~9，满 10 归 0 且大版本 +1） |
 | 注册模块 | 641（Forge；Nova 已冻结在 633） |
 | Nova 构建 | `./gradlew compileJava`（JDK21 / Gradle 9.6）通过 |
 | Forge 构建 | `./gradlew bundleForgeJar`（JDK17 / Gradle 7.6.4）通过 |
 | 产物 | `build/libs/AxtroxxNova-B25.3.jar`（102,035,729 B，含最小运行期依赖） |
 | JVM 校验 | Java 8 隔离 classpath（仅 mod jar + MC/Forge 库）加载 ok=8243 / other=0；缺失 35 项全为外部平台 API（launchwrapper/FML/Bukkit/Bungee/Sponge/Velocity），无项目类缺失 |
 | 未验证 | 无图形环境，未跑真实 Forge 客户端 / Android(Pojav) / Windows / Linux |
+
+## 2026-12-13 — 修复：模式选择无法保存（B29.6）
+
+- **严重**：配置保存用 `((ListValue) value).wo().toString()` 落盘，而 `Mode`/`SubMode` 都没覆写 `toString()`——保存下来的是 `com.alan.clients.value.impl.SubMode@1a2b3c` 这种对象地址。重启后读配置按名字匹配永远失败，**所有模块的子模式选择都会丢回默认**。
+- 给 `Mode` 补 `toString()` 返回模式名；配置保存处显式取 `Mode#getName()`（不再依赖实现类覆写）。
+- 顺带确认全部取模/除法除数的最小值 ≥ 0.1（`APS`/`Smooth`/`Zoom Factor`/`Bunny Friction`/`Pulse Ticks` 等），不存在除零。
+- Java 8 隔离 classpath：`ok=8243 / other=0`；`check_jar` 641/0，十道门禁全通过。
 
 ## 2026-12-13 — 修复：F1 仍显示名牌与聊天（B29.5）
 
