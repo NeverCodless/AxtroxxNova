@@ -36,7 +36,8 @@ public final class FlyingPacketFixComponent extends Component {
 
         if ((
                 ViaLoadingBase.getInstance().getTargetVersion().newerThan(ProtocolVersion.v1_8)
-                    || "Bloxd".equals(terrainspeed.mode.wo().getName()) && terrainspeed.isEnabled() && !this.e(LongJump.class).isEnabled()
+                    || terrainspeed != null && "Bloxd".equals(terrainspeed.mode.wo().getName())
+                        && terrainspeed.isEnabled() && !this.e(LongJump.class).isEnabled()
             )
             && var1.dq() instanceof C03PacketPlayer) {
             if ("Bloxd".equals(terrainspeed.mode.wo().getName())

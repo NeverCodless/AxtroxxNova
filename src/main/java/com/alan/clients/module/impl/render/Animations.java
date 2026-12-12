@@ -530,7 +530,8 @@ public final class Animations extends Module {
     public final Listener<SwingAnimationEvent> onSwingAnimation = var1 -> {
         int i = var1.dK();
         TerrainSpeed terrainspeed = this.e(TerrainSpeed.class);
-        if (terrainspeed.isEnabled() && "Bloxd".equals(terrainspeed.mode.wo().getName())) {
+        if (terrainspeed != null && terrainspeed.isEnabled()
+                && "Bloxd".equals(terrainspeed.mode.wo().getName())) {
             i = (int)(i * 1.5F);
         }
 
