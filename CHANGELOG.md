@@ -4,13 +4,24 @@
 
 | 项 | 值 |
 |---|---|
-| 版本 | `AxtroxxNova-B29.9`（小版本 0~9，满 10 归 0 且大版本 +1） |
+| 版本 | `AxtroxxNova-B30.0`（小版本 0~9，满 10 归 0 且大版本 +1） |
 | 注册模块 | 641（Forge；Nova 已冻结在 633） |
 | Nova 构建 | `./gradlew compileJava`（JDK21 / Gradle 9.6）通过 |
 | Forge 构建 | `./gradlew bundleForgeJar`（JDK17 / Gradle 7.6.4）通过 |
 | 产物 | `build/libs/AxtroxxNova-B25.3.jar`（102,035,729 B，含最小运行期依赖） |
 | JVM 校验 | Java 8 隔离 classpath（仅 mod jar + MC/Forge 库）加载 ok=8243 / other=0；缺失 35 项全为外部平台 API（launchwrapper/FML/Bukkit/Bungee/Sponge/Velocity），无项目类缺失 |
 | 未验证 | 无图形环境，未跑真实 Forge 客户端 / Android(Pojav) / Windows / Linux |
+
+## 2026-12-13 — 汇总 B29.1–B29.9（B30.0，大版本）
+
+本轮大版本汇总 B29.1–B29.9 的全部修复，主线索是"能关掉、能保存、能显示"：
+
+- **线程**：`Pathfinder` 每次寻路泄漏一个非守护线程池；账号/配置 UI 线程全改守护；ViaMCP 初始化线程改守护（B29.1/B29.2）。
+- **配置**：`Mode` 缺 `toString()`，配置里写的是对象地址，**重启后所有子模式选择丢失**（B29.6）；`DragValue` 在 `ScaledResolution` 为空时 NPE，HUD 坐标静默加载失败（B29.7）。
+- **生命周期**：16 个模块的 `onEnable` 直接解引用 `thePlayer`，主菜单/切服启用会失败回滚（B29.8）。
+- **HUD**：名牌三个模式与聊天在 F1 下仍显示（B29.5）；会话统计 7 个 i18n 键在 8 个语言包全缺（B29.4）；删除 `Watchdog Fast` 死比较（B29.3）。
+- **门禁**：新增 `mode_no_tostring`、`enable_player_deref`，共**十二道**，均做负向测试（B29.9）。
+- Java 8 隔离 classpath：`ok=8243 / other=0`；`check_jar` 641/0，十二道门禁全通过。
 
 ## 2026-12-13 — 门禁扩展：模式序列化与 onEnable 空判（B29.9）
 
