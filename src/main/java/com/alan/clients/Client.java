@@ -377,12 +377,18 @@ public enum Client
         this.insultManager.update();
         this.insultManager.forEach(InsultFile::te);
         this.creativeTab = new AxtroxxTab();
-        new Thread(() -> {
-            ViaMCP.create();
-            ViaMCP.INSTANCE.initAsyncSlider();
-            ViaMCP.INSTANCE.getAsyncVersionSlider().setVersion(47);
-            return;
-        }).start();
+        // ViaMCP 初始化放后台线程；必须守护，否则初始化卡住时关游戏进程不退
+        Thread viaThread = new Thread(() -> {
+            try {
+                ViaMCP.create();
+                ViaMCP.INSTANCE.initAsyncSlider();
+                ViaMCP.INSTANCE.getAsyncVersionSlider().setVersion(47);
+            } catch (Throwable throwable) {
+                System.out.println("[Axtroxx] ViaMCP init failed: " + throwable);
+            }
+        }, "Axtroxx-ViaMCP");
+        viaThread.setDaemon(true);
+        viaThread.start();
         this.configManager.init();
         this.F.init();
         try {
