@@ -67,6 +67,20 @@ CHANGELOG.md         # 每轮更新日志
 - 没有 `ItemPickaxe/ItemSpade` 类（用 id）；剑伤害 `ItemSword.getDamageVsEntity()`
 - 音效用 `World.playSound(...)`；HUD 模型用 `renderEntityWithPosYaw` + `setAlwaysRenderNameTag`
 
+
+## 打包与跨平台（务必遵守）
+
+- **发布 jar 必须自带运行期依赖**：MC 1.8.9 不提供 gson≥2.8.6（代码用 `JsonParser.parseString`）、`org.json`、
+  `commons-lang3`、`javax.websocket`+Tyrus、`com.ibm.icu`、`org.yaml`；`bundleForgeJar` 已把它们打进 jar。
+- **不要打** guava / netty / http / commons-io / authlib —— MC 启动器自带，FML 子优先加载会遮蔽高版本反而搞崩。
+- 验证方式：用 **Java 8** 跑隔离 classpath（只给 mod jar + `build/stubs/minecraft-deobf-java8.jar` +
+  `build/stubs/libraries-java8.jar`，**不给** `libs/libraries.jar`），确认无项目类缺失。
+- 禁止 `System.exit/halt`、`Batik`（Swing SVG）、裸 `Toolkit/Desktop`（用 `ClipboardUtil`，已做 headless 守卫）；
+  字体/托盘/浏览器等平台相关调用都必须 `try/catch Throwable` 或判 headless。
+- 全局状态（`timer.dzD`、`gameSettings.cfG/thirdPersonView`、`thePlayer.crd/stepHeight`）必须在 onDisable 还原；
+  扣留包（heldPackets）必须在 onDisable 先补发再清空。
+- 改完必须自审：`git diff` 确认改动真的落盘（批量脚本曾静默失败），再构建 + `check_jar`（8 道门禁）。
+
 ## 移植状态
 
 模块按来源保留变体，别名形如 `KillMessage - Augustus`、`PotionEffects - Myau`。
