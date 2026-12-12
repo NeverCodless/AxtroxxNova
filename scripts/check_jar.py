@@ -317,12 +317,47 @@ def main() -> None:
                 if step <= 0 or lo > hi:
                     bad_step.append(f"{f}: {m.group(1)} min={lo} max={hi} step={step}")
 
+    # 门禁 11：Mode 必须覆写 toString（配置保存依赖它，缺了会写对象地址导致模式丢失）
+    mode_no_tostring = []
+    mode_path = os.path.join(ROOT, "src", "main", "java", "com", "alan", "clients", "value", "Mode.java")
+    if os.path.isfile(mode_path):
+        mode_text = open(mode_path, encoding="utf-8", errors="ignore").read()
+        if "public String toString()" not in mode_text:
+            mode_no_tostring.append("Mode.java")
+    else:
+        mode_no_tostring.append("Mode.java missing")
+
+    # 门禁 12：onEnable 里解引用 thePlayer 必须有前置空判（主菜单启用否则静默回滚）
+    enable_deref = []
+    enable_pat = re.compile(r'public\s+void\s+onEnable\s*\(\)\s*\{')
+    for dirpath, _, filenames in os.walk(IMPL):
+        for f in filenames:
+            if not f.endswith(".java"):
+                continue
+            text = open(os.path.join(dirpath, f), encoding="utf-8", errors="ignore").read()
+            for m in enable_pat.finditer(text):
+                pos = m.end() - 1
+                depth = 0
+                j = pos
+                while j < len(text):
+                    if text[j] == "{":
+                        depth += 1
+                    elif text[j] == "}":
+                        depth -= 1
+                        if depth == 0:
+                            break
+                    j += 1
+                body = text[pos:j]
+                if "aEg.thePlayer." in body and "thePlayer == null" not in body and "thePlayer != null" not in body:
+                    enable_deref.append(f)
+
     print(f"registered={len(registered)} missing_in_jar={len(missing)} impl_classes_in_jar={impl_count} "
           f"aliases={len(aliases)} duplicate_aliases={len(dup)} bad_bounds={len(num_bad)} bad_mode_default={len(mode_bad)} "
           f"missing_module_info={len(missing_info)} netty_player_writes={len(netty_writes)} "
           f"dup_setting={len(dup_setting)} bad_step={len(bad_step)} dup_first_alias={len(dup_first)} "
           f"missing_desc_key={len(missing_desc)} locale_gaps={len(missing_locale)} dead_settings={len(dead_settings)} bad_category={len(bad_category)} hud_no_hidegui={len(hud_no_hidegui)} "
-          f"missing_category={len(missing_category)}")
+          f"missing_category={len(missing_category)} mode_no_tostring={len(mode_no_tostring)} "
+          f"enable_player_deref={len(enable_deref)}")
     if missing:
         print("MISSING: " + ", ".join(missing[:30]))
     for d in dup[:10]:

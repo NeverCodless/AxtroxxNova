@@ -4,13 +4,22 @@
 
 | 项 | 值 |
 |---|---|
-| 版本 | `AxtroxxNova-B29.8`（小版本 0~9，满 10 归 0 且大版本 +1） |
+| 版本 | `AxtroxxNova-B29.9`（小版本 0~9，满 10 归 0 且大版本 +1） |
 | 注册模块 | 641（Forge；Nova 已冻结在 633） |
 | Nova 构建 | `./gradlew compileJava`（JDK21 / Gradle 9.6）通过 |
 | Forge 构建 | `./gradlew bundleForgeJar`（JDK17 / Gradle 7.6.4）通过 |
 | 产物 | `build/libs/AxtroxxNova-B25.3.jar`（102,035,729 B，含最小运行期依赖） |
 | JVM 校验 | Java 8 隔离 classpath（仅 mod jar + MC/Forge 库）加载 ok=8243 / other=0；缺失 35 项全为外部平台 API（launchwrapper/FML/Bukkit/Bungee/Sponge/Velocity），无项目类缺失 |
 | 未验证 | 无图形环境，未跑真实 Forge 客户端 / Android(Pojav) / Windows / Linux |
+
+## 2026-12-13 — 门禁扩展：模式序列化与 onEnable 空判（B29.9）
+
+- 把本轮手工发现的缺陷固化成 `check_jar` 的两道新门禁（共十二道）：
+  - `mode_no_tostring`：`Mode` 必须覆写 `toString()`——配置保存依赖它，缺了会把对象地址写进配置、重启后所有模式选择丢失（B29.6 的根因）。
+  - `enable_player_deref`：`onEnable` 里出现 `aEg.thePlayer.` 必须有 `thePlayer == null` 前置判断——主菜单启用否则 NPE 回滚（B29.8 的根因）。
+- 两道门禁都做了负向测试：删掉 `Mode.toString` 时 `mode_no_tostring=1`，恢复后归零。
+- 当前全部十二道门禁为 0。
+- Java 8 隔离 classpath：`ok=8243 / other=0`。
 
 ## 2026-12-13 — 修复：16 个模块在主菜单启用即失败（B29.8）
 
