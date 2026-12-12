@@ -205,6 +205,9 @@ public class WatchdogLongJump extends Mode<LongJump> {
 
     @Override
     public void onEnable() {
+        if (aEg.thePlayer == null || aEg.theWorld == null) {
+            return;
+        }
         this.startY = aEg.thePlayer.posY;
         MoveUtil.stop();
         this.active = false;

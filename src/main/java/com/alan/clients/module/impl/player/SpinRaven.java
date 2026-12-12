@@ -39,6 +39,9 @@ public final class SpinRaven extends Module {
 
     @Override
     public void onEnable() {
+        if (aEg.thePlayer == null || aEg.theWorld == null) {
+            return;
+        }
         this.targetYaw = aEg.thePlayer.pl + this.rotation.wo().floatValue();
     }
 }

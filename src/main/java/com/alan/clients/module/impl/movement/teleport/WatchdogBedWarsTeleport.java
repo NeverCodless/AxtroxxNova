@@ -23,6 +23,9 @@ public final class WatchdogBedWarsTeleport extends Mode<Teleport> {
 
     @Override
     public void onEnable() {
+        if (aEg.thePlayer == null || aEg.theWorld == null) {
+            return;
+        }
         this.startPosition = new Vec3(aEg.thePlayer.posX, aEg.thePlayer.posY, aEg.thePlayer.posZ);
         ChatUtil.b("Die -> Fly to where you want to teleport -> Toggle");
     }

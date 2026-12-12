@@ -87,6 +87,9 @@ public class WatchdogPredictiSprint extends Mode<Scaffold> {
 
     @Override
     public void onEnable() {
+        if (aEg.thePlayer == null || aEg.theWorld == null) {
+            return;
+        }
         this.sneakUntilTick = aEg.thePlayer.ticksExisted + 10;
         this.awaitingBlockChange = true;
         this.holdSneak = true;

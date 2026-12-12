@@ -261,6 +261,9 @@ public class Watchdog6TickSpeed extends Mode<Speed> {
 
     @Override
     public void onEnable() {
+        if (aEg.thePlayer == null || aEg.theWorld == null) {
+            return;
+        }
         this.startYaw = aEg.thePlayer.pl;
         this.startPitch = aEg.thePlayer.rotationPitch;
         tickCounter = 0;

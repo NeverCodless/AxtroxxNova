@@ -56,6 +56,9 @@ public class MineLandFlight extends Mode<Flight> {
 
     @Override
     public void onEnable() {
+        if (aEg.thePlayer == null || aEg.theWorld == null) {
+            return;
+        }
         this.serverPosX = aEg.thePlayer.posX;
         this.serverPosY = aEg.thePlayer.posY;
         this.serverPosZ = aEg.thePlayer.posZ;

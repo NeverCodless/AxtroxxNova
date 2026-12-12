@@ -44,6 +44,9 @@ public class AirJumpFlight extends Mode<Flight> {
 
     @Override
     public void onEnable() {
+        if (aEg.thePlayer == null || aEg.theWorld == null) {
+            return;
+        }
         this.y = Math.floor(aEg.thePlayer.posY);
     }
 }

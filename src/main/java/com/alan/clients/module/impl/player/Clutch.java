@@ -125,6 +125,9 @@ public class Clutch extends Module {
 
     @Override
     public void onEnable() {
+        if (aEg.thePlayer == null || aEg.theWorld == null) {
+            return;
+        }
         this.yaw = aEg.thePlayer.pl - 180.0F;
         this.pitch = 90.0F;
         this.placePosition = null;
