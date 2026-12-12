@@ -295,6 +295,10 @@ public class WatchdogFlight extends Mode<Flight> {
 
     @Override
     public void onEnable() {
+        // 主菜单/切服时 thePlayer 为空：直接解引用会让启用失败并被 Module.setEnabled 回滚
+        if (aEg.thePlayer == null) {
+            return;
+        }
         // 先完成所有校验再改持久字段：校验失败/抛异常时不能残留 crd=true
         Scaffold scaffold = this.e(Scaffold.class);
         if (scaffold != null && scaffold.isEnabled()) {

@@ -54,6 +54,10 @@ public class VulcanPhase extends Mode<Phase> {
 
     @Override
     public void onEnable() {
+        // 主菜单/切服时 thePlayer 为空：直接解引用会让启用失败并被 Module.setEnabled 回滚
+        if (aEg.thePlayer == null) {
+            return;
+        }
         this.JM = false;
         this.shouldFixCameraY = true;
         this.shouldAnnouncePhase = true;

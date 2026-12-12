@@ -111,6 +111,10 @@ public class MiniBloxFlight extends Mode<Flight> {
 
     @Override
     public void onEnable() {
+        // 主菜单/切服时 thePlayer 为空：直接解引用会让启用失败并被 Module.setEnabled 回滚
+        if (aEg.thePlayer == null) {
+            return;
+        }
         ChatUtil.b("try to clip through a block on disable");
         BlockPos blockpos = this.findNearestSolidBlock(50);
         if (blockpos != null) {

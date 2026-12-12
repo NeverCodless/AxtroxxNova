@@ -257,6 +257,10 @@ public class VerusSpeed extends Mode<Speed> {
 
     @Override
     public void onEnable() {
+        // 主菜单/切服时 thePlayer 为空：直接解引用会让启用失败并被 Module.setEnabled 回滚
+        if (aEg.thePlayer == null) {
+            return;
+        }
         this.pendingBoost = true;
         if (this.mode.wo().getName().equals("yPort") && !BadPacketsComponent.bad(true, true, true, true, true) && !this.e(Scaffold.class).isEnabled()) {
             Random random = new Random();

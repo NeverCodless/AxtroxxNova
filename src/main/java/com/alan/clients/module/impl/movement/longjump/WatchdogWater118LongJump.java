@@ -216,6 +216,10 @@ public class WatchdogWater118LongJump extends Mode<LongJump>
 
     @Override
     public void onEnable() {
+        // 主菜单/切服时 thePlayer 为空：直接解引用会让启用失败并被 Module.setEnabled 回滚
+        if (aEg.thePlayer == null) {
+            return;
+        }
         this.heldPackets.forEach(PacketUtil::receive);
         this.heldPackets.clear();
         if (WatchdogWater118LongJump.aEg.thePlayer.onGround) {

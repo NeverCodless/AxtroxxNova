@@ -4,13 +4,20 @@
 
 | 项 | 值 |
 |---|---|
-| 版本 | `AxtroxxNova-B29.7`（小版本 0~9，满 10 归 0 且大版本 +1） |
+| 版本 | `AxtroxxNova-B29.8`（小版本 0~9，满 10 归 0 且大版本 +1） |
 | 注册模块 | 641（Forge；Nova 已冻结在 633） |
 | Nova 构建 | `./gradlew compileJava`（JDK21 / Gradle 9.6）通过 |
 | Forge 构建 | `./gradlew bundleForgeJar`（JDK17 / Gradle 7.6.4）通过 |
 | 产物 | `build/libs/AxtroxxNova-B25.3.jar`（102,035,729 B，含最小运行期依赖） |
 | JVM 校验 | Java 8 隔离 classpath（仅 mod jar + MC/Forge 库）加载 ok=8243 / other=0；缺失 35 项全为外部平台 API（launchwrapper/FML/Bukkit/Bungee/Sponge/Velocity），无项目类缺失 |
 | 未验证 | 无图形环境，未跑真实 Forge 客户端 / Android(Pojav) / Windows / Linux |
+
+## 2026-12-13 — 修复：16 个模块在主菜单启用即失败（B29.8）
+
+- `onEnable` 里直接读 `aEg.thePlayer` 的 16 个模块：`MiniBloxDisabler`/`MiniBloxSpeed`/`VerusSpeed`/`WatchdogSpeed`/`VulcanPhase`/`WatchdogJumpSprint`/`WatchdogTower`/`FuncraftFlight`/`MatrixDamageFlight`/`MiniBloxFlight`/`SkyCaveFlight`/`ZoneCraftFlight`/`WatchdogFlight`/`BloxdLongJump`/`VulcanLongJump`/`WatchdogWater118LongJump`。
+- 在主菜单或切服瞬间（`thePlayer == null`）启用会 NPE，`Module.setEnabled` 捕获后回滚，表现为"点了没反应"；配置文件里 `state=true` 的模块进服后也不会自动开。
+- 全部补 `thePlayer == null` 前置返回。
+- Java 8 隔离 classpath：`ok=8243 / other=0`；`check_jar` 641/0，十道门禁全通过。
 
 ## 2026-12-13 — 修复：HUD 坐标加载时 ScaledResolution 为空（B29.7）
 

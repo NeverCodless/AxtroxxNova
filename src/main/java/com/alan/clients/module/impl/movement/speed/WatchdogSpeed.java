@@ -888,6 +888,10 @@ public class WatchdogSpeed extends Mode<Speed> {
 
     @Override
     public void onEnable() {
+        // 主菜单/切服时 thePlayer 为空：直接解引用会让启用失败并被 Module.setEnabled 回滚
+        if (aEg.thePlayer == null) {
+            return;
+        }
         pendingToggle = false;
         if (!BadPacketsComponent.bad(true, true, false, true, true) && !this.e(Scaffold.class).isEnabled()) {
             Random random = new Random();
