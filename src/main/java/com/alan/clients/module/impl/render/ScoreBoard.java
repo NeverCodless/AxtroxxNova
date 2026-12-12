@@ -33,6 +33,8 @@ import net.minecraft.util.EnumChatFormatting;
 @ModuleInfo(aliases={"module.render.scoreboard.name"}, description="module.render.scoreboard.description", category=Category.RENDER, autoEnabled=true)
 public final class ScoreBoard
 extends Module {
+    private Color bgColor;
+    private int bgRed = -1, bgGreen = -1, bgBlue = -1;
     private final DragValue position = new DragValue("Position", (Module)this, new Vector2d(200.0, 200.0));
     private final BooleanValue outline = new BooleanValue("Outline", (Module)this, (Boolean)false, () -> true);
     private final BooleanValue blurColor = new BooleanValue("Blur color", (Module)this, (Boolean)false, () -> true);
@@ -63,7 +65,20 @@ extends Module {
         });
         this.b(ShaderQueueType.BLUR).c(() -> this.renderScoreboard(ajz2.ald, ajz2.ale, Color.WHITE, false, n2, false));
         this.b(ShaderQueueType.BLOOM).c(() -> this.renderScoreboard(ajz2.ald, ajz2.ale, bl ? this.rz().rE() : Color.BLACK, false, n2 + 1, true));
-        this.b(ShaderQueueType.REGULAR, 1).c(() -> this.renderScoreboard(ajz2.ald, ajz2.ale, (Boolean)this.blurColor.wo() != false ? new Color(this.rz().rB().getRed(), this.rz().rB().getGreen(), this.rz().rB().getBlue(), 60) : new Color(0, 0, 0, 100), true, n2, false));
+        // 背景色只取决于主题/开关，缓存起来避免每帧 new Color
+        if ((Boolean)this.blurColor.wo()) {
+            Color theme = this.rz().rB();
+            if (this.bgColor == null || this.bgRed != theme.getRed() || this.bgGreen != theme.getGreen() || this.bgBlue != theme.getBlue()) {
+                this.bgRed = theme.getRed();
+                this.bgGreen = theme.getGreen();
+                this.bgBlue = theme.getBlue();
+                this.bgColor = new Color(this.bgRed, this.bgGreen, this.bgBlue, 60);
+            }
+        } else if (this.bgColor == null || this.bgColor.getAlpha() != 100) {
+            this.bgColor = new Color(0, 0, 0, 100);
+        }
+        Color bg = this.bgColor;
+        this.b(ShaderQueueType.REGULAR, 1).c(() -> this.renderScoreboard(ajz2.ald, ajz2.ale, bg, true, n2, false));
     };
     @EventLink
     public final Listener<TickEvent> onTick = tickEvent -> {
