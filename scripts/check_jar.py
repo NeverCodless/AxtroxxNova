@@ -87,7 +87,7 @@ def main() -> None:
             names = re.findall(r'"([^"]+)"', m.group(1))
             if not names:
                 continue
-            first_alias.setdefault(names[0].strip(), []).append(f)
+            first_alias.setdefault(names[0].strip().lower(), []).append(f)
     for a, files in first_alias.items():
         if len(files) > 1:
             dup_first.append(f"{a} -> {files}")

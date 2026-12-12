@@ -4,13 +4,20 @@
 
 | 项 | 值 |
 |---|---|
-| 版本 | `AxtroxxNova-B30.7`（小版本 0~9，满 10 归 0 且大版本 +1） |
+| 版本 | `AxtroxxNova-B30.8`（小版本 0~9，满 10 归 0 且大版本 +1） |
 | 注册模块 | 641（Forge；Nova 已冻结在 633） |
 | Nova 构建 | `./gradlew compileJava`（JDK21 / Gradle 9.6）通过 |
 | Forge 构建 | `./gradlew bundleForgeJar`（JDK17 / Gradle 7.6.4）通过 |
 | 产物 | `build/libs/AxtroxxNova-B25.3.jar`（102,035,729 B，含最小运行期依赖） |
 | JVM 校验 | Java 8 隔离 classpath（仅 mod jar + MC/Forge 库）加载 ok=8243 / other=0；缺失 35 项全为外部平台 API（launchwrapper/FML/Bukkit/Bungee/Sponge/Velocity），无项目类缺失 |
 | 未验证 | 无图形环境，未跑真实 Forge 客户端 / Android(Pojav) / Windows / Linux |
+
+## 2026-12-13 — 修复：两个 HitBoxes 模块别名撞车（B30.8）
+
+- `HitboxesSlinky`（COMBAT，射线重算选取）与 `HitBoxesSlinky`（GHOST，MouseOver 扩张）别名只差大小写：`Hitboxes - Slinky` / `HitBoxes - Slinky`。别名查找是 `equalsIgnoreCase`，两者会互相抢 `.bind` 与配置键，命中哪个取决于注册顺序。
+- ghost 版改名 `HitBoxes Expand - Slinky` 以区分。
+- `dup_first_alias` 门禁改为大小写不敏感，负向测试通过（改回原名立刻报 `DUP_FIRST_ALIAS`）。
+- Java 8 隔离 classpath：`ok=8243 / other=0`；`check_jar` 641/0，十四道门禁全通过。
 
 ## 2026-12-13 — 门禁扩展：描述键归属校验（B30.7）
 
