@@ -138,6 +138,15 @@ def main() -> None:
                 if miss:
                     missing_locale.append(f"{f}: {len(miss)} keys, e.g. {miss[:3]}")
 
+    # Category 枚举引用的 i18n 键必须在语言包里存在
+    missing_category = []
+    cat_enum = os.path.join(ROOT, "src", "main", "java", "com", "alan", "clients", "module", "api", "Category.java")
+    if os.path.isfile(cat_enum) and os.path.isfile(LANG):
+        cat_text = open(cat_enum, encoding="utf-8", errors="ignore").read()
+        for m in re.finditer(r'Category\(\s*"([^"]+)"', cat_text):
+            if m.group(1) not in lang_keys:
+                missing_category.append(m.group(1))
+
     # 注册类必须带 @ModuleInfo，否则 UI/序列化会出错
     missing_info = []
     for cls in registered:
@@ -230,7 +239,8 @@ def main() -> None:
           f"aliases={len(aliases)} duplicate_aliases={len(dup)} bad_bounds={len(num_bad)} bad_mode_default={len(mode_bad)} "
           f"missing_module_info={len(missing_info)} netty_player_writes={len(netty_writes)} "
           f"dup_setting={len(dup_setting)} bad_step={len(bad_step)} dup_first_alias={len(dup_first)} "
-          f"missing_desc_key={len(missing_desc)} locale_gaps={len(missing_locale)}")
+          f"missing_desc_key={len(missing_desc)} locale_gaps={len(missing_locale)} "
+          f"missing_category={len(missing_category)}")
     if missing:
         print("MISSING: " + ", ".join(missing[:30]))
     for d in dup[:10]:
@@ -253,7 +263,9 @@ def main() -> None:
         print("MISSING_DESC_KEY: " + d)
     for d in missing_locale[:10]:
         print("LOCALE_GAP: " + d)
-    if missing or dup or num_bad or mode_bad or missing_info or netty_writes or dup_setting or bad_step or dup_first or missing_desc or missing_locale:
+    for d in missing_category[:10]:
+        print("MISSING_CATEGORY_KEY: " + d)
+    if missing or dup or num_bad or mode_bad or missing_info or netty_writes or dup_setting or bad_step or dup_first or missing_desc or missing_locale or missing_category:
         raise SystemExit(1)
 
 

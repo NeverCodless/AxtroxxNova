@@ -4,13 +4,19 @@
 
 | 项 | 值 |
 |---|---|
-| 版本 | `AxtroxxNova-B23.4`（小版本 0~9，满 10 归 0 且大版本 +1） |
+| 版本 | `AxtroxxNova-B23.5`（小版本 0~9，满 10 归 0 且大版本 +1） |
 | 注册模块 | 641（Forge；Nova 已冻结在 633） |
 | Nova 构建 | `./gradlew compileJava`（JDK21 / Gradle 9.6）通过 |
 | Forge 构建 | `./gradlew bundleForgeJar`（JDK17 / Gradle 7.6.4）通过 |
-| 产物 | `build/libs/AxtroxxNova-B23.4.jar`（102,034,397 B，含最小运行期依赖） |
+| 产物 | `build/libs/AxtroxxNova-B23.5.jar`（102,034,397 B，含最小运行期依赖） |
 | JVM 校验 | Java 8 隔离 classpath（仅 mod jar + MC/Forge 库）加载 ok=8243 / other=0；缺失 35 项全为外部平台 API（launchwrapper/FML/Bukkit/Bungee/Sponge/Velocity），无项目类缺失 |
 | 未验证 | 无图形环境，未跑真实 Forge 客户端 / Android(Pojav) / Windows / Linux |
+
+## 2026-12-12 — 工具：check_jar 增加 Category 键门禁（B23.5）
+
+- `scripts/check_jar.py` 新增 `missing_category` 门禁：`Category` 枚举里引用的 i18n 键（`category.*`）必须在语言包存在，否则 GUI 分类名显示原始 key。
+- 当前 10 个分类全部命中；核实 `THEME` 实际用 `category.themes`（存在），排除此前“category.theme 缺失”的误判。
+- 仅脚本变更；Java 8 隔离 classpath `ok=8243 / other=0`；`check_jar` 641/0，七道门禁全通过。
 
 ## 2026-12-12 — 修复：其余 6 个语言包缺键（B23.4）
 
