@@ -27,7 +27,7 @@ public class WurstInterface extends Mode<Interface> {
     private final ResourceLocation resourceLocation = new ResourceLocation("axtroxx/logo/wurst.png");
     @EventLink
     public final Listener<Render2DEvent> onRender2D = var1x -> {
-        if (aEg != null && !aEg.gameSettings.bJf && aEg.theWorld != null && aEg.thePlayer != null) {
+        if (aEg != null && !aEg.gameSettings.hideGUI && aEg.theWorld != null && aEg.thePlayer != null) {
             this.getParent().n(this.arrayListFont.height() + 1.0F);
             this.getParent().setWidthComparator(this.arrayListFont);
             this.getParent().setEdgeOffset(4.0F);

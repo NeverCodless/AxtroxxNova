@@ -98,7 +98,7 @@ extends Mode<Interface> {
     @EventLink
     public final Listener<Render2DEvent> onRender2D = render2DEvent -> {
         double d2;
-        if (aEg == null || ModernInterface.aEg.gameSettings.bJf || ModernInterface.aEg.theWorld == null || ModernInterface.aEg.thePlayer == null) {
+        if (aEg == null || ModernInterface.aEg.gameSettings.hideGUI || ModernInterface.aEg.theWorld == null || ModernInterface.aEg.thePlayer == null) {
             return;
         }
         boolean bl = this.arrayListFont == FontManager.MINECRAFT.dM();

@@ -52,6 +52,9 @@ public final class WatchdogBlinkNoFall extends Mode<NoFall> {
     };
     @EventLink
     public final Listener<Render2DEvent> onRender2D = var1x -> {
+        if (aEg.gameSettings == null || aEg.gameSettings.hideGUI) {
+            return;
+        }
         if (this.blinkTicks > 0) {
             aEg.fontRendererObj.drawString("Blinking: " + this.blinkTicks, aEg.jY.getScaledWidth() / 2.0, aEg.jY.getScaledHeight() / 2.0 + 20.0, -1);
         }

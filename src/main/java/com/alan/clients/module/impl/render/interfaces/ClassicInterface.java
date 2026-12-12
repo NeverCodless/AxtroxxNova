@@ -42,7 +42,7 @@ public class ClassicInterface extends Mode<Interface> {
     private final StringValue customClientName = new StringValue("Custom Client Name", this, "Axtroxx");
     @EventLink
     public final Listener<Render2DEvent> onRender2D = var1x -> {
-        if (aEg != null && !aEg.gameSettings.bJf && aEg.theWorld != null && aEg.thePlayer != null) {
+        if (aEg != null && !aEg.gameSettings.hideGUI && aEg.theWorld != null && aEg.thePlayer != null) {
             Font agc = Client.a.getLocale() == Locale.ZH_ZH ? FontManager.MAIN.a(18, FontWeight.REGULAR) : aEg.fontRendererObj;
             int i = 0;
             Color[] acolor = COORDS_COLORS;

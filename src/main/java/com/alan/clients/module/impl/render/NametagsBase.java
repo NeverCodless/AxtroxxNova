@@ -32,7 +32,8 @@ public abstract class NametagsBase extends Module {
 
     @EventLink
     public final Listener<Render2DEvent> onRender2D = event -> {
-        if (aEg.thePlayer == null || aEg.theWorld == null) {
+        if (aEg.thePlayer == null || aEg.theWorld == null
+                || aEg.gameSettings == null || aEg.gameSettings.hideGUI) {
             return;
         }
         List<EntityLivingBase> entities = TargetComponent.renderCached(true, false, false, false, false);

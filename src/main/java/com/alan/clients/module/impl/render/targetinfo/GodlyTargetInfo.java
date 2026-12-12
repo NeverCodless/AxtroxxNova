@@ -39,6 +39,10 @@ public class GodlyTargetInfo extends Mode<TargetInfo> {
     private final Animation healthAnimation = new Animation(Easing.EASE_OUT_SINE, 500L);
     @EventLink
     public final Listener<Render2DEvent> onRender2D = var1x -> {
+        // 父模块 TargetInfo 已判 hideGUI，但模式渲染在独立监听器里，必须自己判
+        if (aEg.gameSettings == null || aEg.gameSettings.hideGUI) {
+            return;
+        }
         if (this.targetInfo == null) {
             this.targetInfo = this.e(TargetInfo.class);
         }

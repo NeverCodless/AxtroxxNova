@@ -47,7 +47,7 @@ public final class ModernSessionStats extends Mode<SessionStats> {
     public final Listener<Render2DEvent> onRender2D = var1x -> {
         double d0 = 10.0;
         this.position.aHe = new Vector2d(130.0, 50.0);
-        if (!aEg.gameSettings.bJf) {
+        if (!aEg.gameSettings.hideGUI) {
             if (this.e(Interface.class).aoc.wo()) {
                 this.b(ShaderQueueType.BLUR).c(() -> {
                     RenderUtil.a(this.position.apP.x, this.position.apP.y - 14.0, this.position.aHe.x, 14.0, 6.0, UIColors.SECONDARY.pV(), true, true, false, false);

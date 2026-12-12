@@ -1510,6 +1510,10 @@ public class KillAura extends Module {
          }
       };
       this.onRender2D = var1x -> {
+         // FOV 圈/移动弧是 HUD 覆盖层，按 F1（hideGUI）时应和其它 HUD 一起隐藏
+         if (aEg.gameSettings == null || aEg.gameSettings.hideGUI) {
+            return;
+         }
          float var121 = 0.0F;
          double var122 = 0.0;
          Object var126 = null;

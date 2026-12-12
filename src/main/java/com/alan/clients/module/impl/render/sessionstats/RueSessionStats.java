@@ -57,7 +57,7 @@ public final class RueSessionStats extends Mode<SessionStats> {
         if (this.position.aHe.x != 130.0 || this.position.aHe.y != 55.0) {
             this.position.aHe = new Vector2d(130.0, 55.0);
         }
-        if (!aEg.gameSettings.bJf) {
+        if (!aEg.gameSettings.hideGUI) {
             this.b(ShaderQueueType.BLUR).c(() -> RenderUtil.roundedRectangle(this.position.apP.x, this.position.apP.y, this.position.aHe.x, this.position.aHe.y, 11.0, Color.BLACK));
             this.b(ShaderQueueType.REGULAR, 1)
                 .c(

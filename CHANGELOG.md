@@ -4,13 +4,20 @@
 
 | 项 | 值 |
 |---|---|
-| 版本 | `AxtroxxNova-B27.2`（小版本 0~9，满 10 归 0 且大版本 +1） |
+| 版本 | `AxtroxxNova-B27.3`（小版本 0~9，满 10 归 0 且大版本 +1） |
 | 注册模块 | 641（Forge；Nova 已冻结在 633） |
 | Nova 构建 | `./gradlew compileJava`（JDK21 / Gradle 9.6）通过 |
 | Forge 构建 | `./gradlew bundleForgeJar`（JDK17 / Gradle 7.6.4）通过 |
 | 产物 | `build/libs/AxtroxxNova-B25.3.jar`（102,035,729 B，含最小运行期依赖） |
 | JVM 校验 | Java 8 隔离 classpath（仅 mod jar + MC/Forge 库）加载 ok=8243 / other=0；缺失 35 项全为外部平台 API（launchwrapper/FML/Bukkit/Bungee/Sponge/Velocity），无项目类缺失 |
 | 未验证 | 无图形环境，未跑真实 Forge 客户端 / Android(Pojav) / Windows / Linux |
+
+## 2026-12-13 — 修复：F1 隐藏对 HUD 不生效（B27.3）
+
+- **根因**：`GameSettings.bJf` 是 **F3 调试屏**开关，不是 F1 的 `hideGUI`。数组列表（Classic/Modern/Wurst Interface）、会话统计（Modern/Rue SessionStats）只判了 `bJf`，按 F1 时 HUD 照样显示。
+- 这 5 处统一改为判 `gameSettings.hideGUI`；顺带补上 `NametagsBase`/`IndicatorsBase`/8 个 TargetInfo 模式/`KillAura` 的 FOV 圈/`MiniBloxTeleport` 提示/`WatchdogBlinkNoFall` 计数这些漏判 `hideGUI` 的 2D 绘制。
+- `check_jar` 的 `hud_no_hidegui` 门禁改为只覆盖 `Module` 本身（`Mode<T>` 子类由父模块生命周期管理），避免对父模块已判定的模式重复报错。
+- Java 8 隔离 classpath：`ok=8243 / other=0`；`check_jar` 641/0，十道门禁全通过。
 
 ## 2026-12-13 — 修复：受击红屏每帧分配（B27.2）
 

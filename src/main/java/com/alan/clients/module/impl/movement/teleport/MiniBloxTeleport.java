@@ -37,7 +37,12 @@ extends Mode<Teleport> {
     @EventLink
     public final Listener<PushOutOfBlockEvent> onPushOutOfBlock = CancellableEvent::setCancelled;
     @EventLink
-    public final Listener<Render2DEvent> onRender2D = render2DEvent -> FontManager.MAIN.a(17, FontWeight.LIGHT).drawString("hold sneak to teleport", (float)MiniBloxTeleport.aEg.jY.getScaledWidth() / 2.0f, (float)MiniBloxTeleport.aEg.jY.getScaledHeight() / 2.0f + 30.0f, this.rz().rA().getRGB());
+    public final Listener<Render2DEvent> onRender2D = render2DEvent -> {
+        if (aEg.gameSettings == null || aEg.gameSettings.hideGUI) {
+            return;
+        }
+        FontManager.MAIN.a(17, FontWeight.LIGHT).drawString("hold sneak to teleport", (float)MiniBloxTeleport.aEg.jY.getScaledWidth() / 2.0f, (float)MiniBloxTeleport.aEg.jY.getScaledHeight() / 2.0f + 30.0f, this.rz().rA().getRGB());
+    };
     @EventLink
     public final Listener<Render3DEvent> onRender3D = render3DEvent -> {
         float f2 = MiniBloxTeleport.aEg.timer.bWm;

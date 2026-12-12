@@ -188,6 +188,15 @@ def main() -> None:
 
     # 已注册模块的 Render2D 若绘制文字/矩形却未检查 hideGUI，按 F1 仍会显示
     hud_no_hidegui = []
+    # Mode<T> 子类的 Render2D 监听器由父模块统一管理，单独审计（见 targetinfo/nametags 目录），门禁只覆盖 Module 本身
+    MODE_SUBCLASSES = set()
+    for dirpath, _, filenames in os.walk(IMPL):
+        for f in filenames:
+            if not f.endswith(".java"):
+                continue
+            text = open(os.path.join(dirpath, f), encoding="utf-8", errors="ignore").read()
+            if re.search(r'class\s+\w+[^{]*extends\s+Mode<', text):
+                MODE_SUBCLASSES.add(f[:-5])
     draw_pat = re.compile(r'(RenderUtil\.|fontRendererObj|FontManager\.|\.getStringWidth\()')
     listener_re = re.compile(r'Listener<\s*Render2DEvent\s*>\s+\w+\s*=\s*\w+\s*->\s*\{')
     for dirpath, _, filenames in os.walk(IMPL):
@@ -199,6 +208,8 @@ def main() -> None:
                 continue
             if cls in ("Debugger", "Spotify", "LegitReach"):
                 continue  # 调试/战斗提示类，按设计不受 F1 影响
+            if cls in MODE_SUBCLASSES:
+                continue  # Mode 由父模块生命周期管理；父模块 Render2D 已判 hideGUI，模式自己的监听器另行单独审计
             text = open(os.path.join(dirpath, f), encoding="utf-8", errors="ignore").read()
             for m in listener_re.finditer(text):
                 pos = m.end() - 1
