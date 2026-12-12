@@ -362,22 +362,22 @@ val bundleForgeJar by tasks.register("bundleForgeJar", org.gradle.api.tasks.bund
     from(zipTree("gradle/libraries/viarewind-3.1.2.jar")) { include("com/viaversion/**", "assets/**") }
     // 运行期必需依赖：开发环境靠 libs/libraries.jar 在 classpath 上，发布 jar 必须自带，
     // 否则别人的 Forge 只加载 mods/ 里的 jar，一进游戏就 NoClassDefFoundError。
-    // 只挑选代码真正引用、且字节码 <= Java 8(52) 的包。
+    //
+    // 只打 MC 1.8.9 / Forge 运行时不提供（或版本过旧）的包：
+    //  - gson 2.9.0：代码用 JsonParser.parseString(2.8.6+)，MC 自带 2.2.4 会 NoSuchMethodError
+    //  - org.json / javax.websocket+Tyrus / org.yaml / icu / commons-lang3：MC 完全不提供
+    // guava/netty/http/commons-io/authlib 由 MC 启动器提供，故意不打，避免遮蔽高版本引发冲突。
     from(zipTree("libs/libraries.jar")) {
         include(
-            "org/yaml/**",                     // 配置
-            "org/json/**",                     // 后端包/校验
-            "com/google/gson/**",              // 配置序列化
-            "com/google/common/**",            // Guava
-            "org/apache/commons/lang3/**",     // StringUtils 等
-            "org/apache/commons/io/**",        // IOUtils/FileUtils
-            "org/apache/commons/codec/**",     // commons-codec
-            "javax/websocket/**",              // WebSocket API
-            "org/glassfish/tyrus/**",          // WebSocket 实现
-            "com/ibm/icu/**",                  // 字体 Bidi/ArabicShaping
-            "org/apache/http/**",              // HTTP 客户端
-            "io/netty/**",                     // Netty（websocket 依赖）
-            "com/mojang/authlib/**",           // 皮肤/会话（Forge 也带，冗余但安全）
+            "org/yaml/**",                      // 配置
+            "org/json/**",                      // 后端包/校验
+            "com/google/gson/**",               // 需要 2.8.6+ API
+            "org/apache/commons/lang3/**",      // StringUtils/RandomUtils（MC 1.8.9 不提供 lang3）
+            "javax/websocket/**",               // WebSocket API
+            "org/glassfish/tyrus/**",           // WebSocket 实现
+            "javax/annotation/**",              // Tyrus 运行时注解
+            "javax/activation/**",              // Tyrus 运行时
+            "com/ibm/icu/**",                   // 字体 Bidi/ArabicShaping
             "META-INF/services/javax.websocket*" // 让 ContainerProvider 找到 Tyrus 实现
         )
     }

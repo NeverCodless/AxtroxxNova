@@ -8,9 +8,19 @@
 | 注册模块 | 641（Forge；Nova 已冻结在 633） |
 | Nova 构建 | `./gradlew compileJava`（JDK21 / Gradle 9.6）通过 |
 | Forge 构建 | `./gradlew bundleForgeJar`（JDK17 / Gradle 7.6.4）通过 |
-| 产物 | `build/libs/AxtroxxNova-B22.0.jar`（107,766,668 B，含运行期依赖） |
-| JVM 校验 | 全部 class 加载 ok=12185，VERIFY_ERR=0；LINK_ERR=41 均为外部平台 API（launchwrapper/Bukkit/Bungee/Sponge），无 `com.alan`/`rip.vantage` 链接错误 |
+| 产物 | `build/libs/AxtroxxNova-B22.0.jar`（102,017,585 B，含最小运行期依赖） |
+| JVM 校验 | Java 8 隔离 classpath（仅 mod jar + MC/Forge 库）加载 ok=8243 / other=0；缺失 35 项全为外部平台 API（launchwrapper/FML/Bukkit/Bungee/Sponge/Velocity），无项目类缺失 |
 | 未验证 | 无图形环境，未跑真实 Forge 客户端 / Android(Pojav) / Windows / Linux |
+
+## 2026-12-12 — 修复：依赖打包收紧（避免遮蔽 MC 自带库）
+
+- B22.0 首发版把 guava/netty/http/commons-io/authlib 一并打进了 jar。这些 MC 1.8.9 启动器本来就提供，
+  FML 子优先加载会让 mod 里的版本遮蔽 MC 自带版本，反而可能搞崩网络/渲染层。
+- 收紧为「MC 不提供或版本过旧」的最小集：`gson 2.9.0`（代码用 `JsonParser.parseString`，MC 自带 2.2.4 会 NoSuchMethodError）、
+  `org.json`、`commons-lang3`（MC 1.8.9 无 lang3）、`javax.websocket`+Tyrus（含 `javax.annotation`/`activation`）、`icu`、`yaml`、websocket SPI。
+- 产物 107.7 MB → 102.0 MB。
+- **Java 8 隔离 classpath 验证**（只给 mod jar + MC/Forge 库，不给 libraries.jar）：`ok=8243 / other=0`，
+  缺失 35 项全为外部平台 API，零项目类缺失；唯一的非平台项 `tyrus.OsgiRegistry` 仅 OSGi 容器使用，客户端路径不触发。
 
 ## 2026-12-12 — 关键修复：Windows / Android 无法启动（B22.0 大版本）
 
