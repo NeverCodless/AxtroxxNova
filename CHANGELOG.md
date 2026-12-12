@@ -4,13 +4,20 @@
 
 | 项 | 值 |
 |---|---|
-| 版本 | `AxtroxxNova-B20.7`（小版本 0~9，满 10 归 0 且大版本 +1） |
+| 版本 | `AxtroxxNova-B20.8`（小版本 0~9，满 10 归 0 且大版本 +1） |
 | 注册模块 | 641（Forge；Nova 已冻结在 633） |
 | Nova 构建 | `./gradlew compileJava`（JDK21 / Gradle 9.6）通过 |
 | Forge 构建 | `./gradlew bundleForgeJar`（JDK17 / Gradle 7.6.4）通过 |
-| 产物 | `build/libs/AxtroxxNova-B20.7.jar`（86,488,419 B） |
+| 产物 | `build/libs/AxtroxxNova-B20.8.jar`（86,488,552 B） |
 | JVM 校验 | 全部 class 加载 ok=5617，VERIFY_ERR=0；LINK_ERR=35 均为外部平台 API（launchwrapper/Nashorn/Bukkit/Bungee/Sponge），无 `com.alan` 链接错误 |
 | 未验证 | 无图形环境，未跑真实 Forge 客户端 / Android(Pojav) / Windows / Linux |
+
+## 2026-12-12 — 深度检查修复：StopWatch 跨线程使用
+
+- `movement/phase/WatchdogBlinkPhase`：收包线程 `blinkStopWatch.aX()` 重置、主线程 PreUpdate 读 `T(4000)`，`StopWatch` 内部 `lastMs` 非 volatile，主线程可能看不到重置导致 blink 超时/提前结束；改用 `volatile long gameStartMs` 时间戳。
+- `exploit/disabler/AxtroxxBalanceTimerAbuseDisabler`：PacketSendEvent（Netty）里读写 `balanceTimer` 与 `balance`，主线程 `onWorldChange` 也会 reset 同一 StopWatch；把减 50 与 elapsed 累计、reset 全部迁入 `MainThreadUtil.run`。
+- 扫描确认其它 StopWatch 字段没有跨线程读写：`CPSCounter.clicks` 与 `AimBacktrack.previousRotations` 均为有上限的 `EvictingList`。
+- 构建通过，产物 `AxtroxxNova-B20.8.jar`（86,488,552 B）；`check_jar` 641 注册 / 0 错误 / netty_player_writes=0。
 
 ## 2026-12-12 — 工具：check_jar 增加跨线程写门禁
 

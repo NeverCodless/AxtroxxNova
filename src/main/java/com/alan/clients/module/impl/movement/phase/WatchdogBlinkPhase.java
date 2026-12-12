@@ -15,15 +15,15 @@ import net.minecraft.block.BlockBarrier;
 import net.minecraft.block.BlockGlass;
 import net.minecraft.network.Packet;
 import net.minecraft.network.play.server.c;
-import rip.vantage.commons.util.time.StopWatch;
 
 public class WatchdogBlinkPhase extends Mode<Phase> {
     private volatile boolean gameStarting;
-    private final StopWatch blinkStopWatch = new StopWatch();
+    /** 收包线程写、主线程 PreUpdate 读：用 volatile 时间戳代替非线程安全的 StopWatch。 */
+    private volatile long gameStartMs;
     private final WatchdogBlinkNoFall blinkNoFall = null;
     @EventLink
     public final Listener<PreUpdateEvent> onPreUpdate = var1x -> {
-        if (this.gameStarting && !this.blinkStopWatch.T(4000L)) {
+        if (this.gameStarting && System.currentTimeMillis() - this.gameStartMs < 4000L) {
             BlinkComponent.blink();
         }
     };
@@ -65,12 +65,12 @@ public class WatchdogBlinkPhase extends Mode<Phase> {
                     }
 
                     this.gameStarting = true;
-                    this.blinkStopWatch.aX();
+                    this.gameStartMs = System.currentTimeMillis();
                     return;
                 }
 
                 this.gameStarting = true;
-                this.blinkStopWatch.aX();
+                this.gameStartMs = System.currentTimeMillis();
                 return;
             }
 
