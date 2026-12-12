@@ -44,3 +44,7 @@ crash-reports/
 
 # Local account/session data
 *.accounts.json
+
+# Python 缓存
+__pycache__/
+*.pyc
