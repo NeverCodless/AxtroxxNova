@@ -4,13 +4,20 @@
 
 | 项 | 值 |
 |---|---|
-| 版本 | `AxtroxxNova-B26.7`（小版本 0~9，满 10 归 0 且大版本 +1） |
+| 版本 | `AxtroxxNova-B26.8`（小版本 0~9，满 10 归 0 且大版本 +1） |
 | 注册模块 | 641（Forge；Nova 已冻结在 633） |
 | Nova 构建 | `./gradlew compileJava`（JDK21 / Gradle 9.6）通过 |
 | Forge 构建 | `./gradlew bundleForgeJar`（JDK17 / Gradle 7.6.4）通过 |
 | 产物 | `build/libs/AxtroxxNova-B25.3.jar`（102,035,729 B，含最小运行期依赖） |
 | JVM 校验 | Java 8 隔离 classpath（仅 mod jar + MC/Forge 库）加载 ok=8243 / other=0；缺失 35 项全为外部平台 API（launchwrapper/FML/Bukkit/Bungee/Sponge/Velocity），无项目类缺失 |
 | 未验证 | 无图形环境，未跑真实 Forge 客户端 / Android(Pojav) / Windows / Linux |
+
+## 2026-12-13 — 修复：Piercing 视线方向 / MLGHelper 判定（B26.8）
+
+- `Piercing - Slinky`：视线向量 Z 轴符号反了（用 `-yaw-180` 推导导致射线落在身后镜像方向），改为直接套 MC `Entity#getLook` 公式（`lookY=-sin(pitch)`）。这是选实体错误的主因。
+- `MLGHelper - Augustus`：手持判断误用空桶 `Items.bucket`（放不出水，提示永远不触发），改为 `Items.water_bucket`；落差分类补上参考实现的 `-1` 偏移（站在方块顶面时从脚下起算），否则高度表整体差一格。
+- `StaffDetector - Hypixel`：`S3EPacketTeams` 的队名前缀/成员列表在 REMOVE 等动作里可能为 null，Netty 线程上 NPE 会静默中断；补 null/空集合判空，`Render3D` 补世界判空。
+- Java 8 隔离 classpath：`ok=8243 / other=0`；`check_jar` 641/0，十道门禁全通过。
 
 ## 2026-12-12 — 参数收紧：Hitbox 乘数上限（B26.7）
 

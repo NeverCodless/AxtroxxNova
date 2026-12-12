@@ -86,7 +86,8 @@ public final class MLGHelperAugustus extends Module {
             return null;
         }
         ItemStack held = aEg.thePlayer.getHeldItem();
-        if (held == null || (held.getItem() != Item.getItemById(30) && held.getItem() != Items.bucket)) {
+        // 参考实现判断的是蜘蛛网(30)与水桶；空桶放不出水，判成空桶会导致提示永远不出现
+        if (held == null || (held.getItem() != Item.getItemById(30) && held.getItem() != Items.water_bucket)) {
             return null;
         }
         MovingObjectPosition hit = aEg.thePlayer.rayTrace(256.0, 1.0F);
@@ -102,7 +103,8 @@ public final class MLGHelperAugustus extends Module {
         if (!(aEg.theWorld.getBlockState(target.up()).getBlock() instanceof BlockAir)) {
             return null;
         }
-        int height = origin.getY() - target.getY();
+        // 参考实现分类的是 (落差 - 1)：站在方块顶面时落差从脚下算起
+        int height = origin.getY() - target.getY() - 1;
         if (height <= this.minDistance.wo().intValue()) {
             return null;
         }
