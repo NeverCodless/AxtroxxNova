@@ -50,7 +50,8 @@ public final class SpeedometerAugustus extends Module {
         double dz = z - this.lastZ;
         double step = Math.sqrt(dx * dx + dz * dz);
         if (this.vertical.wo()) {
-            step = Math.abs(aEg.thePlayer.motionY * 20.0);
+            // motionY 已是"每 tick"速度；这里不能再乘 20，否则下面统一换算时会放大 20 倍
+            step = Math.abs(aEg.thePlayer.motionY);
         }
         // 传送/瞬移造成的异常位移直接归零，避免刷出巨大数值
         this.bps = step > 10.0 ? 0.0 : step * 20.0;
