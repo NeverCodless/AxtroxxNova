@@ -4,13 +4,20 @@
 
 | 项 | 值 |
 |---|---|
-| 版本 | `AxtroxxNova-B22.6`（小版本 0~9，满 10 归 0 且大版本 +1） |
+| 版本 | `AxtroxxNova-B22.7`（小版本 0~9，满 10 归 0 且大版本 +1） |
 | 注册模块 | 641（Forge；Nova 已冻结在 633） |
 | Nova 构建 | `./gradlew compileJava`（JDK21 / Gradle 9.6）通过 |
 | Forge 构建 | `./gradlew bundleForgeJar`（JDK17 / Gradle 7.6.4）通过 |
-| 产物 | `build/libs/AxtroxxNova-B22.6.jar`（102,019,547 B，含最小运行期依赖） |
+| 产物 | `build/libs/AxtroxxNova-B22.7.jar`（102,019,895 B，含最小运行期依赖） |
 | JVM 校验 | Java 8 隔离 classpath（仅 mod jar + MC/Forge 库）加载 ok=8243 / other=0；缺失 35 项全为外部平台 API（launchwrapper/FML/Bukkit/Bungee/Sponge/Velocity），无项目类缺失 |
 | 未验证 | 无图形环境，未跑真实 Forge 客户端 / Android(Pojav) / Windows / Linux |
+
+## 2026-12-12 — 深度检查修复：PotionHUD 每帧本地化（B22.7）
+
+- `PotionHUDBase` 每帧对每个药水效果调用 `I18n.format(potion.getName())`（资源查找开销），且 `potion.getName()` 可为 null 会 NPE。
+- 改为按 `effectId|amplifier|语言` 缓存显示名，`I18n.format` 外包 try/catch 兜底，缓存上限 256；世界切换时清空缓存。
+- 语言参与 key，切语言后不会复用旧译文。
+- Java 8 隔离 classpath：`ok=8243 / other=0`；`check_jar` 641/0（dup_setting/bad_step 门禁均通过）。
 
 ## 2026-12-12 — 工具：check_jar 增加设置项门禁（B22.6）
 

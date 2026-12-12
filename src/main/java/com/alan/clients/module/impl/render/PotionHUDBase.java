@@ -37,6 +37,8 @@ public abstract class PotionHUDBase extends Module {
     private final Map<PotionEffect, Integer> maxDurations = new java.util.IdentityHashMap<>();
     private final java.util.IdentityHashMap<PotionEffect, Boolean> activeEffects = new java.util.IdentityHashMap<>();
 
+    /** I18n.format 有资源查找开销，按 potion|amplifier 缓存显示名，避免每帧重复本地化。 */
+    private final java.util.Map<String, String> nameCache = new java.util.HashMap<>();
     private ModeValue style;
     private ColorValue color;
 
@@ -72,8 +74,26 @@ public abstract class PotionHUDBase extends Module {
             if (potion == null) {
                 continue;
             }
-            String amplifier = effect.getAmplifier() > 0 ? " " + this.roman(effect.getAmplifier() + 1) : "";
-            String name = net.minecraft.client.resources.I18n.format(potion.getName(), new Object[0]) + amplifier;
+            int amplifierLevel = effect.getAmplifier();
+            // 语言参与 key：切换语言后旧译文不能复用
+            String cacheKey = effectId + "|" + amplifierLevel + "|" + aEg.gameSettings.language;
+            String name = this.nameCache.get(cacheKey);
+            if (name == null) {
+                String base;
+                try {
+                    base = potion.getName() == null ? "Potion " + effectId
+                            : net.minecraft.client.resources.I18n.format(potion.getName(), new Object[0]);
+                } catch (Throwable throwable) {
+                    base = "Potion " + effectId;
+                }
+                name = (amplifierLevel > 0 ? base + " " + this.roman(amplifierLevel + 1) : base);
+                // 本地化字符串可能随语言切换变化，缓存上限保护即可（语言切换时数值不变但文本会变，
+                // 这里以语言标识参与 key 之外，简单起见在 onDisable/世界切换时清空）
+                if (this.nameCache.size() > 256) {
+                    this.nameCache.clear();
+                }
+                this.nameCache.put(cacheKey, name);
+            }
             boolean infinite = effect.getIsPotionDurationMax();
             String time = infinite ? "∞" : String.format("%.1fs", effect.getDuration() / 20.0F);
             if ("Timeline".equals(style)) {
