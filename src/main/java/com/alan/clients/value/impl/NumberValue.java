@@ -52,6 +52,16 @@ public class NumberValue extends Value<Number> {
         super.n(this.clamp(value));
     }
 
+    @Override
+    public void setValueAsObject(Object valueAsObject) {
+        // 配置加载/脚本/后端同步都走这里，会绕过 n() 的 clamp；越界值必须同样夹住
+        if (valueAsObject instanceof Number) {
+            super.setValueAsObject(this.clamp((Number) valueAsObject));
+            return;
+        }
+        super.setValueAsObject(valueAsObject);
+    }
+
     /**
      * 把任意外部来源（配置文件、脚本）的数值夹到 [min, max]。
      * GUI 拖动本来就会夹，但配置加载是直接写值，手改文件或旧版本配置可能越界，

@@ -108,6 +108,16 @@ public class BoundsNumberValue extends Value<Number> {
         super.n(this.clamp(value));
     }
 
+    @Override
+    public void setValueAsObject(Object valueAsObject) {
+        // 与 NumberValue 同理：配置/脚本路径绕过 n()，越界值必须在这里夹住
+        if (valueAsObject instanceof Number) {
+            super.setValueAsObject(this.clamp((Number) valueAsObject));
+            return;
+        }
+        super.setValueAsObject(valueAsObject);
+    }
+
     /** 夹到声明范围，供配置加载等外部来源使用（GUI 拖动本来就会夹）。 */
     public Number clamp(Number value) {
         // 构造期 Value 构造器会回调 n(default)，那时 aQQ/aQR 尚未赋值，必须容忍 null 边界

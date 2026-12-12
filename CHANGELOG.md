@@ -4,13 +4,19 @@
 
 | 项 | 值 |
 |---|---|
-| 版本 | `AxtroxxNova-B27.5`（小版本 0~9，满 10 归 0 且大版本 +1） |
+| 版本 | `AxtroxxNova-B27.6`（小版本 0~9，满 10 归 0 且大版本 +1） |
 | 注册模块 | 641（Forge；Nova 已冻结在 633） |
 | Nova 构建 | `./gradlew compileJava`（JDK21 / Gradle 9.6）通过 |
 | Forge 构建 | `./gradlew bundleForgeJar`（JDK17 / Gradle 7.6.4）通过 |
 | 产物 | `build/libs/AxtroxxNova-B25.3.jar`（102,035,729 B，含最小运行期依赖） |
 | JVM 校验 | Java 8 隔离 classpath（仅 mod jar + MC/Forge 库）加载 ok=8243 / other=0；缺失 35 项全为外部平台 API（launchwrapper/FML/Bukkit/Bungee/Sponge/Velocity），无项目类缺失 |
 | 未验证 | 无图形环境，未跑真实 Forge 客户端 / Android(Pojav) / Windows / Linux |
+
+## 2026-12-13 — 修复：配置/脚本写入的数值绕过范围夹取（B27.6）
+
+- `NumberValue` / `BoundsNumberValue` 的 `setValueAsObject` 直接走 `Value` 基类实现，**绕过了 `n()` 里的 `clamp`**。配置加载、脚本 API、后端同步全部走这条路径，手改配置文件或旧版配置写进越界数值（如速度 999、旋转 1e9）会直接进运行时。
+- 两个类都补 `setValueAsObject` override：数值先 `clamp` 再写入，非数值保持原行为。
+- Java 8 隔离 classpath：`ok=8243 / other=0`；`check_jar` 641/0，十道门禁全通过。
 
 ## 2026-12-13 — 修复：关闭模块后 blink 扣包不释放（B27.5）
 
