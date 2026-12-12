@@ -111,8 +111,11 @@ public class GrimSpeed extends Mode<Speed> {
 
     @Override
     public void onDisable() {
-        aEg.gameSettings.keyBindSneak.setPressed(false);
-        aEg.gameSettings.keyBindJump.setPressed(false);
+        // 关闭时按物理输入还原潜行/跳跃，强置 false 会让仍按着键的玩家失去输入
+        if (aEg.gameSettings != null) {
+            aEg.gameSettings.keyBindSneak.setPressed(net.minecraft.client.settings.GameSettings.isKeyDown(aEg.gameSettings.keyBindSneak));
+            aEg.gameSettings.keyBindJump.setPressed(net.minecraft.client.settings.GameSettings.isKeyDown(aEg.gameSettings.keyBindJump));
+        }
         this.airTicks = 0;
         this.groundSpoof = 0;
     }

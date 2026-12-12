@@ -437,6 +437,10 @@ public class WatchdogTower extends Mode<Scaffold> {
         if (aEg.thePlayer != null && aEg.gameSettings.keyBindJump.isKeyDown()) {
             MoveUtil.strafe(0.23);
         }
+        // 塔式放置会强制按下跳跃键，切模式/关闭时按物理输入还原
+        if (aEg.gameSettings != null && aEg.gameSettings.keyBindJump != null) {
+            aEg.gameSettings.keyBindJump.setPressed(net.minecraft.client.settings.GameSettings.isKeyDown(aEg.gameSettings.keyBindJump));
+        }
     }
 
     public void updateRotation() {

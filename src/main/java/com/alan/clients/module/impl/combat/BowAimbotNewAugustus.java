@@ -178,5 +178,9 @@ MovementFix fix = axtroxx$switch0;
     @Override
     public void onDisable() {
         this.target = null;
+        // autoShoot 会强制松开右键，关闭时按物理输入还原
+        if (aEg.gameSettings != null && aEg.gameSettings.cgI != null) {
+            aEg.gameSettings.cgI.setPressed(net.minecraft.client.settings.GameSettings.isKeyDown(aEg.gameSettings.cgI));
+        }
     }
 }

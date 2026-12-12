@@ -368,6 +368,10 @@ public class WatchdogFlight extends Mode<Flight> {
         if (aEg.thePlayer != null) {
             aEg.thePlayer.crd = false;
         }
+        // 更新里会强制松开跳跃键，关闭时按物理输入还原
+        if (aEg.gameSettings != null && aEg.gameSettings.keyBindJump != null) {
+            aEg.gameSettings.keyBindJump.setPressed(net.minecraft.client.settings.GameSettings.isKeyDown(aEg.gameSettings.keyBindJump));
+        }
     }
 
     private int getFireballSlot() {
