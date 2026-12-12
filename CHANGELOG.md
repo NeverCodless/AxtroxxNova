@@ -4,13 +4,19 @@
 
 | 项 | 值 |
 |---|---|
-| 版本 | `AxtroxxNova-B28.3`（小版本 0~9，满 10 归 0 且大版本 +1） |
+| 版本 | `AxtroxxNova-B28.4`（小版本 0~9，满 10 归 0 且大版本 +1） |
 | 注册模块 | 641（Forge；Nova 已冻结在 633） |
 | Nova 构建 | `./gradlew compileJava`（JDK21 / Gradle 9.6）通过 |
 | Forge 构建 | `./gradlew bundleForgeJar`（JDK17 / Gradle 7.6.4）通过 |
 | 产物 | `build/libs/AxtroxxNova-B25.3.jar`（102,035,729 B，含最小运行期依赖） |
 | JVM 校验 | Java 8 隔离 classpath（仅 mod jar + MC/Forge 库）加载 ok=8243 / other=0；缺失 35 项全为外部平台 API（launchwrapper/FML/Bukkit/Bungee/Sponge/Velocity），无项目类缺失 |
 | 未验证 | 无图形环境，未跑真实 Forge 客户端 / Android(Pojav) / Windows / Linux |
+
+## 2026-12-13 — 修复：WatchdogPredictionVelocity 静态标志残留（B28.4）
+
+- `WatchdogPredictionVelocity.onDisable` 只补发了扣住的包，没有复位静态 `dj`/`releasing`。这两个标志被 `LegitReach`（BackTrack）和 `LagBreak` 读取；关闭模块后它们会永久保持 true，导致 BackTrack/LagBreak 从此不再触发。
+- `onDisable` 补 `dj = false; releasing = false;`。
+- Java 8 隔离 classpath：`ok=8243 / other=0`；`check_jar` 641/0，十道门禁全通过。
 
 ## 2026-12-13 — 修复：GrimReduceVelocity 没有 onDisable（B28.3）
 

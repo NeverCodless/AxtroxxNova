@@ -209,5 +209,9 @@ public class WatchdogPredictionVelocity extends Mode<Velocity> {
         while (!this.heldPackets.isEmpty()) {
             PacketUtil.receive(this.heldPackets.poll());
         }
+        // dj/releasing 是静态标志，被 LegitReach/LagBreak 读取；关闭后必须复位，
+        // 否则其它模块会永久认为"速度包还在被扣"，BackTrack/LagBreak 不再生效
+        dj = false;
+        releasing = false;
     }
 }
