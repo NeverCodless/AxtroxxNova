@@ -133,9 +133,38 @@ def main() -> None:
                 if write_pat.search(body):
                     netty_writes.append(f)
 
+    # 设置项重名：同模块内两个 Value 同名会让配置互相覆盖
+    dup_setting = []
+    setting_pat = re.compile(r'new\s+(?:BooleanValue|NumberValue|BoundsNumberValue|ModeValue|ColorValue|StringValue|DragValue|KeybindValue)\(\s*"([^"]+)"')
+    for dirpath, _, filenames in os.walk(IMPL):
+        for f in filenames:
+            if not f.endswith(".java"):
+                continue
+            text = open(os.path.join(dirpath, f), encoding="utf-8", errors="ignore").read()
+            seen = {}
+            for m in setting_pat.finditer(text):
+                seen[m.group(1)] = seen.get(m.group(1), 0) + 1
+            for name, n in seen.items():
+                if n > 1:
+                    dup_setting.append(f"{f}: {name} x{n}")
+
+    # NumberValue 步长 <=0（GUI 无法拖动）或 min>max
+    bad_step = []
+    nv_pat = re.compile(r'new NumberValue\(\s*"([^"]+)"\s*,\s*this\s*,\s*(-?[\d.]+)[dDfF]?\s*,\s*(-?[\d.]+)[dDfF]?\s*,\s*(-?[\d.]+)[dDfF]?\s*,\s*(-?[\d.]+)[dDfF]?')
+    for dirpath, _, filenames in os.walk(IMPL):
+        for f in filenames:
+            if not f.endswith(".java"):
+                continue
+            text = open(os.path.join(dirpath, f), encoding="utf-8", errors="ignore").read()
+            for m in nv_pat.finditer(text):
+                lo, hi, step = float(m.group(3)), float(m.group(4)), float(m.group(5))
+                if step <= 0 or lo > hi:
+                    bad_step.append(f"{f}: {m.group(1)} min={lo} max={hi} step={step}")
+
     print(f"registered={len(registered)} missing_in_jar={len(missing)} impl_classes_in_jar={impl_count} "
           f"aliases={len(aliases)} duplicate_aliases={len(dup)} bad_bounds={len(num_bad)} bad_mode_default={len(mode_bad)} "
-          f"missing_module_info={len(missing_info)} netty_player_writes={len(netty_writes)}")
+          f"missing_module_info={len(missing_info)} netty_player_writes={len(netty_writes)} "
+          f"dup_setting={len(dup_setting)} bad_step={len(bad_step)}")
     if missing:
         print("MISSING: " + ", ".join(missing[:30]))
     for d in dup[:10]:
@@ -148,7 +177,11 @@ def main() -> None:
         print("MISSING_MODULE_INFO: " + b)
     for w in netty_writes[:10]:
         print("NETTY_PLAYER_WRITE: " + w)
-    if missing or dup or num_bad or mode_bad or missing_info or netty_writes:
+    for d in dup_setting[:10]:
+        print("DUP_SETTING: " + d)
+    for b in bad_step[:10]:
+        print("BAD_STEP: " + b)
+    if missing or dup or num_bad or mode_bad or missing_info or netty_writes or dup_setting or bad_step:
         raise SystemExit(1)
 
 

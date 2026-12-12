@@ -4,13 +4,22 @@
 
 | 项 | 值 |
 |---|---|
-| 版本 | `AxtroxxNova-B22.5`（小版本 0~9，满 10 归 0 且大版本 +1） |
+| 版本 | `AxtroxxNova-B22.6`（小版本 0~9，满 10 归 0 且大版本 +1） |
 | 注册模块 | 641（Forge；Nova 已冻结在 633） |
 | Nova 构建 | `./gradlew compileJava`（JDK21 / Gradle 9.6）通过 |
 | Forge 构建 | `./gradlew bundleForgeJar`（JDK17 / Gradle 7.6.4）通过 |
-| 产物 | `build/libs/AxtroxxNova-B22.5.jar`（102,019,547 B，含最小运行期依赖） |
+| 产物 | `build/libs/AxtroxxNova-B22.6.jar`（102,019,547 B，含最小运行期依赖） |
 | JVM 校验 | Java 8 隔离 classpath（仅 mod jar + MC/Forge 库）加载 ok=8243 / other=0；缺失 35 项全为外部平台 API（launchwrapper/FML/Bukkit/Bungee/Sponge/Velocity），无项目类缺失 |
 | 未验证 | 无图形环境，未跑真实 Forge 客户端 / Android(Pojav) / Windows / Linux |
+
+## 2026-12-12 — 工具：check_jar 增加设置项门禁（B22.6）
+
+- `scripts/check_jar.py` 新增两项静态校验并接入 CI：
+  - `dup_setting`：同一模块内两个设置项同名（配置键冲突会互相覆盖）；
+  - `bad_step`：`NumberValue` 步长 ≤ 0（GUI 拖不动）或 min > max。
+- 已做反向验证：故意写入重名 + step=0 + min>max 的样例，门禁正确报错并以 exit=1 退出；真实代码库当前 0 命中。
+- 本轮排除两个误报：JDK 8 的 `java.awt.Color.hashCode()` 实测等于 `getRGB()`（14 处“hashCode 当颜色”不成立，不改）；枚举 `==`/`Boolean == false` 自动拆箱安全。
+- 代码无功能变更（仅脚本），产物 102,019,547 B；Java 8 隔离 classpath `ok=8243 / other=0`。
 
 ## 2026-12-12 — 深度检查修复：Glint 渲染三处错误（B22.5）
 
