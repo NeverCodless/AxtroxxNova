@@ -12,6 +12,12 @@
 | JVM 校验 | 全部 class 加载 ok=5617，VERIFY_ERR=0；LINK_ERR=35 均为外部平台 API（launchwrapper/Nashorn/Bukkit/Bungee/Sponge），无 `com.alan` 链接错误 |
 | 未验证 | 无图形环境，未跑真实 Forge 客户端 / Android(Pojav) / Windows / Linux |
 
+## 2026-12-12 — 首次 GitHub Release（B20.1）
+
+- Release `B20.1` 已发布：https://github.com/NeverCodless/AxtroxxNova/releases/tag/B20.1 ，资产为 `AxtroxxNova-B20.1.jar`（86,485,293 B）与 `CHANGELOG.md`。
+- `scripts/release.py` 修复 SSH remote 解析（`git@github.com:owner/name.git` 之前被剥掉域名导致无法定位仓库）。
+- 发布环境注意：本机 Python 3.15 自带 CA 链缺失，调用 API 需 `SSL_CERT_FILE=/etc/ssl/cert.pem`；`github.com` 网页登录在当前网络下超时，Release 走 `api.github.com` + PAT 正常。
+
 ## 2026-12-12 — 版本命名与发布节奏调整
 
 - 版本格式从 `B20.0-forge.1` 迁移为 `AxtroxxNova-B<大版本>.<小版本>`：当前 `B20.1`。

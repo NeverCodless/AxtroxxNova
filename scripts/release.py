@@ -33,10 +33,12 @@ def repo_slug() -> str:
     if os.environ.get("REPO"):
         return os.environ["REPO"]
     url = git("remote", "get-url", "origin")
+    if url.startswith("git@") and ":" in url:
+        # git@github.com:owner/name.git -> https://github.com/owner/name
+        host, path = url.split(":", 1)
+        url = host.split("@", 1)[1] + "/" + path
     if url.endswith(".git"):
         url = url[:-4]
-    if url.startswith("git@"):
-        url = url.split(":", 1)[1]
     if "github.com/" in url:
         return url.split("github.com/", 1)[1]
     raise SystemExit(f"无法从 origin 解析仓库: {url}")
