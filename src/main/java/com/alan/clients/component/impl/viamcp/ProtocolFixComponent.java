@@ -64,6 +64,10 @@ public final class ProtocolFixComponent extends Component {
     public final Listener<PacketEncodeEvent> onPacketEncode = var0 -> {};
     @EventLink
     public final Listener<TickEvent> onTick = var1 -> {
+        // TickEvent 在主菜单也会派发（thePlayer 为空），下方直接读 ticksExisted 会 NPE
+        if (aEg.thePlayer == null || aEg.theWorld == null) {
+            return;
+        }
         this.is = 0;
         String s = VantageNetwork.aKB().bX();
         s.equals("zaikoyano");
