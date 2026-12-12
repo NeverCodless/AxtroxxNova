@@ -147,6 +147,26 @@ def main() -> None:
             if m.group(1) not in lang_keys:
                 missing_category.append(m.group(1))
 
+    # 死设置：声明后从未被读取（.wo()/.wA()/wv() 或 this.x），排除 ModeValue 容器与带 supplier 的
+    dead_settings = []
+    decl_pat = re.compile(r'private\s+final\s+(BooleanValue|NumberValue|BoundsNumberValue|ColorValue|StringValue|KeybindValue|DragValue)\s+(\w+)\s*=')
+    for dirpath, _, filenames in os.walk(IMPL):
+        for f in filenames:
+            if not f.endswith(".java"):
+                continue
+            text = open(os.path.join(dirpath, f), encoding="utf-8", errors="ignore").read()
+            for m in decl_pat.finditer(text):
+                name = m.group(2)
+                if re.search(r'\b' + re.escape(name) + r'\s*\.\s*(wo|wA|wv)\s*\(', text):
+                    continue
+                if len(re.findall(r'\b' + re.escape(name) + r'\b', text)) > 1:
+                    continue
+                # 声明行带 supplier/子模式构造（new XxxMode(...)）或 () -> 的是容器，不是死设置
+                line = text[m.start():text.find(';', m.start()) + 1]
+                if 'new ' in line or '() ->' in line or '->' in line:
+                    continue
+                dead_settings.append(f"{f}: {name}")
+
     # 注册类必须带 @ModuleInfo，否则 UI/序列化会出错
     missing_info = []
     for cls in registered:
@@ -239,7 +259,7 @@ def main() -> None:
           f"aliases={len(aliases)} duplicate_aliases={len(dup)} bad_bounds={len(num_bad)} bad_mode_default={len(mode_bad)} "
           f"missing_module_info={len(missing_info)} netty_player_writes={len(netty_writes)} "
           f"dup_setting={len(dup_setting)} bad_step={len(bad_step)} dup_first_alias={len(dup_first)} "
-          f"missing_desc_key={len(missing_desc)} locale_gaps={len(missing_locale)} "
+          f"missing_desc_key={len(missing_desc)} locale_gaps={len(missing_locale)} dead_settings={len(dead_settings)} "
           f"missing_category={len(missing_category)}")
     if missing:
         print("MISSING: " + ", ".join(missing[:30]))
@@ -265,7 +285,9 @@ def main() -> None:
         print("LOCALE_GAP: " + d)
     for d in missing_category[:10]:
         print("MISSING_CATEGORY_KEY: " + d)
-    if missing or dup or num_bad or mode_bad or missing_info or netty_writes or dup_setting or bad_step or dup_first or missing_desc or missing_locale or missing_category:
+    for d in dead_settings[:10]:
+        print("DEAD_SETTING: " + d)
+    if missing or dup or num_bad or mode_bad or missing_info or netty_writes or dup_setting or bad_step or dup_first or missing_desc or missing_locale or missing_category or dead_settings:
         raise SystemExit(1)
 
 
