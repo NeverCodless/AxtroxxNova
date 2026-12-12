@@ -4,13 +4,20 @@
 
 | 项 | 值 |
 |---|---|
-| 版本 | `AxtroxxNova-B29.3`（小版本 0~9，满 10 归 0 且大版本 +1） |
+| 版本 | `AxtroxxNova-B29.4`（小版本 0~9，满 10 归 0 且大版本 +1） |
 | 注册模块 | 641（Forge；Nova 已冻结在 633） |
 | Nova 构建 | `./gradlew compileJava`（JDK21 / Gradle 9.6）通过 |
 | Forge 构建 | `./gradlew bundleForgeJar`（JDK17 / Gradle 7.6.4）通过 |
 | 产物 | `build/libs/AxtroxxNova-B25.3.jar`（102,035,729 B，含最小运行期依赖） |
 | JVM 校验 | Java 8 隔离 classpath（仅 mod jar + MC/Forge 库）加载 ok=8243 / other=0；缺失 35 项全为外部平台 API（launchwrapper/FML/Bukkit/Bungee/Sponge/Velocity），无项目类缺失 |
 | 未验证 | 无图形环境，未跑真实 Forge 客户端 / Android(Pojav) / Windows / Linux |
+
+## 2026-12-13 — 修复：会话统计 HUD 缺 i18n 键（B29.4）
+
+- `ModernSessionStats` 通过 `Localization.ce(...)` 取 `session`/`Information`/`h `/`m `/`s `/`You have gotten `/`You have won ` 这 7 个键，但所有语言包都没有——中文界面会直接显示英文原文，混排很明显。
+- 7 个键补齐到全部 8 个语言包（zh/fr/es/tk/sv/pl/ru + en），中文为「会话统计/信息/小时/分/秒/你已获得/你已获胜」。
+- 顺带用脚本校验了全部 `@ModuleInfo` 描述键与 `Localization.ce` 键，除这 7 个外无缺失。
+- Java 8 隔离 classpath：`ok=8243 / other=0`；`check_jar` 641/0，十道门禁全通过。
 
 ## 2026-12-13 — 修复：Scaffold 疾跑模式名死比较（B29.3）
 
