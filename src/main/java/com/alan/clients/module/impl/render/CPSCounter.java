@@ -22,6 +22,8 @@ import java.awt.Color;
 
 @ModuleInfo(aliases = "module.render.cpscounter.name", description = "module.render.cpscounter.description", category = Category.RENDER)
 public final class CPSCounter extends Module {
+    private final com.alan.clients.util.font.Font titleFont = FontManager.MAIN.a(20, FontWeight.BOLD);
+    private final com.alan.clients.util.font.Font valueFont = FontManager.MAIN.a(20, FontWeight.REGULAR);
     private final BooleanValue showTitle = new BooleanValue("Title", this, false);
     private final DragValue position = new DragValue("Position", this, new Vector2d(200.0, 200.0));
     private final Vector2f scale = new Vector2f(22.0F, 22.0F);
@@ -36,8 +38,8 @@ public final class CPSCounter extends Module {
         Vector2d vector2d = this.position.apP;
         String s = this.showTitle.wo() ? "CPS " : "";
         String s1 = this.cps + "";
-        float f = FontManager.MAIN.a(20, FontWeight.BOLD).getStringWidth(s);
-        this.scale.x = f + FontManager.MAIN.a(20, FontWeight.REGULAR).getStringWidth(s1);
+        float f = this.titleFont.getStringWidth(s);
+        this.scale.x = f + this.valueFont.getStringWidth(s1);
         this.b(ShaderQueueType.REGULAR, 1).c(() -> {
             double d2 = vector2d.x;
             double d3 = vector2d.y;
@@ -48,9 +50,9 @@ public final class CPSCounter extends Module {
             RenderUtil.roundedRectangle(d2, d3, d4, d5, d6, Themes.rK());
             this.position.n(new Vector2d(this.scale.x + 6.0F, this.scale.y - 1.0F));
             double d0 = vector2d.x + 3.0;
-            double d1 = vector2d.y + this.scale.y / 2.0F - FontManager.MAIN.a(20, FontWeight.REGULAR).height() / 4.0F;
-            FontManager.MAIN.a(20, FontWeight.BOLD).b(s, d0, d1, this.rz().rA().getRGB());
-            FontManager.MAIN.a(20, FontWeight.REGULAR).b(s1, d0 + f, d1, Color.WHITE.getRGB());
+            double d1 = vector2d.y + this.scale.y / 2.0F - this.valueFont.height() / 4.0F;
+            this.titleFont.b(s, d0, d1, this.rz().rA().getRGB());
+            this.valueFont.b(s1, d0 + f, d1, Color.WHITE.getRGB());
         });
         this.b(ShaderQueueType.BLUR).c(() -> RenderUtil.roundedRectangle(vector2d.x, vector2d.y, this.scale.x + 6.0F, this.scale.y - 1.0F, this.rz().getRound(), Color.BLACK));
         this.b(ShaderQueueType.BLOOM)
