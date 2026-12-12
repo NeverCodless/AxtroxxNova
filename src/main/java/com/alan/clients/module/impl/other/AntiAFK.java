@@ -46,4 +46,21 @@ public final class AntiAFK extends Module {
 
     public AntiAFK() {
     }
+
+    @Override
+    public void onDisable() {
+        // 模块会 setPressed(true) 模拟按键，关闭时必须释放，否则角色会一直自动走/跳
+        this.lastInput = 0;
+        if (aEg.gameSettings == null) {
+            return;
+        }
+        for (net.minecraft.client.settings.KeyBinding key : new net.minecraft.client.settings.KeyBinding[]{
+                aEg.gameSettings.keyBindForward, aEg.gameSettings.keyBindBack,
+                aEg.gameSettings.keyBindLeft, aEg.gameSettings.keyBindRight,
+                aEg.gameSettings.keyBindJump}) {
+            if (key != null && !GameSettings.isKeyDown(key)) {
+                key.setPressed(false);
+            }
+        }
+    }
 }
