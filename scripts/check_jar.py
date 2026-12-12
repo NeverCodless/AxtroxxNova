@@ -408,6 +408,36 @@ def main() -> None:
             if modseg not in cls and cls not in modseg:
                 desc_mismatch.append(f"{f}: {dm.group(1)}")
 
+    # 门禁 15：渲染监听器里的 GL 矩阵/属性栈必须配平（push 数 == pop 数），否则 UI 整体错位
+    gl_unbalanced = []
+    gl_listener = re.compile(r'Listener<(?:Render2DEvent|Render3DEvent)>')
+    for dirpath, _, filenames in os.walk(IMPL):
+        for f in filenames:
+            if not f.endswith(".java"):
+                continue
+            text = open(os.path.join(dirpath, f), encoding="utf-8", errors="ignore").read()
+            if "Render2DEvent" not in text and "Render3DEvent" not in text:
+                continue
+            for m in gl_listener.finditer(text):
+                pos = text.find("{", m.end())
+                if pos < 0:
+                    continue
+                depth = 0
+                j = pos
+                while j < len(text):
+                    if text[j] == "{":
+                        depth += 1
+                    elif text[j] == "}":
+                        depth -= 1
+                        if depth == 0:
+                            break
+                    j += 1
+                body = text[pos:j + 1]
+                pushes = body.count("pushMatrix()") + body.count("pushAttrib()")
+                pops = body.count("popMatrix()") + body.count("popAttrib()")
+                if pushes != pops:
+                    gl_unbalanced.append(f"{f}: push={pushes} pop={pops}")
+
     print(f"registered={len(registered)} missing_in_jar={len(missing)} impl_classes_in_jar={impl_count} "
           f"aliases={len(aliases)} duplicate_aliases={len(dup)} bad_bounds={len(num_bad)} bad_mode_default={len(mode_bad)} "
           f"missing_module_info={len(missing_info)} netty_player_writes={len(netty_writes)} "
@@ -415,7 +445,7 @@ def main() -> None:
           f"missing_desc_key={len(missing_desc)} locale_gaps={len(missing_locale)} dead_settings={len(dead_settings)} bad_category={len(bad_category)} hud_no_hidegui={len(hud_no_hidegui)} "
           f"missing_category={len(missing_category)} mode_no_tostring={len(mode_no_tostring)} "
           f"enable_player_deref={len(enable_deref)} static_visibility={len(static_vis)} "
-          f"desc_mismatch={len(desc_mismatch)}")
+          f"desc_mismatch={len(desc_mismatch)} gl_unbalanced={len(gl_unbalanced)}")
     if missing:
         print("MISSING: " + ", ".join(missing[:30]))
     for d in dup[:10]:
