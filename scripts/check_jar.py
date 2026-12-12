@@ -438,6 +438,38 @@ def main() -> None:
                 if pushes != pops:
                     gl_unbalanced.append(f"{f}: push={pushes} pop={pops}")
 
+    # 门禁 16：渲染监听器里 disable 的 GL 状态必须有对应 enable 或 pushAttrib 保护，否则污染原版渲染
+    gl_state_leak = []
+    for dirpath, _, filenames in os.walk(IMPL):
+        for f in filenames:
+            if not f.endswith(".java"):
+                continue
+            text = open(os.path.join(dirpath, f), encoding="utf-8", errors="ignore").read()
+            if "Render2DEvent" not in text and "Render3DEvent" not in text:
+                continue
+            for m in gl_listener.finditer(text):
+                pos = text.find("{", m.end())
+                if pos < 0:
+                    continue
+                depth = 0
+                j = pos
+                while j < len(text):
+                    if text[j] == "{":
+                        depth += 1
+                    elif text[j] == "}":
+                        depth -= 1
+                        if depth == 0:
+                            break
+                    j += 1
+                body = text[pos:j + 1]
+                if "pushAttrib" in body:
+                    continue
+                dis = set(re.findall(r'GlStateManager\.(disable\w+)\(\)', body))
+                en = set(re.findall(r'GlStateManager\.(enable\w+)\(\)', body))
+                missing = [x for x in dis if "enable" + x[len("disable"):] not in en]
+                if missing:
+                    gl_state_leak.append(f"{f}: {missing}")
+
     print(f"registered={len(registered)} missing_in_jar={len(missing)} impl_classes_in_jar={impl_count} "
           f"aliases={len(aliases)} duplicate_aliases={len(dup)} bad_bounds={len(num_bad)} bad_mode_default={len(mode_bad)} "
           f"missing_module_info={len(missing_info)} netty_player_writes={len(netty_writes)} "
@@ -445,7 +477,8 @@ def main() -> None:
           f"missing_desc_key={len(missing_desc)} locale_gaps={len(missing_locale)} dead_settings={len(dead_settings)} bad_category={len(bad_category)} hud_no_hidegui={len(hud_no_hidegui)} "
           f"missing_category={len(missing_category)} mode_no_tostring={len(mode_no_tostring)} "
           f"enable_player_deref={len(enable_deref)} static_visibility={len(static_vis)} "
-          f"desc_mismatch={len(desc_mismatch)} gl_unbalanced={len(gl_unbalanced)}")
+          f"desc_mismatch={len(desc_mismatch)} gl_unbalanced={len(gl_unbalanced)} "
+          f"gl_state_leak={len(gl_state_leak)}")
     if missing:
         print("MISSING: " + ", ".join(missing[:30]))
     for d in dup[:10]:

@@ -4,13 +4,20 @@
 
 | 项 | 值 |
 |---|---|
-| 版本 | `AxtroxxNova-B31.5`（小版本 0~9，满 10 归 0 且大版本 +1） |
+| 版本 | `AxtroxxNova-B31.6`（小版本 0~9，满 10 归 0 且大版本 +1） |
 | 注册模块 | 641（Forge；Nova 已冻结在 633） |
 | Nova 构建 | `./gradlew compileJava`（JDK21 / Gradle 9.6）通过 |
 | Forge 构建 | `./gradlew bundleForgeJar`（JDK17 / Gradle 7.6.4）通过 |
 | 产物 | `build/libs/AxtroxxNova-B25.3.jar`（102,035,729 B，含最小运行期依赖） |
 | JVM 校验 | Java 8 隔离 classpath（仅 mod jar + MC/Forge 库）加载 ok=8243 / other=0；缺失 35 项全为外部平台 API（launchwrapper/FML/Bukkit/Bungee/Sponge/Velocity），无项目类缺失 |
 | 未验证 | 无图形环境，未跑真实 Forge 客户端 / Android(Pojav) / Windows / Linux |
+
+## 2026-12-13 — 门禁扩展：GL 状态泄漏（B31.6）
+
+- 新增第十六道门禁 `gl_state_leak`：渲染监听器里 `GlStateManager.disableX()` 必须有对应 `enableX()`（或整段有 `pushAttrib/popAttrib` 保护），否则关掉的光照/剔除/深度会一直保持到下一帧的原版渲染，表现为整个世界变暗、方块穿透或 UI 发黑。
+- 负向测试通过：给 `BarrierESP` 加一个不还原的 `disableCull()` 后 `gl_state_leak=1`，恢复后归零。
+- 顺带核对了 Mode 子类生命周期、`SimpleDateFormat` 使用线程、`dzE` 累加上限、`capabilities` 还原配对，均无问题。
+- 当前十六道门禁全 0；Java 8 隔离 classpath：`ok=8243 / other=0`。
 
 ## 2026-12-13 — 优化：两处每 tick 的 Random 分配（B31.5）
 
