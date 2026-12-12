@@ -4,13 +4,19 @@
 
 | 项 | 值 |
 |---|---|
-| 版本 | `AxtroxxNova-B31.4`（小版本 0~9，满 10 归 0 且大版本 +1） |
+| 版本 | `AxtroxxNova-B31.5`（小版本 0~9，满 10 归 0 且大版本 +1） |
 | 注册模块 | 641（Forge；Nova 已冻结在 633） |
 | Nova 构建 | `./gradlew compileJava`（JDK21 / Gradle 9.6）通过 |
 | Forge 构建 | `./gradlew bundleForgeJar`（JDK17 / Gradle 7.6.4）通过 |
 | 产物 | `build/libs/AxtroxxNova-B25.3.jar`（102,035,729 B，含最小运行期依赖） |
 | JVM 校验 | Java 8 隔离 classpath（仅 mod jar + MC/Forge 库）加载 ok=8243 / other=0；缺失 35 项全为外部平台 API（launchwrapper/FML/Bukkit/Bungee/Sponge/Velocity），无项目类缺失 |
 | 未验证 | 无图形环境，未跑真实 Forge 客户端 / Android(Pojav) / Windows / Linux |
+
+## 2026-12-13 — 优化：两处每 tick 的 Random 分配（B31.5）
+
+- `BloxdFlight` 每 tick `new Random()` 只为取两个随机浮点，`WatchdogJumpSprint` 同样（且结果被丢弃）。改成 `ThreadLocalRandom`，消除每 tick 一次对象分配；顺带删掉不再使用的 `java.util.Random` 导入。
+- 顺带核对了渲染监听器的 GL 状态复位（`disableTexture2D`/`disableLighting`/`disableDepth` 等均有对应 enable 或 `pushAttrib/popAttrib` 保护），以及 `FontManager.a()` 的重复调用（内部有 Map 缓存，只是哈希查找）。
+- Java 8 隔离 classpath：`ok=8243 / other=0`；`check_jar` 641/0，十五道门禁全通过。
 
 ## 2026-12-13 — 门禁扩展：GL 栈配平（B31.4）
 

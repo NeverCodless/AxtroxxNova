@@ -23,9 +23,9 @@ public class BloxdFlight extends Mode<Flight> {
     @EventLink
     private final Listener<PreMotionEvent> onPreMotion = var1x -> {
         if (!BadPacketsComponent.bad(true, true, true, true, true) && !this.e(Scaffold.class).isEnabled()) {
-            Random random = new Random();
-            float f = random.nextFloat();
-            float f1 = random.nextFloat();
+            // 每 tick 都 new Random() 只为取两次随机数；ThreadLocalRandom 无分配且并发安全
+            float f = java.util.concurrent.ThreadLocalRandom.current().nextFloat();
+            float f1 = java.util.concurrent.ThreadLocalRandom.current().nextFloat();
             PacketUtil.send(
                 new C08PacketPlayerBlockPlacement(
                     new BlockPos(aEg.thePlayer.posX, aEg.thePlayer.posY, aEg.thePlayer.posZ),

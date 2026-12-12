@@ -103,9 +103,9 @@ public class WatchdogJumpSprint extends Mode<Scaffold> {
                 && blockChanged
                 && MoveUtil.isMoving()
                 && !(aEg.thePlayer.getHeldItem().getItem() instanceof ItemSword)) {
-                Random random = new Random();
-                random.nextFloat();
-                random.nextFloat();
+                // 结果被丢弃（参考实现的"预热"痕迹），但每 tick new Random() 仍是无谓分配
+                java.util.concurrent.ThreadLocalRandom.current().nextFloat();
+                java.util.concurrent.ThreadLocalRandom.current().nextFloat();
                 blockChanged = false;
             }
 
