@@ -202,4 +202,12 @@ public class WatchdogPredictionVelocity extends Mode<Velocity> {
     public WatchdogPredictionVelocity(String var1, Velocity velocity) {
         super(var1, velocity);
     }
+
+    @Override
+    public void onDisable() {
+        // 模块会 setCancelled 扣留 S12/S32 等包；关闭必须补发，否则服务端永久少收（位置/交易不同步）
+        while (!this.heldPackets.isEmpty()) {
+            PacketUtil.receive(this.heldPackets.poll());
+        }
+    }
 }

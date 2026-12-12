@@ -206,6 +206,10 @@ public class WatchdogFireBallLongJump extends Mode<LongJump> {
 
     @Override
     public void onDisable() {
+        // 扣留的包必须先补发再清空，否则关闭模块后服务端永久少收这些包（位置/交易不同步）
+        for (Packet<?> held : this.heldPackets) {
+            PacketUtil.receive(held);
+        }
         this.heldPackets.clear();
         replaying = false;
         active = false;
