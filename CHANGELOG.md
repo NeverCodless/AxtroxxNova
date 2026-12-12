@@ -4,13 +4,19 @@
 
 | 项 | 值 |
 |---|---|
-| 版本 | `AxtroxxNova-B27.1`（小版本 0~9，满 10 归 0 且大版本 +1） |
+| 版本 | `AxtroxxNova-B27.2`（小版本 0~9，满 10 归 0 且大版本 +1） |
 | 注册模块 | 641（Forge；Nova 已冻结在 633） |
 | Nova 构建 | `./gradlew compileJava`（JDK21 / Gradle 9.6）通过 |
 | Forge 构建 | `./gradlew bundleForgeJar`（JDK17 / Gradle 7.6.4）通过 |
 | 产物 | `build/libs/AxtroxxNova-B25.3.jar`（102,035,729 B，含最小运行期依赖） |
 | JVM 校验 | Java 8 隔离 classpath（仅 mod jar + MC/Forge 库）加载 ok=8243 / other=0；缺失 35 项全为外部平台 API（launchwrapper/FML/Bukkit/Bungee/Sponge/Velocity），无项目类缺失 |
 | 未验证 | 无图形环境，未跑真实 Forge 客户端 / Android(Pojav) / Windows / Linux |
+
+## 2026-12-13 — 修复：受击红屏每帧分配（B27.2）
+
+- `DamageTint - Raven`：受击期间每帧都 `new Color(255,0,0,alpha)`，alpha 在 `hurtTime` 递减期间每帧都会变。改为只在 alpha 变化时重建，关闭时重置缓存，和 `LowHpTint` 的处理保持一致。
+- 顺带复核了 6 个 HUD（`PlayTime`/`Memory`/`Clock`/`HungerDisplay`/`Speedometer`/`BreakIndicator`/`CompassHUD`）的格式化缓存、`Hitbox` 等模块的选目标路径，未发现新的每帧分配或越界。
+- Java 8 隔离 classpath：`ok=8243 / other=0`；`check_jar` 641/0，十道门禁全通过。
 
 ## 2026-12-13 — 修复：其余射线模块的视线向量（B27.1）
 

@@ -21,6 +21,10 @@ public final class DamageTintRaven extends Module {
 
     private final NumberValue strength = new NumberValue("Strength", this, 80.0, 10.0, 255.0, 5.0);
 
+    // 受击期间每帧都会重算 alpha；只在 alpha 变化时重建 Color，避免每帧分配
+    private int lastAlpha = -1;
+    private Color tint = new Color(255, 0, 0, 0);
+
     @EventLink
     public final Listener<Render2DEvent> onRender2D = event -> {
         if (aEg.thePlayer == null || aEg.currentScreen != null
@@ -34,8 +38,16 @@ public final class DamageTintRaven extends Module {
         float progress = hurtTime / (float) Math.max(1, aEg.thePlayer.maxHurtTime);
         int alpha = (int) (this.strength.wo().doubleValue() * progress);
         alpha = Math.max(0, Math.min(255, alpha));
+        if (alpha != this.lastAlpha) {
+            this.lastAlpha = alpha;
+            this.tint = new Color(255, 0, 0, alpha);
+        }
         ScaledResolution resolution = event.getScaledResolution();
-        RenderUtil.d(0.0, 0.0, resolution.getScaledWidth(), resolution.getScaledHeight(),
-                new Color(255, 0, 0, alpha));
+        RenderUtil.d(0.0, 0.0, resolution.getScaledWidth(), resolution.getScaledHeight(), this.tint);
     };
+
+    @Override
+    public void onDisable() {
+        this.lastAlpha = -1;
+    }
 }
