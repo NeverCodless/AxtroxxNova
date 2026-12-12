@@ -31,6 +31,10 @@ extends Mode<NameTags> {
     private final BooleanValue shortenedTags = new BooleanValue("Shortened Tags", (Mode<?>)this, (Boolean)false);
     @EventLink
     public final Listener<Render2DEvent> onRender2D = render2DEvent -> {
+        // 父模块 NameTags 没有自己的 Render2D 绘制，F1 隐藏必须由各模式自行判断
+        if (aEg.gameSettings == null || aEg.gameSettings.hideGUI) {
+            return;
+        }
         FontRenderer agd2 = VanillaNameTags.aEg.fontRendererObj;
         GlStateManager.pushMatrix();
         List<EntityLivingBase> list = TargetComponent.renderCached((Boolean)((NameTags)this.getParent()).player.wo(), (Boolean)((NameTags)this.getParent()).invisibles.wo(), (Boolean)((NameTags)this.getParent()).animals.wo(), (Boolean)((NameTags)this.getParent()).mobs.wo(), (Boolean)((NameTags)this.getParent()).playerTeammates.wo(), true);

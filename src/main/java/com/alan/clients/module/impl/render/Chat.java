@@ -253,6 +253,11 @@ extends Module {
             this.textBox.key(c2, n2);
         };
         this.onRender2D = render2DEvent -> {
+            // F1（hideGUI）时原版会隐藏聊天；只有正在输入时仍需渲染输入框
+            boolean typing = Chat.aEg.currentScreen instanceof c;
+            if (Chat.aEg.gameSettings != null && Chat.aEg.gameSettings.hideGUI && !typing) {
+                return;
+            }
             this.renderChat();
             this.renderInputBox();
         };
