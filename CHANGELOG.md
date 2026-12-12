@@ -4,13 +4,29 @@
 
 | 项 | 值 |
 |---|---|
-| 版本 | `AxtroxxNova-B27.9`（小版本 0~9，满 10 归 0 且大版本 +1） |
+| 版本 | `AxtroxxNova-B28.0`（小版本 0~9，满 10 归 0 且大版本 +1） |
 | 注册模块 | 641（Forge；Nova 已冻结在 633） |
 | Nova 构建 | `./gradlew compileJava`（JDK21 / Gradle 9.6）通过 |
 | Forge 构建 | `./gradlew bundleForgeJar`（JDK17 / Gradle 7.6.4）通过 |
 | 产物 | `build/libs/AxtroxxNova-B25.3.jar`（102,035,729 B，含最小运行期依赖） |
 | JVM 校验 | Java 8 隔离 classpath（仅 mod jar + MC/Forge 库）加载 ok=8243 / other=0；缺失 35 项全为外部平台 API（launchwrapper/FML/Bukkit/Bungee/Sponge/Velocity），无项目类缺失 |
 | 未验证 | 无图形环境，未跑真实 Forge 客户端 / Android(Pojav) / Windows / Linux |
+
+## 2026-12-13 — 汇总 B27.1–B27.9 + 渲染空判（B28.0，大版本）
+
+本轮大版本汇总 B27.1–B27.9 的全部修复：
+
+- 射线视线向量 Z 轴镜像修正（`Hitbox`/`Reach`/`Hitboxes`/`ReachCombat` + 两个 Velocity 的 FOV 判定）（B27.1）。
+- `DamageTint` 每帧分配改为按 alpha 变化缓存（B27.2）。
+- **F1 隐藏失效**：数组列表/会话统计误判 F3 的 `bJf`，改为 `hideGUI`；补 12 处漏判的 2D 绘制（B27.3）。
+- `AutoClicker` 残留 `leftClickCounter=-1` 与抖动偏移复位（B27.4）。
+- 14 个模块关闭时补 `BlinkComponent.dispatch()`，不再让位置包卡到 99.9s 超时（B27.5）。
+- `NumberValue`/`BoundsNumberValue` 的 `setValueAsObject` 补 clamp，配置/脚本越界值不再进运行时（B27.6）。
+- **鼠标触发失效**：`Hitbox`/`ClickAssist` 按 LWJGL 的 100+ 编码判键，与事件实际传的原始键号不符（B27.7）。
+- `AttackEvent` 目标可被上游置空，`TeleportAura`/`LegitWTap` 补空判（B27.8）。
+- `BooleanValue` 切换子模式时 `onEnable`/`onDisable` 各执行两遍，改为只走 `unregister()`/`a()`（B27.9）。
+- 本轮（B28.0）：`Ambience`/`OreESP`/`Flight` 的 3D 渲染补世界/玩家空判，避免进服瞬间 NPE。
+- Java 8 隔离 classpath：`ok=8243 / other=0`；`check_jar` 641/0，十道门禁全通过。
 
 ## 2026-12-13 — 修复：BooleanValue 开关子模式时生命周期执行两遍（B27.9）
 

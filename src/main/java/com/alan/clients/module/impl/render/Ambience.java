@@ -28,10 +28,18 @@ public final class Ambience extends Module {
         "Snow Color", this, Color.WHITE, () -> !this.weather.wo().getName().equals("Heavy Snow") && !this.weather.wo().getName().equals("Light Snow")
     );
     @EventLink
-    public final Listener<Render3DEvent> onRender3D = var1 -> aEg.theWorld
-        .setWorldTime(this.time.wo().intValue() + System.currentTimeMillis() * this.speed.wo().intValue());
+    public final Listener<Render3DEvent> onRender3D = var1 -> {
+        // Render3D 在世界加载完成前也会派发，theWorld 为空时直接跳过
+        if (aEg.theWorld == null) {
+            return;
+        }
+        aEg.theWorld.setWorldTime(this.time.wo().intValue() + System.currentTimeMillis() * this.speed.wo().intValue());
+    };
     @EventLink
     public final Listener<PreMotionEvent> onPreMotionEvent = var1 -> {
+        if (aEg.thePlayer == null || aEg.theWorld == null) {
+            return;
+        }
         if (aEg.thePlayer.ticksExisted % 20 == 0) {
             {
                 String s = this.weather.wo().getName();

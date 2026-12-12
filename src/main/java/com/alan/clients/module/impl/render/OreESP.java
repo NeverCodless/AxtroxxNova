@@ -89,6 +89,9 @@ public final class OreESP extends Module {
     };
     @EventLink
     public final Listener<Render3DEvent> onRender3D = var1 -> {
+        if (aEg.theWorld == null || aEg.thePlayer == null) {
+            return;
+        }
         if (this.eSP.wo() || this.tracers.wo()) {
             for (BlockPos blockpos : orePositions) {
                 Block block = aEg.theWorld.getBlockState(blockpos).getBlock();

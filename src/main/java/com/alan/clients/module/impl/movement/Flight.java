@@ -107,6 +107,9 @@ public class Flight extends Module {
     };
     @EventLink
     public final Listener<Render3DEvent> onRender3D = var1 -> {
+        if (aEg.theWorld == null || aEg.thePlayer == null) {
+            return;
+        }
         if (this.dragon.wo()) {
             if (this.entityDragon == null) {
                 this.entityDragon = new EntityDragon(aEg.theWorld);
