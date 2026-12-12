@@ -32,7 +32,19 @@ extends Module {
     public DragValue position;
     public BooleanValue showTitle = new BooleanValue("Title", (Module)this, (Boolean)false);
     public String speed = "";
+    /** 首次采样前 lastPosition 没有意义；标记后跳过第一 tick，避免把"从原点到玩家"的距离当成速度 */
+    private boolean primed;
 
+
+    @EventLink
+    public final com.alan.clients.newevent.Listener<com.alan.clients.newevent.impl.other.WorldChangeEvent> onWorldChange =
+            event -> this.primed = false;
+
+    @Override
+    public void onEnable() {
+        // 重新启用时坐标基线已过期（可能换过世界），先跳过一 tick 重新采样
+        this.primed = false;
+    }
 
     static {
     }
@@ -42,8 +54,15 @@ extends Module {
         this.scale = new Vector2f(22.0f, 22.0f);
         this.lastPosition = new Vector3d(0.0, 0.0, 0.0);
         this.onPostStrafe = postStrafeEvent -> {
-            this.speed = String.valueOf(MathUtil.round(new Vector3d(BPSCounter.aEg.thePlayer.posX, 0.0, BPSCounter.aEg.thePlayer.posZ).g(this.lastPosition) * 20.0 * (double)BPSCounter.aEg.timer.dzD, 2));
-            this.lastPosition = new Vector3d(BPSCounter.aEg.thePlayer.posX, 0.0, BPSCounter.aEg.thePlayer.posZ);
+            if (BPSCounter.aEg.thePlayer == null) {
+                return;
+            }
+            Vector3d current = new Vector3d(BPSCounter.aEg.thePlayer.posX, 0.0, BPSCounter.aEg.thePlayer.posZ);
+            if (this.primed) {
+                this.speed = String.valueOf(MathUtil.round(current.g(this.lastPosition) * 20.0 * (double)BPSCounter.aEg.timer.dzD, 2));
+            }
+            this.lastPosition = current;
+            this.primed = true;
         };
         this.onRender2D = render2DEvent -> {
             Vector2d vector2d = this.position.apP;
