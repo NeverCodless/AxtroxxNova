@@ -4,13 +4,20 @@
 
 | 项 | 值 |
 |---|---|
-| 版本 | `AxtroxxNova-B31.2`（小版本 0~9，满 10 归 0 且大版本 +1） |
+| 版本 | `AxtroxxNova-B31.3`（小版本 0~9，满 10 归 0 且大版本 +1） |
 | 注册模块 | 641（Forge；Nova 已冻结在 633） |
 | Nova 构建 | `./gradlew compileJava`（JDK21 / Gradle 9.6）通过 |
 | Forge 构建 | `./gradlew bundleForgeJar`（JDK17 / Gradle 7.6.4）通过 |
 | 产物 | `build/libs/AxtroxxNova-B25.3.jar`（102,035,729 B，含最小运行期依赖） |
 | JVM 校验 | Java 8 隔离 classpath（仅 mod jar + MC/Forge 库）加载 ok=8243 / other=0；缺失 35 项全为外部平台 API（launchwrapper/FML/Bukkit/Bungee/Sponge/Velocity），无项目类缺失 |
 | 未验证 | 无图形环境，未跑真实 Forge 客户端 / Android(Pojav) / Windows / Linux |
+
+## 2026-12-13 — 修复：VPN Status 在 onEnable 里递归 toggle（B31.3）
+
+- `VPN Status - RavenB4` 的 `onEnable` 打印报错后调用 `this.toggle()`：在启用流程内部再走一次完整的 `setEnabled`，语义绕且依赖"外层还会继续走完 superEnable"这一隐含行为。
+- 改为直接 `setEnabled(false)`，并把提示写清楚原因（上游依赖服务端状态接口，客户端拿不到 VPN 检测数据）。
+- 顺带核对了其余在 `onEnable` 里自关闭的模块（`ClickAssist`/`Panic`/`QuickTurn`/`Tower`/`Limbo` 等）：都是条件式 `setEnabled(false)`，用于"条件不满足就不开"，属正确用法。
+- Java 8 隔离 classpath：`ok=8243 / other=0`；`check_jar` 641/0，十四道门禁全通过。
 
 ## 2026-12-13 — 修复：配置保存遇到空值时整份失败（B31.2）
 

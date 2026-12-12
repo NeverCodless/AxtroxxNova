@@ -14,7 +14,9 @@ public final class VpnStatusRavenB4 extends Module {
 
     @Override
     public void onEnable() {
-        ChatUtil.d("There was an error, try relaunching.");
-        this.toggle();
+        // 上游依赖服务端状态接口，客户端侧拿不到 VPN 检测数据；说明原因后立即关闭。
+        // 不用 toggle()：在 onEnable 里再进 setEnabled 会走一遍完整的启用/回滚流程，且语义更绕。
+        ChatUtil.d("VPN Status needs the server-side status API and is unavailable in the client.");
+        this.setEnabled(false);
     }
 }
