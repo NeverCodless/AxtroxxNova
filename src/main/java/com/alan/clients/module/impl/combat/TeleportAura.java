@@ -191,7 +191,11 @@ public final class TeleportAura extends Module {
         AttackEvent attackevent = new AttackEvent(living);
         Client.a.e().d(attackevent);
         if (!attackevent.isCancelled()) {
+            // 监听器可以改 living（例如把目标换成别人或置空），这里必须重新判空
             EntityLivingBase entitylivingbase = attackevent.getLiving();
+            if (entitylivingbase == null || entitylivingbase.isDead) {
+                return;
+            }
             this.path = MainPathFinder.a(
                 new Vec3(aEg.thePlayer.posX, aEg.thePlayer.posY, aEg.thePlayer.posZ),
                 new Vec3(entitylivingbase.posX, entitylivingbase.posY, entitylivingbase.posZ),

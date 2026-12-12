@@ -12,6 +12,10 @@ public class LegitWTap extends Mode<WTap> {
     private boolean wTap;
     @EventLink
     public final Listener<AttackEvent> onAttack = var1x -> {
+        // 监听器链上游可能把 living 换成 null（其它模块取消/改写攻击），这里不能直接解引用
+        if (var1x.getLiving() == null) {
+            return;
+        }
         this.wTap = Math.random() * 100.0 < this.getParent().chance.wo().doubleValue() && var1x.getLiving().hurtTime >= 6;
         if (this.wTap && !this.unsprint) {
             if (aEg.thePlayer.isSprinting() || aEg.gameSettings.cgG.isKeyDown()) {
