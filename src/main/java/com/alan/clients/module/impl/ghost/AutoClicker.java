@@ -33,12 +33,30 @@ public class AutoClicker extends Module {
     };
     @EventLink
     public final Listener<Render3DEvent> onRender3D = var1 -> {
+        // leftClickCounter=-1 会跳过原版的"按住左键延迟破坏"，属于持久字段，关闭时必须复位
         aEg.leftClickCounter = -1;
         if (!this.stopWatch.T(100L) && this.jitter.wo() && aEg.gameSettings.cgK.isKeyDown()) {
             EntityRenderer.bIp = (float)((Math.random() - 0.5) * 400.0 / Minecraft.getDebugFPS() * this.directionX);
             EntityRenderer.bIq = (float)((Math.random() - 0.5) * 400.0 / Minecraft.getDebugFPS() * this.directionY);
         }
     };
+
+    @Override
+    public void onEnable() {
+        // 重置原版左键计数，避免上一次残留导致第一下挖掘无效
+        if (aEg != null) {
+            aEg.leftClickCounter = 0;
+        }
+    }
+
+    @Override
+    public void onDisable() {
+        if (aEg != null) {
+            aEg.leftClickCounter = 0;
+        }
+        EntityRenderer.bIp = 0.0F;
+        EntityRenderer.bIq = 0.0F;
+    }
 
     public AutoClicker() {
     }

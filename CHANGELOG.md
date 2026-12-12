@@ -4,13 +4,20 @@
 
 | 项 | 值 |
 |---|---|
-| 版本 | `AxtroxxNova-B27.3`（小版本 0~9，满 10 归 0 且大版本 +1） |
+| 版本 | `AxtroxxNova-B27.4`（小版本 0~9，满 10 归 0 且大版本 +1） |
 | 注册模块 | 641（Forge；Nova 已冻结在 633） |
 | Nova 构建 | `./gradlew compileJava`（JDK21 / Gradle 9.6）通过 |
 | Forge 构建 | `./gradlew bundleForgeJar`（JDK17 / Gradle 7.6.4）通过 |
 | 产物 | `build/libs/AxtroxxNova-B25.3.jar`（102,035,729 B，含最小运行期依赖） |
 | JVM 校验 | Java 8 隔离 classpath（仅 mod jar + MC/Forge 库）加载 ok=8243 / other=0；缺失 35 项全为外部平台 API（launchwrapper/FML/Bukkit/Bungee/Sponge/Velocity），无项目类缺失 |
 | 未验证 | 无图形环境，未跑真实 Forge 客户端 / Android(Pojav) / Windows / Linux |
+
+## 2026-12-13 — 修复：AutoClicker 残留左键计数与抖动偏移（B27.4）
+
+- `AutoClicker` 在 `Render3DEvent` 里每帧把 `leftClickCounter` 写成 `-1`，这是持久字段；关闭模块后原版"按住左键的破坏延迟"仍被跳过，第一下挖掘行为异常。补 `onEnable`/`onDisable` 归零。
+- 同一模块的 `jitter` 会写 `EntityRenderer.bIp/bIq`（屏幕抖动偏移），关闭时没清，画面会残留偏移；`onDisable` 一并归零。
+- 复核了其它写 `leftClickCounter` 的模块（`NoClickDelay`/`NoHitDelayBase`/`DelayRemoverRavenB4`/`KnockbackDisplaceSlinky`/`AutoClickerSlinky`）：它们写的是 `0`（等价于原版每 tick 的自然重置），关闭后不会留下异常状态，无需改动。
+- Java 8 隔离 classpath：`ok=8243 / other=0`；`check_jar` 641/0，十道门禁全通过。
 
 ## 2026-12-13 — 修复：F1 隐藏对 HUD 不生效（B27.3）
 
