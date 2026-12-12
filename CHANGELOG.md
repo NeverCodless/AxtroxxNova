@@ -4,13 +4,21 @@
 
 | 项 | 值 |
 |---|---|
-| 版本 | `AxtroxxNova-B30.5`（小版本 0~9，满 10 归 0 且大版本 +1） |
+| 版本 | `AxtroxxNova-B30.6`（小版本 0~9，满 10 归 0 且大版本 +1） |
 | 注册模块 | 641（Forge；Nova 已冻结在 633） |
 | Nova 构建 | `./gradlew compileJava`（JDK21 / Gradle 9.6）通过 |
 | Forge 构建 | `./gradlew bundleForgeJar`（JDK17 / Gradle 7.6.4）通过 |
 | 产物 | `build/libs/AxtroxxNova-B25.3.jar`（102,035,729 B，含最小运行期依赖） |
 | JVM 校验 | Java 8 隔离 classpath（仅 mod jar + MC/Forge 库）加载 ok=8243 / other=0；缺失 35 项全为外部平台 API（launchwrapper/FML/Bukkit/Bungee/Sponge/Velocity），无项目类缺失 |
 | 未验证 | 无图形环境，未跑真实 Forge 客户端 / Android(Pojav) / Windows / Linux |
+
+## 2026-12-13 — 修复：两个模块描述文案错配（B30.6）
+
+- `Tick Base` 的 `description` 指向 `module.combat.legitreach.description`（**Back Track 的描述**），而 `module.combat.tickbase.description` 根本不存在——GUI 里会显示别人的说明。
+- `Aim Back Track` 的描述键拼成 `module.ghost.aimbacktract.description`（多一个 t），命中的是遗留错键。
+- 两处代码引用改正，并补齐 8 个语言包的正确文案（中文：`与服务器对齐移动 tick…` / `可以攻击实体过去的位置`）。
+- 顺带用脚本核对了全部 641 个模块的 name/description 键与类名语义，其余 4 处差异（`bwutils`/`antifsuffocate`/`projectionesp`/`eagle`）是历史命名，键均存在且文案正确，不改。
+- Java 8 隔离 classpath：`ok=8243 / other=0`；`check_jar` 641/0，十三道门禁全通过。
 
 ## 2026-12-13 — 修复：组件层跨线程静态标志（B30.5）
 

@@ -28,7 +28,7 @@ import net.minecraft.network.Packet;
 import net.minecraft.network.play.client.C03PacketPlayer;
 import org.lwjgl.opengl.GL11;
 
-@ModuleInfo(aliases = "module.combat.tickbase.name", description = "module.combat.legitreach.description", category = Category.COMBAT)
+@ModuleInfo(aliases = "module.combat.tickbase.name", description = "module.combat.tickbase.description", category = Category.COMBAT)
 public final class TickBase extends Module {
     private ModeValue mode = new ModeValue("Mode", this).add(new SubMode("Post")).setDefault("Post");
     private volatile Vector3d trackedPosition = new Vector3d(0.0, 0.0, 0.0);

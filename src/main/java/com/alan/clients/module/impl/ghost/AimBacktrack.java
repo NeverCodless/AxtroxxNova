@@ -20,7 +20,7 @@ import net.minecraft.network.play.client.m;
 import net.minecraft.util.MovingObjectPosition.MovingObjectType;
 import net.minecraft.util.MovingObjectPosition;
 
-@ModuleInfo(aliases = "module.ghost.aimbacktrack.name", description = "module.ghost.aimbacktract.description", category = Category.GHOST)
+@ModuleInfo(aliases = "module.ghost.aimbacktrack.name", description = "module.ghost.aimbacktrack.description", category = Category.GHOST)
 public class AimBacktrack extends Module {
     private final NumberValue backtrack = new NumberValue("Rotation Backtrack Amount", this, 1, 1, 20, 1);
     private EvictingList<Vector2f> previousRotations = new EvictingList<>(1);
