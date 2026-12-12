@@ -29,12 +29,22 @@ public class ModeValue extends ListValue<Mode<?>> {
     }
 
     public void update(Mode<?> mode) {
+        if (mode == null) {
+            return;
+        }
+        Mode<?> previous = this.wo();
         if (this.wq() == null || this.wq() instanceof Module && !((Module)this.wq()).isEnabled()) {
             this.n(mode);
         } else {
-            this.wo().unregister();
+            // 旧模式 onDisable → 切到新模式 → 新模式 onEnable；previous 为空时跳过解绑
+            if (previous != null) {
+                previous.unregister();
+            }
             this.n(mode);
-            this.wo().a();
+            Mode<?> current = this.wo();
+            if (current != null) {
+                current.a();
+            }
         }
     }
 

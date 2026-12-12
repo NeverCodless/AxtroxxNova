@@ -4,13 +4,19 @@
 
 | 项 | 值 |
 |---|---|
-| 版本 | `AxtroxxNova-B25.0`（小版本 0~9，满 10 归 0 且大版本 +1） |
+| 版本 | `AxtroxxNova-B25.1`（小版本 0~9，满 10 归 0 且大版本 +1） |
 | 注册模块 | 641（Forge；Nova 已冻结在 633） |
 | Nova 构建 | `./gradlew compileJava`（JDK21 / Gradle 9.6）通过 |
 | Forge 构建 | `./gradlew bundleForgeJar`（JDK17 / Gradle 7.6.4）通过 |
-| 产物 | `build/libs/AxtroxxNova-B25.0.jar`（102,035,598 B，含最小运行期依赖） |
+| 产物 | `build/libs/AxtroxxNova-B25.1.jar`（102,035,673 B，含最小运行期依赖） |
 | JVM 校验 | Java 8 隔离 classpath（仅 mod jar + MC/Forge 库）加载 ok=8243 / other=0；缺失 35 项全为外部平台 API（launchwrapper/FML/Bukkit/Bungee/Sponge/Velocity），无项目类缺失 |
 | 未验证 | 无图形环境，未跑真实 Forge 客户端 / Android(Pojav) / Windows / Linux |
+
+## 2026-12-12 — 健壮性：ModeValue.update 空判（B25.1）
+
+- 核实子模式切换生命周期：`ModeValue.update()` 会 `旧模式.unregister()`（触发 onDisable）→ 切 → `新模式.a()`（触发 onEnable），配对正确。
+- 但原实现未判空：传入 null 模式、`wo()` 旧模式为 null、切换后新模式为 null 都会 NPE；补三处判空。
+- Java 8 隔离 classpath：`ok=8243 / other=0`；`check_jar` 641/0，八道门禁全通过。
 
 ## 2026-12-12 — B25.0 大版本轮（汇总 B24.1~B24.9）
 
