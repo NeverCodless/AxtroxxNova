@@ -4,13 +4,19 @@
 
 | 项 | 值 |
 |---|---|
-| 版本 | `AxtroxxNova-B31.6`（小版本 0~9，满 10 归 0 且大版本 +1） |
+| 版本 | `AxtroxxNova-B31.7`（小版本 0~9，满 10 归 0 且大版本 +1） |
 | 注册模块 | 641（Forge；Nova 已冻结在 633） |
 | Nova 构建 | `./gradlew compileJava`（JDK21 / Gradle 9.6）通过 |
 | Forge 构建 | `./gradlew bundleForgeJar`（JDK17 / Gradle 7.6.4）通过 |
 | 产物 | `build/libs/AxtroxxNova-B25.3.jar`（102,035,729 B，含最小运行期依赖） |
 | JVM 校验 | Java 8 隔离 classpath（仅 mod jar + MC/Forge 库）加载 ok=8243 / other=0；缺失 35 项全为外部平台 API（launchwrapper/FML/Bukkit/Bungee/Sponge/Velocity），无项目类缺失 |
 | 未验证 | 无图形环境，未跑真实 Forge 客户端 / Android(Pojav) / Windows / Linux |
+
+## 2026-12-13 — 优化：Chat 每帧背景色分配（B31.7）
+
+- `Chat` 的非主题背景色 `new Color(0,0,0,130)` 原来写在每帧渲染的 lambda 里，每帧新建一个对象；提为 `static final` 常量复用。
+- 顺带复核了：`getHeldItem()` 的 20 余处链式解引用（均在 `isUsingItem()` 语义内或已有前置空判）、`PacketSendEvent`/`PacketReceiveEvent` 监听器内的主动回包（均为独立请求，非转发自身，不会自递归）、`WorldChangeEvent` 里的 `thePlayer` 使用（仅清状态）、`dzE` 累计（每 tick 被消耗为 elapsedTicks，无需清零）。
+- Java 8 隔离 classpath：`ok=8243 / other=0`；`check_jar` 641/0，十六道门禁全通过。
 
 ## 2026-12-13 — 门禁扩展：GL 状态泄漏（B31.6）
 

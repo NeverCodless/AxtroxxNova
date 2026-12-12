@@ -66,6 +66,8 @@ import rip.vantage.network.core.VantageNetwork;
 public final class Chat
 extends Module {
     private static final float IMAGE_PADDING = 4.0f;
+    /** 聊天框非主题背景色固定不变，提取成常量避免每帧 new Color。 */
+    private static final Color CHAT_BG_FALLBACK = new Color(0, 0, 0, 130);
     private final NumberValue openHeight = new NumberValue("Open Height", this, (Number)130, (Number)0, (Number)200, (Number)1);
     private final NumberValue width = new NumberValue("Width", this, (Number)320, (Number)40, (Number)320, (Number)1);
     private final NumberValue maxClosedHeight = new NumberValue("Max Closed Height", this, (Number)130, (Number)0, (Number)500, (Number)1);
@@ -289,7 +291,7 @@ extends Module {
                 this.b(ShaderQueueType.BLOOM).c(() -> RenderUtil.roundedRectangle(this.dragValue.apP.x + 1.0, this.dragValue.apP.y + 1.0, this.dragValue.aHe.x - 2.0, this.dragValue.aHe.y - 2.0, d3, this.rz().rE()));
                 this.b(ShaderQueueType.BLUR).c(() -> RenderUtil.roundedRectangle(this.dragValue.apP.x, this.dragValue.apP.y, this.dragValue.aHe.x, this.dragValue.aHe.y, d3, Color.BLACK));
             } else {
-                this.b(ShaderQueueType.REGULAR, 1).c(() -> RenderUtil.d(this.dragValue.apP.x, this.dragValue.apP.y, this.dragValue.aHe.x, this.dragValue.aHe.y, new Color(0, 0, 0, 130)));
+                this.b(ShaderQueueType.REGULAR, 1).c(() -> RenderUtil.d(this.dragValue.apP.x, this.dragValue.apP.y, this.dragValue.aHe.x, this.dragValue.aHe.y, CHAT_BG_FALLBACK));
             }
         }
         this.b(ShaderQueueType.REGULAR, 1).c(() -> {
