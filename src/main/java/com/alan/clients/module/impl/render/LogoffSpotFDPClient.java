@@ -124,7 +124,8 @@ public final class LogoffSpotFDPClient extends Module {
 
     @EventLink
     public final Listener<Render2DEvent> onRender2D = event -> {
-        if (aEg.thePlayer == null || aEg.theWorld == null) {
+        if (aEg.thePlayer == null || aEg.theWorld == null
+                || aEg.gameSettings == null || aEg.gameSettings.hideGUI) {
             return;
         }
         for (Map.Entry<String, Spot> entry : this.spots.entrySet()) {

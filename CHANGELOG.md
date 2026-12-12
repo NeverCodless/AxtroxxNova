@@ -4,13 +4,20 @@
 
 | 项 | 值 |
 |---|---|
-| 版本 | `AxtroxxNova-B26.2`（小版本 0~9，满 10 归 0 且大版本 +1） |
+| 版本 | `AxtroxxNova-B26.3`（小版本 0~9，满 10 归 0 且大版本 +1） |
 | 注册模块 | 641（Forge；Nova 已冻结在 633） |
 | Nova 构建 | `./gradlew compileJava`（JDK21 / Gradle 9.6）通过 |
 | Forge 构建 | `./gradlew bundleForgeJar`（JDK17 / Gradle 7.6.4）通过 |
 | 产物 | `build/libs/AxtroxxNova-B25.3.jar`（102,035,729 B，含最小运行期依赖） |
 | JVM 校验 | Java 8 隔离 classpath（仅 mod jar + MC/Forge 库）加载 ok=8243 / other=0；缺失 35 项全为外部平台 API（launchwrapper/FML/Bukkit/Bungee/Sponge/Velocity），无项目类缺失 |
 | 未验证 | 无图形环境，未跑真实 Forge 客户端 / Android(Pojav) / Windows / Linux |
+
+## 2026-12-12 — 工具：check_jar 增加 hideGUI 门禁（B26.3）
+
+- 新增 `hud_no_hidegui`：已注册模块的 Render2D 若绘制文字/矩形却未检查 `hideGUI` 即报错；白名单 Debugger/Spotify/LegitReach（设计豁免）。
+- 顺带发现 `LogoffSpotFDPClient` 上一轮替换匹配到了错误位置（实际监听器未改），已用精确编辑补上 —— 再次验证「改完必须 git diff 确认」。
+- 至此 check_jar 共 10 道门禁；当前全部 0 命中。
+- Java 8 隔离 classpath：`ok=8243 / other=0`。
 
 ## 2026-12-12 — 深度检查修复：最后 3 个 HUD 补 hideGUI（B26.2）
 

@@ -186,6 +186,38 @@ def main() -> None:
                 elif m.group(1) not in valid_cats:
                     bad_category.append(f"{f}: Category.{m.group(1)} not in enum")
 
+    # 已注册模块的 Render2D 若绘制文字/矩形却未检查 hideGUI，按 F1 仍会显示
+    hud_no_hidegui = []
+    draw_pat = re.compile(r'(RenderUtil\.|fontRendererObj|FontManager\.|\.getStringWidth\()')
+    listener_re = re.compile(r'Listener<\s*Render2DEvent\s*>\s+\w+\s*=\s*\w+\s*->\s*\{')
+    for dirpath, _, filenames in os.walk(IMPL):
+        for f in filenames:
+            if not f.endswith(".java"):
+                continue
+            cls = f[:-5]
+            if cls not in registered:
+                continue
+            if cls in ("Debugger", "Spotify", "LegitReach"):
+                continue  # 调试/战斗提示类，按设计不受 F1 影响
+            text = open(os.path.join(dirpath, f), encoding="utf-8", errors="ignore").read()
+            for m in listener_re.finditer(text):
+                pos = m.end() - 1
+                depth = 0
+                j = pos
+                while j < len(text):
+                    if text[j] == "{":
+                        depth += 1
+                    elif text[j] == "}":
+                        depth -= 1
+                        if depth == 0:
+                            break
+                    j += 1
+                body = text[pos:j]
+                if "hideGUI" in body:
+                    continue
+                if draw_pat.search(body):
+                    hud_no_hidegui.append(cls)
+
     # 注册类必须带 @ModuleInfo，否则 UI/序列化会出错
     missing_info = []
     for cls in registered:
@@ -278,7 +310,7 @@ def main() -> None:
           f"aliases={len(aliases)} duplicate_aliases={len(dup)} bad_bounds={len(num_bad)} bad_mode_default={len(mode_bad)} "
           f"missing_module_info={len(missing_info)} netty_player_writes={len(netty_writes)} "
           f"dup_setting={len(dup_setting)} bad_step={len(bad_step)} dup_first_alias={len(dup_first)} "
-          f"missing_desc_key={len(missing_desc)} locale_gaps={len(missing_locale)} dead_settings={len(dead_settings)} bad_category={len(bad_category)} "
+          f"missing_desc_key={len(missing_desc)} locale_gaps={len(missing_locale)} dead_settings={len(dead_settings)} bad_category={len(bad_category)} hud_no_hidegui={len(hud_no_hidegui)} "
           f"missing_category={len(missing_category)}")
     if missing:
         print("MISSING: " + ", ".join(missing[:30]))
@@ -308,7 +340,9 @@ def main() -> None:
         print("DEAD_SETTING: " + d)
     for d in bad_category[:10]:
         print("BAD_CATEGORY: " + d)
-    if missing or dup or num_bad or mode_bad or missing_info or netty_writes or dup_setting or bad_step or dup_first or missing_desc or missing_locale or missing_category or dead_settings or bad_category:
+    for d in hud_no_hidegui[:15]:
+        print("HUD_NO_HIDEGUI: " + d)
+    if missing or dup or num_bad or mode_bad or missing_info or netty_writes or dup_setting or bad_step or dup_first or missing_desc or missing_locale or missing_category or dead_settings or bad_category or hud_no_hidegui:
         raise SystemExit(1)
 
 
