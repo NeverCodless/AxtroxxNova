@@ -4,13 +4,19 @@
 
 | 项 | 值 |
 |---|---|
-| 版本 | `AxtroxxNova-B30.3`（小版本 0~9，满 10 归 0 且大版本 +1） |
+| 版本 | `AxtroxxNova-B30.4`（小版本 0~9，满 10 归 0 且大版本 +1） |
 | 注册模块 | 641（Forge；Nova 已冻结在 633） |
 | Nova 构建 | `./gradlew compileJava`（JDK21 / Gradle 9.6）通过 |
 | Forge 构建 | `./gradlew bundleForgeJar`（JDK17 / Gradle 7.6.4）通过 |
 | 产物 | `build/libs/AxtroxxNova-B25.3.jar`（102,035,729 B，含最小运行期依赖） |
 | JVM 校验 | Java 8 隔离 classpath（仅 mod jar + MC/Forge 库）加载 ok=8243 / other=0；缺失 35 项全为外部平台 API（launchwrapper/FML/Bukkit/Bungee/Sponge/Velocity），无项目类缺失 |
 | 未验证 | 无图形环境，未跑真实 Forge 客户端 / Android(Pojav) / Windows / Linux |
+
+## 2026-12-13 — 门禁扩展：跨线程静态可见性（B30.4）
+
+- 新增第十三道门禁 `static_visibility`：`PacketReceiveEvent` 监听器（Netty 线程）里写入的 `static` 非 `final` 字段必须声明 `volatile`，否则主线程可能读不到最新值（B30.3 的根因类别）。
+- 负向测试通过：把 `Breaker.breakingBed` 改回非 volatile，`static_visibility=1`；恢复后归零。
+- 当前十三道门禁全 0；Java 8 隔离 classpath：`ok=8243 / other=0`。
 
 ## 2026-12-13 — 修复：跨线程静态标志缺少可见性（B30.3）
 
