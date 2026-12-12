@@ -161,7 +161,8 @@ public final class StrongholdFinderFDPClient extends Module {
 
     @EventLink
     public final Listener<Render2DEvent> onRender2D = event -> {
-        if (aEg.thePlayer == null || this.resultX == null || this.resultZ == null) {
+        if (aEg.thePlayer == null || this.resultX == null || this.resultZ == null
+                || aEg.gameSettings == null || aEg.gameSettings.hideGUI) {
             return;
         }
         Vector4d screen = ProjectionComponent.point(this.resultX, aEg.thePlayer.posY + 2.0, this.resultZ);

@@ -45,7 +45,8 @@ public final class LogoffSpotFDPClient extends Module {
 
     @EventLink
     public final Listener<PreUpdateEvent> onPreUpdate = event -> {
-        if (aEg.thePlayer == null || aEg.theWorld == null) {
+        if (aEg.thePlayer == null || aEg.theWorld == null
+                || aEg.gameSettings == null || aEg.gameSettings.hideGUI) {
             return;
         }
         double max = this.maxTrackDistance.wo().doubleValue();

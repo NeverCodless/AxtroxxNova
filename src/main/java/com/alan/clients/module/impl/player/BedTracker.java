@@ -323,7 +323,8 @@ public final class BedTracker extends Module {
 
     @EventLink
     public final Listener<Render2DEvent> onRender2D = event -> {
-        if (!this.hud.wo() || aEg.thePlayer == null || aEg.theWorld == null) {
+        if (!this.hud.wo() || aEg.thePlayer == null || aEg.theWorld == null
+                || aEg.gameSettings == null || aEg.gameSettings.hideGUI) {
             return;
         }
         boolean hasBed = this.bedPos != null;
