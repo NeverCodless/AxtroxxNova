@@ -45,4 +45,12 @@ public class SafeWalk extends Module {
 
     public SafeWalk() {
     }
+
+    @Override
+    public void onDisable() {
+        // crd 是持久字段，关闭后必须复位，否则会永久阻止自动下蹲/掉落
+        if (aEg.thePlayer != null) {
+            aEg.thePlayer.crd = false;
+        }
+    }
 }

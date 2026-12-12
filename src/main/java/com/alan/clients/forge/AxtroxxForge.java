@@ -7,7 +7,7 @@ import net.minecraftforge.fml.common.event.FMLInitializationEvent;
 @Mod(
         modid = "axtroxx",
         name = "Axtroxx Forge",
-        version = "B20.0-forge.1",
+        version = "B22.0",
         acceptedMinecraftVersions = "[1.8.9]"
 )
 public final class AxtroxxForge {

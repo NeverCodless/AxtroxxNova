@@ -38,6 +38,11 @@ public class MicrosoftLogin {
     static final Gson gson;
 
     private static void browse(String string) {
+        // 优先走系统默认浏览器（Windows/macOS/Linux/Android 均由 Desktop 分发）；
+        // headless 或 Desktop 不可用时再退回硬编码浏览器路径。
+        if (com.alan.clients.util.ClipboardUtil.openUrl(string)) {
+            return;
+        }
         for (String string2 : new String[]{"C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe " + string + " -incognito", "C:\\Program Files\\BraveSoftware\\Brave-Browser\\Application\\brave.exe " + string + " -incognito", "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe " + string + " -incognito", "open -na \"Google Chrome\" --args --incognito \"" + string + "\""}) {
             try {
                 Runtime.getRuntime().exec(string2);
@@ -49,7 +54,7 @@ public class MicrosoftLogin {
     }
 
     private static void copy(String string) {
-        Toolkit.getDefaultToolkit().getSystemClipboard().setContents(new StringSelection(string), null);
+        com.alan.clients.util.ClipboardUtil.set(string);
     }
 
     public static void getRefreshToken(Consumer<String> consumer) {

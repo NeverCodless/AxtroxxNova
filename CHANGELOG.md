@@ -4,13 +4,46 @@
 
 | 项 | 值 |
 |---|---|
-| 版本 | `AxtroxxNova-B21.1`（小版本 0~9，满 10 归 0 且大版本 +1） |
+| 版本 | `AxtroxxNova-B22.0`（小版本 0~9，满 10 归 0 且大版本 +1） |
 | 注册模块 | 641（Forge；Nova 已冻结在 633） |
 | Nova 构建 | `./gradlew compileJava`（JDK21 / Gradle 9.6）通过 |
 | Forge 构建 | `./gradlew bundleForgeJar`（JDK17 / Gradle 7.6.4）通过 |
-| 产物 | `build/libs/AxtroxxNova-B21.1.jar`（86,489,136 B） |
-| JVM 校验 | 全部 class 加载 ok=5617，VERIFY_ERR=0；LINK_ERR=35 均为外部平台 API（launchwrapper/Nashorn/Bukkit/Bungee/Sponge），无 `com.alan` 链接错误 |
+| 产物 | `build/libs/AxtroxxNova-B22.0.jar`（107,766,668 B，含运行期依赖） |
+| JVM 校验 | 全部 class 加载 ok=12185，VERIFY_ERR=0；LINK_ERR=41 均为外部平台 API（launchwrapper/Bukkit/Bungee/Sponge），无 `com.alan`/`rip.vantage` 链接错误 |
 | 未验证 | 无图形环境，未跑真实 Forge 客户端 / Android(Pojav) / Windows / Linux |
+
+## 2026-12-12 — 关键修复：Windows / Android 无法启动（B22.0 大版本）
+
+朋友反馈「Windows 和安卓用不了」。排查结论：**与平台无关，任何非开发机都会启动即崩**，根因是发布 jar 缺少运行期依赖 + 若干硬崩溃代码路径。
+
+### 1. 发布 jar 缺运行期依赖（决定性根因）
+- 开发机靠 `start.sh` 把 `libs/libraries.jar` 放进 classpath 才能跑；别人的 Forge 只加载 `mods/` 里的 jar。
+- 发布 jar 此前**完全没有** `org.json`、`javax.websocket`+Tyrus、`com.google.gson`、`commons-lang3/io`、`com.ibm.icu`、`io.netty`、`org.apache.http`、Guava、authlib —— 登录/后端包/字体等路径一律 `NoClassDefFoundError`。
+- 修复：`bundleForgeJar` 现在把这些包（含 `META-INF/services/javax.websocket*` SPI）打进 jar。产物 82 MB → 103 MB，字节码全部 ≤ Java 8(52)。
+- 校验：`ok=12185 / VERIFY_ERR=0 / LINK_ERR=41`（全为外部平台 API，无项目类错误）。
+
+### 2. 类初始化阶段的硬依赖（try/catch 拦不住）
+- `ScriptManager` 静态字段 `new ScriptClassFilter()` 实现 nashorn `ClassFilter` → 缺 nashorn 时**类加载**即失败。
+- 修复：nashorn 类型全部改反射持有，`init()` 失败降级为禁用脚本；`Script.load` 空引擎直接跳过。
+- `AltSkin.toString()` 无条件调 Batik `JSVGCanvas`（Swing）→ 后端发账号包即崩、安卓必崩。
+- 修复：去掉 Batik/AWT，只保留原始串。
+
+### 3. 鉴权失败即杀进程
+- `ConstantManager`：`IntegrityGuard` 桩恒 false → `System.exit(1)`+`halt(1)`。
+- `BackendPacketHandler`：`IntegrityGuard.V/aMs` 恒 false → `throw SecurityException`。
+- `LoginMenu`：HWID/完整性失败 → `System.exit(1)`。
+- 修复：以上全部改为只记日志/提示并继续，绝不再退出或抛异常。
+
+### 4. Android / headless（无 AWT）
+- 新增 `ClipboardUtil`：剪贴板/打开链接全部 `isHeadless()` 守卫，替换 `LoginMenu`/`TextBox`/`MicrosoftLogin`/`AddSessionIDScreen`/`AddAccountScreen` 的裸 `Toolkit`。
+- `FontUtil` catch 加 `Throwable`；`FontManager` TTF 失败回退内置 MC 字体。
+- `NotificationUtil` 托盘前判 headless；`Config`/`Script`/`AddLocaltsScreen` 的 `Desktop.open/browse` 前判 headless。
+- `Client.init`：Android 不强制 guiScale、`Display.setTitle` 容错；`ForgeHooks` 对 `Client.init` 整体 try，失败退回原版主菜单而非崩游戏。
+
+### 5. Windows 专属路径
+- `MachineFingerprint`（wmic）/`ProcessUtil`（tasklist）仅 Windows 调用。
+- `MicrosoftLogin.browse` 优先系统默认浏览器（`Desktop`），再退回 exe 路径。
+- `ProtectionManager`：`hang()` 由 CPU 空转改为 sleep 循环；Android/无 Unsafe 直接跳过。
 
 ## 2026-12-12 — 深度检查修复：补齐剩余 HUD 的 hideGUI 守卫
 

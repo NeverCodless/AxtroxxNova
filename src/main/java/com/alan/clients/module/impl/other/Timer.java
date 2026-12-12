@@ -257,6 +257,11 @@ public final class Timer extends Module {
             aEg.timer.dzD = 1.0F;
         }
 
+        if (aEg.thePlayer != null) {
+            // watchdog 模式会持续写 crd=true，关闭后必须复位，否则永久阻止自动下蹲/掉落
+            aEg.thePlayer.crd = false;
+        }
+
         if (this.watchdogApplied && aEg.thePlayer != null && aEg.theWorld != null) {
             aEg.thePlayer.stepHeight = 0.6F;
             aEg.thePlayer.motionX *= 0.0;

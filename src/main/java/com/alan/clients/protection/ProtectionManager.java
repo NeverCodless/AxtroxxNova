@@ -30,6 +30,11 @@ public final class ProtectionManager {
         if (!ProtectionToggles.checks()) {
             return;
         }
+        // Android(Pojav)/无 Unsafe 的 JVM 上这些检查毫无意义且会 hang/崩，直接跳过
+        if (System.getProperty("java.vm.name", "").toLowerCase().contains("dalvik")
+                || System.getProperty("java.runtime.name", "").toLowerCase().contains("android")) {
+            return;
+        }
 
         try {
             this.inputArguments = ManagementFactory.getRuntimeMXBean().getInputArguments();
@@ -77,16 +82,13 @@ public final class ProtectionManager {
     }
 
     public void hang() {
-        long i = System.currentTimeMillis();
-        int j = 0;
-
+        // 原实现是纯 CPU 空转，会把机器卡死；改成 sleep 循环，至少不抢 CPU
         while (true) {
-            if (++j % 1000 == 0 && System.currentTimeMillis() - i > 1000L) {
-                i = System.currentTimeMillis();
-            }
-
-            if (j < 0) {
-                j = 0;
+            try {
+                Thread.sleep(60000L);
+            } catch (InterruptedException interruptedexception) {
+                Thread.currentThread().interrupt();
+                return;
             }
         }
     }

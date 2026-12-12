@@ -13,6 +13,9 @@ public class NotificationUtil {
 
     public static void a(NotificationType var0, String var1, String var2) {
         try {
+            if (java.awt.GraphicsEnvironment.isHeadless() || !SystemTray.isSupported()) {
+                return;
+            }
             SystemTray systemtray = SystemTray.getSystemTray();
             Image image = Toolkit.getDefaultToolkit().createImage("icon.png");
             TrayIcon trayicon = new TrayIcon(image, "Tray Demo");
@@ -20,8 +23,7 @@ public class NotificationUtil {
             trayicon.setToolTip("System tray icon demo");
             systemtray.add(trayicon);
             trayicon.displayMessage(var1, var2, var0.getMessageType());
-        } catch (AWTException awtexception) {
-            awtexception.printStackTrace();
+        } catch (Throwable ignored) {
         }
     }
 }

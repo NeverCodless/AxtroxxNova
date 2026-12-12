@@ -63,12 +63,18 @@ public final class Config extends Command {
                 }
 
                 try {
+                    if (java.awt.GraphicsEnvironment.isHeadless() || !Desktop.isDesktopSupported()) {
+                        ChatUtil.b("command.config.folder");
+                        break;
+                    }
                     Desktop desktop = Desktop.getDesktop();
                     File file1 = new File(String.valueOf(configManager.CONFIG_DIRECTORY));
                     desktop.open(file1);
                     ChatUtil.b("command.config.folder");
                 } catch (IllegalArgumentException | IOException illegalargumentexception) {
                     ChatUtil.b("command.config.notfound");
+                } catch (Throwable throwable) {
+                    ChatUtil.b("command.config.folder");
                 }
                 break;
             case 3:

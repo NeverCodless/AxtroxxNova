@@ -89,6 +89,11 @@ public enum FontManager {
                 }
 
                 if (font == null) {
+                    // Android/headless 没有 java.awt，TTF 无法解析；回退到内置 MC 字体而不是抛异常崩溃
+                    net.minecraft.client.Minecraft mc = net.minecraft.client.Minecraft.getMinecraft();
+                    if (mc != null && mc.fontRendererObj != null) {
+                        return mc.fontRendererObj;
+                    }
                     throw new Exception("Unknown Font " + s);
                 }
 

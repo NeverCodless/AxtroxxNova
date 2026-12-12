@@ -4,7 +4,6 @@ import com.alan.clients.Client;
 import com.alan.clients.newevent.Listener;
 import com.alan.clients.newevent.annotations.EventLink;
 import com.alan.clients.newevent.impl.other.WorldChangeEvent;
-import com.alan.clients.script.util.ScriptClassFilter;
 import com.alan.clients.util.interfaces.InstanceAccess;
 import com.alan.clients.util.chat.ChatUtil;
 import com.alan.clients.util.file.FileManager;
@@ -22,16 +21,19 @@ import javax.script.ScriptEngine;
 import javax.script.ScriptException;
 import lombok.Generated;
 import org.apache.commons.io.FileUtils;
-import org.openjdk.nashorn.api.scripting.ClassFilter;
-import org.openjdk.nashorn.api.scripting.NashornScriptEngineFactory;
+import java.lang.reflect.Constructor;
+import java.lang.reflect.Method;
 
 public final class ScriptManager implements InstanceAccess {
     public static final File SCRIPT_DIRECTORY = new File(FileManager.DIRECTORY, "scripts");
     private static final FilenameFilter SCRIPT_FILE_FILTER = (var0, var1) -> var1.toLowerCase(Locale.ENGLISH).endsWith(".js");
-    private static final ClassFilter SCRIPT_CLASS_FILTER = new ScriptClassFilter();
-    private NashornScriptEngineFactory engineFactory;
+    // nashorn 类型全部用反射持有：发布 jar 不含 nashorn 时本类仍能正常加载（字段引用会在类初始化阶段解析）
+    private Object scriptClassFilter;
+    private Object engineFactory;
     private Bindings globalBindings;
     private boolean securityMeasures = true;
+    /** nashorn 不可用（发布 jar 不含）时置 false，所有脚本入口直接跳过。 */
+    private volatile boolean scriptsEnabled = true;
     private final List<Script> scripts = new ArrayList<>();
     @EventLink
     public final Listener<WorldChangeEvent> onWorldChange = var1 -> this.loadBindings();
@@ -41,13 +43,32 @@ public final class ScriptManager implements InstanceAccess {
 
     public void init() {
         this.unloadScripts();
-        this.engineFactory = new NashornScriptEngineFactory();
-        this.loadBindings();
-
+        // 发布版 jar 不打包 nashorn（Java 11 字节码，Java 8 运行时无法加载）；
+        // 缺依赖时脚本系统整体降级为禁用，绝不让客户端启动即崩。
         try {
-            this.loadScripts();
-        } catch (IOException ioexception) {
-            ioexception.printStackTrace();
+            Class<?> factoryClass = Class.forName("org.openjdk.nashorn.api.scripting.NashornScriptEngineFactory");
+            this.engineFactory = factoryClass.getConstructor().newInstance();
+            Class<?> filterClass = Class.forName("org.openjdk.nashorn.api.scripting.ClassFilter");
+            this.scriptClassFilter = Class.forName("com.alan.clients.script.util.ScriptClassFilter")
+                    .getConstructor().newInstance();
+            if (!filterClass.isInstance(this.scriptClassFilter)) {
+                this.scriptClassFilter = null;
+            }
+        } catch (Throwable throwable) {
+            this.engineFactory = null;
+            this.scriptClassFilter = null;
+            this.scriptsEnabled = false;
+            System.out.println("[Axtroxx] Script engine unavailable, scripts disabled: " + throwable);
+        }
+        if (this.engineFactory != null) {
+            this.loadBindings();
+            try {
+                this.loadScripts();
+            } catch (IOException ioexception) {
+                ioexception.printStackTrace();
+            } catch (Throwable throwable) {
+                System.out.println("[Axtroxx] Script loading failed: " + throwable);
+            }
         }
 
         Client.a.e().b(this);
@@ -58,6 +79,9 @@ public final class ScriptManager implements InstanceAccess {
     }
 
     public void loadScripts() throws IOException {
+        if (!this.scriptsEnabled || this.engineFactory == null) {
+            return;
+        }
         this.loadScriptFiles();
         this.scripts.removeIf(var0 -> {
             try {
@@ -140,9 +164,26 @@ public final class ScriptManager implements InstanceAccess {
     }
 
     public ScriptEngine createEngine() {
-        ScriptEngine scriptengine = this.isSecurityMeasures() ? this.engineFactory.getScriptEngine(SCRIPT_CLASS_FILTER) : this.engineFactory.getScriptEngine();
-        scriptengine.setBindings(this.globalBindings, 200);
-        return scriptengine;
+        if (this.engineFactory == null) {
+            return null;
+        }
+        try {
+            Method getEngine;
+            Object scriptengine;
+            if (this.isSecurityMeasures() && this.scriptClassFilter != null) {
+                getEngine = this.engineFactory.getClass().getMethod("getScriptEngine",
+                        Class.forName("org.openjdk.nashorn.api.scripting.ClassFilter"));
+                scriptengine = getEngine.invoke(this.engineFactory, this.scriptClassFilter);
+            } else {
+                getEngine = this.engineFactory.getClass().getMethod("getScriptEngine");
+                scriptengine = getEngine.invoke(this.engineFactory);
+            }
+            ScriptEngine engine = (ScriptEngine) scriptengine;
+            engine.setBindings(this.globalBindings, 200);
+            return engine;
+        } catch (Throwable throwable) {
+            return null;
+        }
     }
 
     public Script parseScript(String var1, File file) {
@@ -200,7 +241,7 @@ public final class ScriptManager implements InstanceAccess {
     }
 
     @Generated
-    public NashornScriptEngineFactory getEngineFactory() {
+    public Object getEngineFactory() {
         return this.engineFactory;
     }
 

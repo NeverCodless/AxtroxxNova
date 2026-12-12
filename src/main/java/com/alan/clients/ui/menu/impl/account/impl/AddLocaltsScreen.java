@@ -341,7 +341,7 @@ public class AddLocaltsScreen extends GuiScreen implements MenuColors, InstanceA
             String s = aes.aFj;
 
             try {
-                if (Desktop.isDesktopSupported()) {
+                if (Desktop.isDesktopSupported() && !java.awt.GraphicsEnvironment.isHeadless()) {
                     Desktop.getDesktop().open(var0.aGa);
                 }
 

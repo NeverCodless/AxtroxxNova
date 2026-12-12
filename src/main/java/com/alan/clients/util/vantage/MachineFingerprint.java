@@ -37,6 +37,11 @@ public class MachineFingerprint {
     private static String f(String[] var0) {
         StringBuilder stringbuilder = new StringBuilder();
 
+        // wmic 只在 Windows 存在；其它系统直接跳过，避免每次启动都抛 IOException 拖慢 HWID
+        if (!System.getProperty("os.name", "").toLowerCase().contains("win")) {
+            return "unknown";
+        }
+
         try {
             Process process = Runtime.getRuntime().exec(var0);
             process.waitFor();

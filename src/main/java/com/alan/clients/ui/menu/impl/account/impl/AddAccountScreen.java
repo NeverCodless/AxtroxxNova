@@ -113,11 +113,7 @@ public class AddAccountScreen extends GuiScreen implements InstanceAccess {
         if (MouseUtil.isHovered(this.adX, this.adY, this.adWidth, this.adHeight, var1, var2)) {
             CommunityChat.A("login_ad", "https://localts.store/?campaign=axtroxx");
 
-            try {
-                Desktop.getDesktop().browse(new URI("https://localts.store/?campaign=axtroxx"));
-            } catch (Exception exception) {
-                exception.printStackTrace();
-            }
+            com.alan.clients.util.ClipboardUtil.openUrl("https://localts.store/?campaign=axtroxx");
         } else {
             for (MenuIconTextButton adi : this.menuButtons) {
                 if (MouseUtil.isHovered(adi.getX(), adi.getY(), adi.oM(), adi.da(), var1, var2)) {

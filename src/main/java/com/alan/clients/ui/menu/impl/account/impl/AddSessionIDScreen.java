@@ -84,8 +84,7 @@ public class AddSessionIDScreen extends GuiScreen implements InstanceAccess {
     }, "Session Login Thread").start();
     private static final Runnable PASTE_AND_LOGIN = () -> {
         try {
-            Clipboard clipboard = Toolkit.getDefaultToolkit().getSystemClipboard();
-            String s = (String)clipboard.getData(DataFlavor.stringFlavor);
+            String s = com.alan.clients.util.ClipboardUtil.get();
             if (s != null && !s.trim().isEmpty()) {
                 sessionBox.text = s.trim();
                 LOGIN.run();
@@ -94,7 +93,6 @@ public class AddSessionIDScreen extends GuiScreen implements InstanceAccess {
             }
         } catch (Exception exception) {
             statusMessage = "Paste failed";
-            exception.printStackTrace();
         }
     };
 

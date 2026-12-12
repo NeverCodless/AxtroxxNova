@@ -38,7 +38,14 @@ public final class ForgeHooks {
             ((IReloadableResourceManager) mc.getResourceManager()).registerReloadListener(mc.bgd);
         }
         if (Client.a != null) {
-            Client.a.init();
+            // 客户端初始化失败绝不能把整个游戏带崩：记日志并继续进原版主菜单
+            try {
+                Client.a.init();
+            } catch (Throwable throwable) {
+                System.out.println("[Axtroxx] Client init failed, continuing vanilla: " + throwable);
+                throwable.printStackTrace();
+                return;
+            }
         }
         ServerData server = mc.getCurrentServerData();
         if (server != null) {

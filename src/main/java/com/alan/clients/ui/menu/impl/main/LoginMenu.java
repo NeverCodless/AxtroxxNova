@@ -27,8 +27,7 @@ import com.alan.clients.util.font.FontManager;
 import com.alan.clients.util.font.FontWeight;
 import com.alan.clients.util.shader.ShaderQueueType;
 import java.awt.Color;
-import java.awt.Toolkit;
-import java.awt.datatransfer.StringSelection;
+import com.alan.clients.util.ClipboardUtil;
 import net.minecraft.client.gui.ScaledResolution;
 import rip.vantage.commons.util.time.StopWatch;
 
@@ -150,17 +149,14 @@ extends Menu {
             int aKi2 = (int)(b2.isSuccess() ? 1L : 0L);
             this.aCC = false;
             if (aKi2 != 0 && (string2 = b2.getExpectedHwid()) != null && !string2.isEmpty() && !rip.vantage.security.IntegrityGuard.aL(string = MachineFingerprint.vW(), string2)) {
-                System.out.println("EC61");
-                aKi2 = 0;
+                // HWID 不匹配只提示，不再阻断登录：不同机器/重装系统都会变
+                System.out.println("[Axtroxx] EC61 (hwid mismatch, continuing)");
                 this.aCC = true;
-                StringSelection stringSelection = new StringSelection(string);
-                Toolkit.getDefaultToolkit().getSystemClipboard().setContents(stringSelection, new StringSelection("Axtroxx"));
+                ClipboardUtil.set("Axtroxx");
             }
             if (aKi2 != 0 && !rip.vantage.security.IntegrityGuard.cV(aKi2 != 0)) {
-                System.out.println("EC92");
-                System.exit(1);
-                Runtime.getRuntime().halt(1);
-                throw new SecurityException("EC92");
+                // 校验桩不通过时只记日志，绝不 exit/halt，否则换台机器直接退出游戏
+                System.out.println("[Axtroxx] EC92 (integrity check skipped)");
             }
             if (aKi2 != 0) {
                 this.aCB = null;
@@ -170,21 +166,14 @@ extends Menu {
                 return;
             }
             this.aX(b2.getE());
-            String string3 = null;
-            string3 = MachineFingerprint.vW();
-            StringSelection stringSelection = new StringSelection(string3);
-            java.awt.datatransfer.Clipboard clipboard = Toolkit.getDefaultToolkit().getSystemClipboard();
-            clipboard.setContents(stringSelection, new StringSelection("Axtroxx"));
+            String string3 = MachineFingerprint.vW();
+            ClipboardUtil.set("Axtroxx");
             int equalsIgnoreCase2 = this.aCC || b2.getE() != null && b2.getE().equalsIgnoreCase("HWID_MISMATCH") ? 1 : 0;
             if (equalsIgnoreCase2 == 0) return;
             if (this.aCD) return;
             this.aCD = true;
             this.aCB = string3;
-            try {
-                java.awt.Desktop.getDesktop().browse(new java.net.URI("https://youtu.be/jeYDms69hBo"));
-            } catch (java.io.IOException | java.net.URISyntaxException e) {
-                e.printStackTrace();
-            }
+            ClipboardUtil.openUrl("https://youtu.be/jeYDms69hBo");
         };
         Client.a.e().b(this);
     }
@@ -239,13 +228,7 @@ extends Menu {
             this.aCu.drawString("Welcome", (float)this.width / 2.0f, d4 - 10.0, color.getRGB());
             if (this.bN.T(3000L)) {
                 if (this.aCz) {
-                    try {
-                        String string = MachineFingerprint.vW();
-                        StringSelection stringSelection = new StringSelection(string);
-                        Toolkit.getDefaultToolkit().getSystemClipboard().setContents(stringSelection, new StringSelection("Axtroxx"));
-                    } catch (Exception ex) {
-                        ex.printStackTrace();
-                    }
+                    ClipboardUtil.set(MachineFingerprint.vW());
                     this.aX("Login is taking longer than expected. HWID copied to clipboard.");
                 }
                 this.aCz = false;

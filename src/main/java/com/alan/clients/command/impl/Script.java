@@ -66,12 +66,18 @@ public final class Script extends Command {
                                                     break label125;
                                                 case "folder":
                                                     try {
+                                                        if (java.awt.GraphicsEnvironment.isHeadless() || !Desktop.isDesktopSupported()) {
+                                                            ChatUtil.b("command.script.folder");
+                                                            return;
+                                                        }
                                                         Desktop desktop = Desktop.getDesktop();
                                                         File file1 = new File(String.valueOf(ScriptManager.SCRIPT_DIRECTORY));
                                                         desktop.open(file1);
                                                         ChatUtil.b("command.script.folder");
                                                     } catch (IllegalArgumentException | IOException illegalargumentexception) {
                                                         ChatUtil.b("command.script.notfoundfolder");
+                                                    } catch (Throwable throwable) {
+                                                        ChatUtil.b("command.script.folder");
                                                     }
 
                                                     return;

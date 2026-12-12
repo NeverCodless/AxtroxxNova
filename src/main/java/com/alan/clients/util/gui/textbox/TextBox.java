@@ -7,9 +7,6 @@ import com.alan.clients.util.font.Font;
 import com.alan.clients.util.gui.textbox.TextAlign;
 import com.alan.clients.util.font.FontWeight;
 import java.awt.Color;
-import java.awt.Toolkit;
-import java.awt.datatransfer.DataFlavor;
-import java.awt.datatransfer.StringSelection;
 import java.awt.datatransfer.UnsupportedFlavorException;
 import java.io.IOException;
 import lombok.Generated;
@@ -175,15 +172,14 @@ public class TextBox {
             boolean flag = Keyboard.isKeyDown(29) || Keyboard.isKeyDown(157) || Keyboard.isKeyDown(219) || Keyboard.isKeyDown(220);
             if (var2 != 208 && var2 != 200) {
                 if (flag && var2 == 47) {
-                    try {
-                        String s1 = (String)Toolkit.getDefaultToolkit().getSystemClipboard().getData(DataFlavor.stringFlavor);
+                    String s1 = com.alan.clients.util.ClipboardUtil.get();
+                    if (s1 != null) {
                         int i = this.text.length();
                         this.addText(s1, this.aJk);
                         this.aJk = this.aJk + (this.text.length() - i);
-                    } catch (UnsupportedFlavorException | IOException unsupportedflavorexception) {
                     }
                 } else if (flag && var2 == 46) {
-                    Toolkit.getDefaultToolkit().getSystemClipboard().setContents(new StringSelection(this.text), null);
+                    com.alan.clients.util.ClipboardUtil.set(this.text);
                 } else if (var2 == 211 && !this.text.isEmpty()) {
                     this.aq(this.aJk + 1);
                 } else if (var2 == 14 && !this.text.isEmpty()) {

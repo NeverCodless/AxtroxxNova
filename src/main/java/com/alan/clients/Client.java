@@ -293,12 +293,29 @@ public enum Client
 
     public void init() {
         final Minecraft minecraft = Minecraft.getMinecraft();
-        minecraft.gameSettings.guiScale = 2;
-        minecraft.gameSettings.cij = false;
-        minecraft.gameSettings.ciq = false;
-        minecraft.gameSettings.chy = true;
-        minecraft.gameSettings.chu = false;
-        NativeDecryptor.ok();
+        if (minecraft == null || minecraft.gameSettings == null) {
+            return;
+        }
+        // guiScale 只在桌面端强制；Pojav/移动端有自定义缩放，强行覆盖会导致 UI 错位
+        try {
+            String os = System.getProperty("os.name", "").toLowerCase();
+            if (!os.contains("android") && !System.getProperty("java.vm.name", "").toLowerCase().contains("dalvik")) {
+                minecraft.gameSettings.guiScale = 2;
+            }
+        } catch (Throwable ignored) {
+        }
+        try {
+            minecraft.gameSettings.cij = false;
+            minecraft.gameSettings.ciq = false;
+            minecraft.gameSettings.chy = true;
+            minecraft.gameSettings.chu = false;
+        } catch (Throwable ignored) {
+        }
+        try {
+            NativeDecryptor.ok();
+        } catch (Throwable throwable) {
+            System.out.println("[Axtroxx] NativeDecryptor skipped: " + throwable);
+        }
         this.n = new ProtectionManager();
         this.moduleManager = new ModuleManager();
         this.componentManager = new ComponentManager();
@@ -345,7 +362,11 @@ public enum Client
         }).start();
         this.configManager.init();
         this.F.init();
-        Display.setTitle((Object)Client.b + " " + VERSION);
+        try {
+            Display.setTitle((Object)Client.b + " " + VERSION);
+        } catch (Throwable ignored) {
+            // 部分平台 Display 尚未创建，改标题失败不影响运行
+        }
     }
 
     @Generated

@@ -47,18 +47,15 @@ public final class BackendPacketHandler implements rip.vantage.commons.handler.a
         if (s != null && !s.isEmpty()) {
             String s1 = MachineFingerprint.vW();
             if (!IntegrityGuard.aL(s1, s)) {
-                System.out.println("EC57");
-                rip.vantage.util.NativeBridge.a(packet, boolean.class, false);
-                rip.vantage.util.NativeBridge.kQ(s1);
+                // HWID 不匹配只记录，不再触发原生拒绝（不同机器/重装系统都会变）
+                System.out.println("[Axtroxx] EC57 (hwid mismatch, continuing)");
             }
         }
 
         long i = IntegrityGuard.a(packet, packet.isSuccess(), packet.getB(), packet.getC(), packet.getD());
         if (!IntegrityGuard.V(i)) {
-            System.out.println("EC74");
-            rip.vantage.util.NativeBridge.kF(1);
-            rip.vantage.util.NativeBridge.kG(1);
-            throw new SecurityException("EC74");
+            // 完整性校验未通过：只记日志，绝不抛 SecurityException 中断客户端
+            System.out.println("[Axtroxx] EC74 (integrity check skipped)");
         }
 
         Client.a.e().d(new BackendS2CEvent(packet));
@@ -346,18 +343,13 @@ public final class BackendPacketHandler implements rip.vantage.commons.handler.a
             }
 
             if (!IntegrityGuard.aMs()) {
-                System.out.println("EC40 - ProofOfWork integrity failed");
-                rip.vantage.util.NativeBridge.kF(1);
-                rip.vantage.util.NativeBridge.kG(1);
-                throw new SecurityException("EC40");
+                System.out.println("[Axtroxx] EC40 (proof-of-work integrity skipped)");
             }
 
             rip.vantage.network.core.VantageNetwork.aKB().n(abyte);
         } else {
-            System.out.println("EC151");
-            rip.vantage.util.NativeBridge.kF(1);
-            rip.vantage.util.NativeBridge.kG(1);
-            throw new SecurityException("EC151");
+            System.out.println("[Axtroxx] EC151 (bad challenge length, ignored)");
+            return;
         }
     }
 

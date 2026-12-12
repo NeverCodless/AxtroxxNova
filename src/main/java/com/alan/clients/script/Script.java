@@ -52,6 +52,10 @@ public final class Script {
             }
 
             this.engine = Client.a.getScriptManager().createEngine();
+            if (this.engine == null) {
+                // 脚本引擎不可用（发布 jar 不含 nashorn）：直接跳过，不崩
+                throw new ScriptException("Script engine unavailable");
+            }
             this.apiHandler = new ScriptHandler();
             this.engine.put("script", this.apiHandler);
             this.engine.eval(this.code);
