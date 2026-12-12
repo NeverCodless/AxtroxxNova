@@ -64,8 +64,10 @@ public class Sprint extends Module {
         }
 
         if (this.watchdogPrediction.wo()) {
-            if (predictionTicks < 12 && aEg.thePlayer.cqL > 3 && aEg.thePlayer.moveForward > 0.0F && !KillAura.blocking && SlotUtil.vy() != -1 && !this.e(Manager.class).kb()) {
-                aEg.thePlayer.inventory.currentItem = SlotUtil.vy();
+            // vy() 会遍历 9 个格子；判空与赋值用同一个结果，避免重复扫描
+            int swordSlot = SlotUtil.vy();
+            if (predictionTicks < 12 && aEg.thePlayer.cqL > 3 && aEg.thePlayer.moveForward > 0.0F && !KillAura.blocking && swordSlot != -1 && !this.e(Manager.class).kb()) {
+                aEg.thePlayer.inventory.currentItem = swordSlot;
                 predictionTicks++;
                 if (predictionTicks > 1) {
                     aEg.gameSettings.cgI.setPressed(true);
