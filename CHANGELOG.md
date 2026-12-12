@@ -4,13 +4,19 @@
 
 | 项 | 值 |
 |---|---|
-| 版本 | `AxtroxxNova-B25.7`（小版本 0~9，满 10 归 0 且大版本 +1） |
+| 版本 | `AxtroxxNova-B25.8`（小版本 0~9，满 10 归 0 且大版本 +1） |
 | 注册模块 | 641（Forge；Nova 已冻结在 633） |
 | Nova 构建 | `./gradlew compileJava`（JDK21 / Gradle 9.6）通过 |
 | Forge 构建 | `./gradlew bundleForgeJar`（JDK17 / Gradle 7.6.4）通过 |
 | 产物 | `build/libs/AxtroxxNova-B25.3.jar`（102,035,729 B，含最小运行期依赖） |
 | JVM 校验 | Java 8 隔离 classpath（仅 mod jar + MC/Forge 库）加载 ok=8243 / other=0；缺失 35 项全为外部平台 API（launchwrapper/FML/Bukkit/Bungee/Sponge/Velocity），无项目类缺失 |
 | 未验证 | 无图形环境，未跑真实 Forge 客户端 / Android(Pojav) / Windows / Linux |
+
+## 2026-12-12 — 工具：check_jar 增加 category 合法性门禁（B25.8）
+
+- 新增 `bad_category`：`@ModuleInfo(category=...)` 必须是 `Category` 枚举真实值（非法值会让 GUI 分类崩溃）。
+- 已反向验证：伪造 `Category.NONEXISTENT` → 正确报 `BAD_CATEGORY`。当前 641 模块全部合法。
+- 至此 check_jar 共 9 道门禁。仅脚本变更；Java 8 隔离 classpath `ok=8243 / other=0`。
 
 ## 2026-12-12 — 文档：OVERVIEW 补打包与跨平台要点（B25.7）
 
