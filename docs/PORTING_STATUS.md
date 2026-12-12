@@ -22,6 +22,7 @@
 | GoldSpawnTimer | Augustus | BedWars 金锭倒计时（不改客户端语言） |
 | PlayerESP | RavenB4 | Box/2D/环 + 血条（着色器轮廓未复刻） |
 | MurdererFinder | Augustus | MM 凶器识别 + 提示音（授权校验未复刻） |
+| InventoryCleaner | Augustus | 背包内保留同类最优武器/工具/护甲/弓，ItemUtil 比较 |
 
 ## 因钩子/基建限制未移植
 

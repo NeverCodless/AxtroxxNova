@@ -4,13 +4,20 @@
 
 | 项 | 值 |
 |---|---|
-| 版本 | `AxtroxxNova-B20.4`（小版本 0~9，满 10 归 0 且大版本 +1） |
-| 注册模块 | 640（Forge；Nova 已冻结在 633） |
+| 版本 | `AxtroxxNova-B20.5`（小版本 0~9，满 10 归 0 且大版本 +1） |
+| 注册模块 | 641（Forge；Nova 已冻结在 633） |
 | Nova 构建 | `./gradlew compileJava`（JDK21 / Gradle 9.6）通过 |
 | Forge 构建 | `./gradlew bundleForgeJar`（JDK17 / Gradle 7.6.4）通过 |
-| 产物 | `build/libs/AxtroxxNova-B20.4.jar`（86,485,990 B） |
+| 产物 | `build/libs/AxtroxxNova-B20.5.jar`（86,488,370 B） |
 | JVM 校验 | 全部 class 加载 ok=5617，VERIFY_ERR=0；LINK_ERR=35 均为外部平台 API（launchwrapper/Nashorn/Bukkit/Bungee/Sponge），无 `com.alan` 链接错误 |
 | 未验证 | 无图形环境，未跑真实 Forge 客户端 / Android(Pojav) / Windows / Linux |
+
+## 2026-12-12 — 新模块：InvCleaner（Augustus）
+
+- 新增 `InvCleaner - Augustus`（第 641 个模块）：打开背包时按“同类最优”清理武器/工具/护甲/弓，比较逻辑直接复用 `ItemUtil`（附魔锋利/效率/保护/Power、材质效率、护甲值）。
+- 只处理 9..44 格物品栏与快捷栏，护甲槽与当前手持槽不动；每 `Delay` tick 丢一件，避免一次刷屏与误操作。
+- 设置：`Delay`（默认 3）、`Only In Inventory`（默认开，只在背包界面整理）。
+- 构建通过，产物 `AxtroxxNova-B20.5.jar`（86,488,370 B）；`check_jar` 641 注册 / 0 别名冲突 / 0 错误。
 
 ## 2026-12-12 — 深度检查修复：跨世界残留目标引用
 

@@ -5,7 +5,7 @@
 Axtroxx 是 Minecraft **1.8.9 Forge** 客户端 mod，基于开源项目 Rise 6.9.5 二次开发。
 仓库只有 Forge 技术栈（Java 8 字节码，Gradle 7.6.4 构建），产物为 `AxtroxxNova-B<大版本>.<小版本>.jar`（当前版本见 `gradle.properties`）。
 
-- 模块：640 个
+- 模块：641 个
 - 版本：`AxtroxxNova-B<大版本>.<小版本>`；小版本 0~9，满 10 归 0 且大版本 +1（每轮递增，`scripts/version.py bump`）
 - 构建 JDK：17（运行 Gradle）；产物按 Java 8 输出
 - 离线依赖：`libs/`、`gradle/` 已内置

@@ -524,6 +524,7 @@ import com.alan.clients.module.impl.player.AutoTotem;
 import com.alan.clients.module.impl.player.ChestAura;
 import com.alan.clients.module.impl.player.ChestStealer;
 import com.alan.clients.module.impl.player.InvManager;
+import com.alan.clients.module.impl.player.InventoryCleanerAugustus;
 import com.alan.clients.module.impl.player.NoHitDelay;
 import com.alan.clients.module.impl.player.Refill;
 import com.alan.clients.module.impl.ghost.AimAssist;
@@ -1224,6 +1225,7 @@ public class ModuleManager {
         this.register(ChestAura.class, new ChestAura());
         this.register(ChestStealer.class, new ChestStealer());
         this.register(InvManager.class, new InvManager());
+        this.register(InventoryCleanerAugustus.class, new InventoryCleanerAugustus());
         this.register(NoHitDelay.class, new NoHitDelay());
         this.register(Refill.class, new Refill());
         this.register(ArmorHUD.class, new ArmorHUD());
