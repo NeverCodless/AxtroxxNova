@@ -26,6 +26,9 @@ public final class FPSCounter extends Module {
     private int lastFps;
     @EventLink
     public final Listener<Render2DEvent> onRender2D = var1 -> {
+        if (aEg.gameSettings == null || aEg.gameSettings.hideGUI) {
+            return;
+        }
         Vector2d vector2d = this.position.apP;
         String s = this.showTitle.wo() ? "FPS " : "";
         String s1 = Minecraft.getDebugFPS() + "";

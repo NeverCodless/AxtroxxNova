@@ -30,6 +30,9 @@ public final class CPSCounter extends Module {
     private int cps;
     @EventLink
     public final Listener<Render2DEvent> onRender2D = var1 -> {
+        if (aEg.gameSettings == null || aEg.gameSettings.hideGUI) {
+            return;
+        }
         Vector2d vector2d = this.position.apP;
         String s = this.showTitle.wo() ? "CPS " : "";
         String s1 = this.cps + "";

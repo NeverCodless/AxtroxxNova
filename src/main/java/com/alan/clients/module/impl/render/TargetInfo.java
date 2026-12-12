@@ -69,6 +69,9 @@ public final class TargetInfo extends Module {
     };
     @EventLink
     public final Listener<Render2DEvent> onRender2D = var1 -> {
+        if (aEg.gameSettings == null || aEg.gameSettings.hideGUI) {
+            return;
+        }
         if (this.target != null && this.target.worldObj == aEg.theWorld) {
             if (this.followPlayer.wo() && this.target != aEg.thePlayer) {
                 Vector4d vector4d = ProjectionComponent.e(this.target);

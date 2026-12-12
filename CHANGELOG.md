@@ -4,13 +4,19 @@
 
 | 项 | 值 |
 |---|---|
-| 版本 | `AxtroxxNova-B20.9`（小版本 0~9，满 10 归 0 且大版本 +1） |
+| 版本 | `AxtroxxNova-B21.0`（小版本 0~9，满 10 归 0 且大版本 +1） |
 | 注册模块 | 641（Forge；Nova 已冻结在 633） |
 | Nova 构建 | `./gradlew compileJava`（JDK21 / Gradle 9.6）通过 |
 | Forge 构建 | `./gradlew bundleForgeJar`（JDK17 / Gradle 7.6.4）通过 |
-| 产物 | `build/libs/AxtroxxNova-B20.9.jar`（86,488,606 B） |
+| 产物 | `build/libs/AxtroxxNova-B21.0.jar`（86,489,051 B） |
 | JVM 校验 | 全部 class 加载 ok=5617，VERIFY_ERR=0；LINK_ERR=35 均为外部平台 API（launchwrapper/Nashorn/Bukkit/Bungee/Sponge），无 `com.alan` 链接错误 |
 | 未验证 | 无图形环境，未跑真实 Forge 客户端 / Android(Pojav) / Windows / Linux |
+
+## 2026-12-12 — 深度检查修复：HUD 模块未响应 hideGUI（B21.0 大版本）
+
+- `FPSCounter`、`CPSCounter`、`RadarRaven`、`TargetInfo`、`ScaffoldCounterMoonLight` 的 Render2D 监听器没有检查 `gameSettings.hideGUI`，按 F1 隐藏界面后仍继续绘制（还会继续跑阴影/模糊 shader 队列）。统一加入 hideGUI 早退。
+- 构建通过，产物 `AxtroxxNova-B21.0.jar`（86,489,051 B）；`check_jar` 641 注册 / 0 错误 / netty_player_writes=0。
+- 本轮为大版本轮：推送 main、打 tag `B21.0` 并发布 Release（含自 B20.1 以来 9 个小版本的全部改动）。
 
 ## 2026-12-12 — 深度检查修复：Blink 包队列加硬上限
 

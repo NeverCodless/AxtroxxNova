@@ -32,7 +32,8 @@ public final class ScaffoldCounterMoonLight extends Module {
 
     @EventLink
     public final Listener<Render2DEvent> onRender2D = event -> {
-        if (aEg.thePlayer == null || aEg.theWorld == null) {
+        if (aEg.thePlayer == null || aEg.theWorld == null
+                || aEg.gameSettings == null || aEg.gameSettings.hideGUI) {
             return;
         }
         // 模块实例常驻，只查一次，避免每帧在 850 个模块里线性搜索
