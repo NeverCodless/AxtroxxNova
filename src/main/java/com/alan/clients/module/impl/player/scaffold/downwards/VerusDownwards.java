@@ -56,4 +56,12 @@ public class VerusDownwards extends Mode<Scaffold> {
     public void onEnable() {
         this.sneakTicks = 1000;
     }
+
+    @Override
+    public void onDisable() {
+        // 潜行时强制松开疾跑键，切模式时按物理输入还原
+        if (aEg.gameSettings != null && aEg.gameSettings.cgG != null) {
+            aEg.gameSettings.cgG.setPressed(net.minecraft.client.settings.GameSettings.isKeyDown(aEg.gameSettings.cgG));
+        }
+    }
 }

@@ -192,4 +192,12 @@ MovementFix fix = axtroxx$switch0;
         }
         return false;
     }
+
+    @Override
+    public void onDisable() {
+        // autoShoot 会把 cgI（使用物品/右键）强制置 false，关闭时按物理输入还回去
+        if (aEg.gameSettings != null && aEg.gameSettings.cgI != null) {
+            aEg.gameSettings.cgI.setPressed(net.minecraft.client.settings.GameSettings.isKeyDown(aEg.gameSettings.cgI));
+        }
+    }
 }

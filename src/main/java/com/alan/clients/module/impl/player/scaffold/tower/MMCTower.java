@@ -49,4 +49,12 @@ public class MMCTower extends Mode<Scaffold> {
     public MMCTower(String var1, Scaffold scaffold) {
         super(var1, scaffold);
     }
+
+    @Override
+    public void onDisable() {
+        // 放方块回调里强制松开疾跑键，切模式时按物理输入还原
+        if (aEg.gameSettings != null && aEg.gameSettings.cgG != null) {
+            aEg.gameSettings.cgG.setPressed(net.minecraft.client.settings.GameSettings.isKeyDown(aEg.gameSettings.cgG));
+        }
+    }
 }

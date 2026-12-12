@@ -134,6 +134,14 @@ public class WatchdogPredictionNoSlow extends Mode<NoSlow> {
     }
 
     @Override
+    public void onDisable() {
+        // 每 tick 强制松开右键以跳过减速；切走时按物理输入还原，否则右键会卡死
+        if (aEg.gameSettings != null && aEg.gameSettings.cgI != null) {
+            aEg.gameSettings.cgI.setPressed(net.minecraft.client.settings.GameSettings.isKeyDown(aEg.gameSettings.cgI));
+        }
+    }
+
+    @Override
     public void onEnable() {
     }
 }

@@ -65,4 +65,12 @@ public final class WatchdogTerrainSpeed extends Mode<TerrainSpeed> {
     public WatchdogTerrainSpeed(String var1, TerrainSpeed terrainSpeed) {
         super(var1, terrainSpeed);
     }
+
+    @Override
+    public void onDisable() {
+        // onMove 里强制松开跳跃键，切模式/关闭时按物理输入还原
+        if (aEg.gameSettings != null && aEg.gameSettings.keyBindJump != null) {
+            aEg.gameSettings.keyBindJump.setPressed(net.minecraft.client.settings.GameSettings.isKeyDown(aEg.gameSettings.keyBindJump));
+        }
+    }
 }

@@ -30,6 +30,17 @@ public class LegitWTap extends Mode<WTap> {
         }
     };
 
+    @Override
+    public void onDisable() {
+        // 关闭时如果还压在"松开疾跑"的状态上，必须按物理输入还回去，
+        // 否则 cgG 会一直停留在模拟的 released，玩家手动按疾跑也失效
+        if (this.unsprint && aEg.gameSettings != null && aEg.gameSettings.cgG != null) {
+            aEg.gameSettings.cgG.setPressed(net.minecraft.client.settings.GameSettings.isKeyDown(aEg.gameSettings.cgG));
+        }
+        this.unsprint = false;
+        this.wTap = false;
+    }
+
     public LegitWTap(String var1, WTap wTap) {
         super(var1, wTap);
     }

@@ -339,4 +339,17 @@ extends Mode<InventoryMove> {
         if (!(Math.abs(entity.motionZ) < 0.03)) return false;
         return true;
     }
+
+    @Override
+    public void onDisable() {
+        // 打开背包时会强制松开疾跑/跳跃键，关闭时按物理输入还原
+        if (aEg.gameSettings != null) {
+            if (aEg.gameSettings.cgG != null) {
+                aEg.gameSettings.cgG.setPressed(net.minecraft.client.settings.GameSettings.isKeyDown(aEg.gameSettings.cgG));
+            }
+            if (aEg.gameSettings.keyBindJump != null) {
+                aEg.gameSettings.keyBindJump.setPressed(net.minecraft.client.settings.GameSettings.isKeyDown(aEg.gameSettings.keyBindJump));
+            }
+        }
+    }
 }

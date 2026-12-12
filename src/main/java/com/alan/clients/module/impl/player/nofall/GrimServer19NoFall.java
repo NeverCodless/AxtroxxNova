@@ -132,4 +132,12 @@ public class GrimServer19NoFall extends Mode<NoFall> {
     public void onEnable() {
         this.shouldNoFall = false;
     }
+
+    @Override
+    public void onDisable() {
+        // 发包前会强制松开跳跃键，关闭时按物理输入还原
+        if (aEg.gameSettings != null && aEg.gameSettings.keyBindJump != null) {
+            aEg.gameSettings.keyBindJump.setPressed(net.minecraft.client.settings.GameSettings.isKeyDown(aEg.gameSettings.keyBindJump));
+        }
+    }
 }

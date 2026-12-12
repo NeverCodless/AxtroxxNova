@@ -17,6 +17,7 @@ public final class WatchdogJumpSprintHelper implements InstanceAccess {
     private static final double Y_OFFSET = 0.001;
     private boolean active;
     private boolean registered;
+    private boolean timerApplied;
     @EventLink(value = 3)
     public final Listener<PreMotionEvent> onPreMotion = var1x -> {
         if (!this.shouldRun()) {
@@ -46,7 +47,14 @@ public final class WatchdogJumpSprintHelper implements InstanceAccess {
             if (this.e(Scaffold.class).isEnabled() && aEg.gameSettings.keyBindSneak.isPressed()) {
                 MoveUtil.stop();
                 aEg.timer.dzD = 0.5F;
+                this.timerApplied = true;
                 PacketUtil.send(new C03PacketPlayer(aEg.thePlayer.onGround));
+            } else if (this.timerApplied) {
+                // 只在确实写过 0.5 倍率时复位；否则会覆盖其它模块（Timer/Speed）的倍率
+                this.timerApplied = false;
+                if (aEg.timer != null) {
+                    aEg.timer.dzD = 1.0F;
+                }
             }
         }
     };
@@ -62,6 +70,12 @@ public final class WatchdogJumpSprintHelper implements InstanceAccess {
     }
 
     private void unregister() {
+        if (this.timerApplied) {
+            this.timerApplied = false;
+            if (aEg.timer != null) {
+                aEg.timer.dzD = 1.0F;
+            }
+        }
         if (this.registered) {
             this.registered = false;
             Client.a.e().c(this);

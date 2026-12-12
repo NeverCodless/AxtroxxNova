@@ -81,5 +81,11 @@ public class LegitScaffold extends Module {
         if (this.overAir) {
             this.overAir = false;
         }
+        // 每 tick 压过 cgG=false，关闭时按物理输入还回去，否则疾跑键会卡在松开状态
+        if (aEg.gameSettings != null && aEg.gameSettings.cgG != null) {
+            aEg.gameSettings.cgG.setPressed(net.minecraft.client.settings.GameSettings.isKeyDown(aEg.gameSettings.cgG));
+        }
+        this.overAirTicks = 0;
+        this.sneakTicks = 0;
     }
 }

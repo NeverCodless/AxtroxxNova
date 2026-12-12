@@ -4,13 +4,27 @@
 
 | 项 | 值 |
 |---|---|
-| 版本 | `AxtroxxNova-B26.9`（小版本 0~9，满 10 归 0 且大版本 +1） |
+| 版本 | `AxtroxxNova-B27.0`（小版本 0~9，满 10 归 0 且大版本 +1） |
 | 注册模块 | 641（Forge；Nova 已冻结在 633） |
 | Nova 构建 | `./gradlew compileJava`（JDK21 / Gradle 9.6）通过 |
 | Forge 构建 | `./gradlew bundleForgeJar`（JDK17 / Gradle 7.6.4）通过 |
 | 产物 | `build/libs/AxtroxxNova-B25.3.jar`（102,035,729 B，含最小运行期依赖） |
 | JVM 校验 | Java 8 隔离 classpath（仅 mod jar + MC/Forge 库）加载 ok=8243 / other=0；缺失 35 项全为外部平台 API（launchwrapper/FML/Bukkit/Bungee/Sponge/Velocity），无项目类缺失 |
 | 未验证 | 无图形环境，未跑真实 Forge 客户端 / Android(Pojav) / Windows / Linux |
+
+## 2026-12-13 — 汇总 B26.1–B26.9 + 按键状态复位（B27.0，大版本）
+
+本轮大版本汇总 B26.1–B26.9 的全部修复，并新增「模拟按键不复位」整类问题：
+
+- HUD `hideGUI` 补齐（B26.1/B26.2，9 个 HUD），`hud_no_hidegui` 升为第十道门禁（B26.3）。
+- `TPAura - Augustus` / `AutoBlockFake - RavenB4` 补好友/队友/机器人过滤（B26.4/B26.5）。
+- `Crosshair` 新增 Rainbow（B26.6）；`Hitbox - RavenB4` 乘数上限 5.0→2.0（B26.7）。
+- `Piercing - Slinky` 视线向量 Z 轴符号修正；`MLGHelper - Augustus` 改判水桶并补 `-1` 落差偏移；`StaffDetector - Hypixel` 补 S3E 空值/世界判空（B26.8）。
+- `LegitReach` 改用 volatile 坐标 + 实体 ID，消除 Netty/主线程共用可变 `Vec3` 的竞态（B26.9）。
+- **模拟按键复位**（B27.0）：`LegitWTap`/`LegitScaffold`/`Twerk`/`Tweaks`/`LegitSprint`/`DisabledSprint`/`WatchdogJumpSprintHelper`/`BowAimbot`/`WatchdogPredictionNoSlow`/`WatchdogBypass`/`WatchdogTerrainSpeed`/`GrimServer19NoFall`/`VerusDownwards`/`MMCTower` 关闭或切模式时按 `GameSettings.isKeyDown`（物理输入）还原按键，不再把疾跑/跳跃/潜行/右键锁死。
+- `PacketlessDamageComponent` 补 `WorldChangeEvent` 复位与空判，避免全局 timer 停在自定义倍率。
+- `WatchdogJumpSprintHelper` 的 0.5 倍率改为「写过才复位」，不再覆盖其它模块的 timer。
+- Java 8 隔离 classpath：`ok=8243 / other=0`；`check_jar` 641/0，十道门禁全通过。
 
 ## 2026-12-13 — 修复：LegitReach 跨线程竞态（B26.9）
 

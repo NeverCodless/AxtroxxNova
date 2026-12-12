@@ -17,6 +17,14 @@ public class LegitSprint extends Mode<Scaffold> {
         }
     };
 
+    @Override
+    public void onDisable() {
+        // 模式被切走时同样要按物理输入还回疾跑键，否则 Scaffold 还开着但疾跑被永久锁死
+        if (aEg.gameSettings != null && aEg.gameSettings.cgG != null) {
+            aEg.gameSettings.cgG.setPressed(net.minecraft.client.settings.GameSettings.isKeyDown(aEg.gameSettings.cgG));
+        }
+    }
+
     public LegitSprint(String var1, Scaffold scaffold) {
         super(var1, scaffold);
     }

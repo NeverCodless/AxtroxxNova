@@ -40,8 +40,10 @@ public final class Tweaks extends Module {
 
     private void reset() {
         if (this.forced) {
-            // 之前是我们按下的，松开时清掉，避免潜行状态卡住
-            aEg.gameSettings.keyBindSneak.setPressed(false);
+            // 之前是我们按下的，恢复成物理键的真实状态（物理键仍按住时不能强置 false）
+            if (aEg.gameSettings != null && aEg.gameSettings.keyBindSneak != null) {
+                aEg.gameSettings.keyBindSneak.setPressed(GameSettings.isKeyDown(aEg.gameSettings.keyBindSneak));
+            }
             this.forced = false;
         }
         this.tick = 0;
