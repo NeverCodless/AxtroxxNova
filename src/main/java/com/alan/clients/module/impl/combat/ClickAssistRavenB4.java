@@ -60,7 +60,8 @@ public final class ClickAssistRavenB4 extends Module {
         if (aEg.thePlayer == null || aEg.theWorld == null || this.robot == null || aEg.currentScreen != null) {
             return;
         }
-        int button = event.cW() - 100;
+        // MouseButtonEvent 传原始键号 0/1；之前按 LWJGL 的 100+ 编码减 100，导致永远判成非法键
+        int button = event.cW();
         if ((button != 0 && button != 1) || !Mouse.isButtonDown(button) || this.activeButton != -1) {
             return;
         }

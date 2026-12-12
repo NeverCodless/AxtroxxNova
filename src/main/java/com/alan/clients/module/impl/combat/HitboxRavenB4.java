@@ -43,7 +43,8 @@ public final class HitboxRavenB4 extends Module {
 
     @EventLink
     public final Listener<MouseButtonEvent> onMouseButton = event -> {
-        if (aEg.thePlayer == null || aEg.theWorld == null || event.cW() != 100
+        // MouseButtonEvent 传的是原始键号：0=左键 1=右键 2=中键（不是 LWJGL 的 100+ 编码）
+        if (aEg.thePlayer == null || aEg.theWorld == null || event.cW() != 0
                 || !Mouse.isButtonDown(0) || aEg.currentScreen != null || aEg.thePlayer.isBlocking()
                 || this.multiplier.wo().doubleValue() <= 0.0) {
             return;

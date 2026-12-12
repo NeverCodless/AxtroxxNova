@@ -4,13 +4,20 @@
 
 | 项 | 值 |
 |---|---|
-| 版本 | `AxtroxxNova-B27.6`（小版本 0~9，满 10 归 0 且大版本 +1） |
+| 版本 | `AxtroxxNova-B27.7`（小版本 0~9，满 10 归 0 且大版本 +1） |
 | 注册模块 | 641（Forge；Nova 已冻结在 633） |
 | Nova 构建 | `./gradlew compileJava`（JDK21 / Gradle 9.6）通过 |
 | Forge 构建 | `./gradlew bundleForgeJar`（JDK17 / Gradle 7.6.4）通过 |
 | 产物 | `build/libs/AxtroxxNova-B25.3.jar`（102,035,729 B，含最小运行期依赖） |
 | JVM 校验 | Java 8 隔离 classpath（仅 mod jar + MC/Forge 库）加载 ok=8243 / other=0；缺失 35 项全为外部平台 API（launchwrapper/FML/Bukkit/Bungee/Sponge/Velocity），无项目类缺失 |
 | 未验证 | 无图形环境，未跑真实 Forge 客户端 / Android(Pojav) / Windows / Linux |
+
+## 2026-12-13 — 修复：两个模块的鼠标触发键位判错（B27.7）
+
+- `MouseButtonEvent` 派发的是**原始键号**（0=左键 1=右键 2=中键），`MCF` 与 `KeybindManager` 按这个约定工作正常。
+- 但 `Hitbox - RavenB4` 判 `cW() != 100`（按 LWJGL 的 100+ 编码），`ClickAssist - RavenB4` 做 `cW() - 100` 再判 0/1——两者拿到的永远是 0..5，条件恒假，**鼠标触发路径从未生效**。
+- 分别改为 `cW() != 0` 与直接用 `cW()`，与事件约定一致。
+- Java 8 隔离 classpath：`ok=8243 / other=0`；`check_jar` 641/0，十道门禁全通过。
 
 ## 2026-12-13 — 修复：配置/脚本写入的数值绕过范围夹取（B27.6）
 
