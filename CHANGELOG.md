@@ -4,13 +4,20 @@
 
 | 项 | 值 |
 |---|---|
-| 版本 | `AxtroxxNova-B26.3`（小版本 0~9，满 10 归 0 且大版本 +1） |
+| 版本 | `AxtroxxNova-B26.4`（小版本 0~9，满 10 归 0 且大版本 +1） |
 | 注册模块 | 641（Forge；Nova 已冻结在 633） |
 | Nova 构建 | `./gradlew compileJava`（JDK21 / Gradle 9.6）通过 |
 | Forge 构建 | `./gradlew bundleForgeJar`（JDK17 / Gradle 7.6.4）通过 |
 | 产物 | `build/libs/AxtroxxNova-B25.3.jar`（102,035,729 B，含最小运行期依赖） |
 | JVM 校验 | Java 8 隔离 classpath（仅 mod jar + MC/Forge 库）加载 ok=8243 / other=0；缺失 35 项全为外部平台 API（launchwrapper/FML/Bukkit/Bungee/Sponge/Velocity），无项目类缺失 |
 | 未验证 | 无图形环境，未跑真实 Forge 客户端 / Android(Pojav) / Windows / Linux |
+
+## 2026-12-12 — 深度检查修复：TPAura 会瞬移打队友（B26.4）
+
+- `TPAuraAugustus` 自写目标循环，`validType` 只判实体类型，**没有好友/队友/机器人过滤** → 会瞬移攻击自己人。
+- 补齐：玩家目标需通过 FriendManager、PlayerUtil.sameTeam、TeamsAugustus、BotManager、AntiBotAugustus 过滤（与 TargetComponent 及同族 KillAura 变体一致）。
+- 顺带核查：`KillAuraAugustus` 走 `TargetComponent`（已含完整过滤）；`Animations` 的 16 种 Block Animation 为真实实现、无持久状态。
+- Java 8 隔离 classpath：`ok=8243 / other=0`；`check_jar` 641/0，十道门禁全通过。
 
 ## 2026-12-12 — 工具：check_jar 增加 hideGUI 门禁（B26.3）
 

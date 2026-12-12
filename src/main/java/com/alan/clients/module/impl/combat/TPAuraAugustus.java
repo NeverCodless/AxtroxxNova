@@ -74,8 +74,25 @@ public final class TPAuraAugustus extends Module {
     };
 
     private boolean validType(EntityLivingBase living) {
-        return living instanceof EntityPlayer && this.targetPlayers.wo()
-                || living instanceof EntityMob && this.targetMobs.wo()
+        if (living instanceof net.minecraft.entity.player.EntityPlayer) {
+            if (!this.targetPlayers.wo()) {
+                return false;
+            }
+            // 与其它瞄准模块一致：跳过好友、队友、机器人，避免瞬移打自己人
+            if (com.alan.clients.util.social.FriendManager.isFriend(living.getName())
+                    || com.alan.clients.util.player.PlayerUtil.sameTeam(living)
+                    || com.alan.clients.module.impl.combat.TeamsAugustus.isTeammate(living)) {
+                return false;
+            }
+            if (com.alan.clients.Client.a != null && com.alan.clients.Client.a.getBotManager().a(living)) {
+                return false;
+            }
+            if (com.alan.clients.module.impl.combat.AntiBotAugustus.isBot(living)) {
+                return false;
+            }
+            return true;
+        }
+        return living instanceof EntityMob && this.targetMobs.wo()
                 || living instanceof EntityAnimal && this.targetAnimals.wo();
     }
 
