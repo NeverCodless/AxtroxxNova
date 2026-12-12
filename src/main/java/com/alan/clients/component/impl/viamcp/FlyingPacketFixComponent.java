@@ -21,7 +21,7 @@ import net.minecraft.network.play.client.C16PacketClientStatus.EnumState;
 import net.minecraft.network.play.client.C16PacketClientStatus;
 
 public final class FlyingPacketFixComponent extends Component {
-    public static double il = 0.0;
+    public static volatile double il = 0.0;
     private boolean im;
     @EventLink(value = 0)
     public final Listener<PacketSendEvent> onPacketSend = var1 -> {

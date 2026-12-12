@@ -15,12 +15,12 @@ import net.minecraft.network.play.client.C16PacketClientStatus;
 import net.minecraft.network.play.client.m;
 
 public final class BadPacketsComponent extends Component {
-    private static boolean cI;
-    private static boolean cJ;
-    private static boolean cK;
-    private static boolean cL;
-    private static boolean cM;
-    private static boolean cN;
+    private static volatile boolean cI;
+    private static volatile boolean cJ;
+    private static volatile boolean cK;
+    private static volatile boolean cL;
+    private static volatile boolean cM;
+    private static volatile boolean cN;
     @EventLink(value = 4)
     public final Listener<PacketSendEvent> onPacketSend = var0 -> {
         if (aEg.thePlayer == null) {

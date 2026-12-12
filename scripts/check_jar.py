@@ -354,13 +354,15 @@ def main() -> None:
     # 门禁 13：PacketReceive(Netty 线程) 里写的 static 字段必须 volatile，否则主线程可能读不到
     static_vis = []
     static_decl = re.compile(r'\bstatic\s+(?!final)(?!volatile)(boolean|int|long|float|double)\s+(\w+)\s*[;=]')
-    recv_listener = re.compile(r'Listener<[^>]*PacketReceiveEvent[^>]*>\s+\w+\s*=')
-    for dirpath, _, filenames in os.walk(IMPL):
-        for f in filenames:
+    recv_listener = re.compile(r'Listener<[^>]*Packet(?:Receive|Send)Event[^>]*>\s+\w+\s*=')
+    COMPONENTS = os.path.join(ROOT, "src", "main", "java", "com", "alan", "clients", "component", "impl")
+    for scan_root in (IMPL, COMPONENTS):
+        for dirpath, _, filenames in os.walk(scan_root):
+          for f in filenames:
             if not f.endswith(".java"):
                 continue
             text = open(os.path.join(dirpath, f), encoding="utf-8", errors="ignore").read()
-            if "PacketReceiveEvent" not in text:
+            if "PacketReceiveEvent" not in text and "PacketSendEvent" not in text:
                 continue
             names = [m.group(2) for m in static_decl.finditer(text)]
             if not names:

@@ -87,7 +87,7 @@ public class Breaker extends Module {
     public static Vector3d lastBlock;
     public static Vector3d home;
     private int breakCooldownTicks;
-    public static boolean spoofingGround;
+    public static volatile boolean spoofingGround;
     public static boolean bedBroken;
     public static volatile boolean breakingBed = false;
     private int lastDiggingTick;

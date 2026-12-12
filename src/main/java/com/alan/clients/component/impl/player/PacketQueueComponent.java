@@ -21,10 +21,10 @@ import net.minecraft.network.status.client.C01PacketPing;
 import rip.vantage.commons.util.time.StopWatch;
 
 public final class PacketQueueComponent extends Component {
-    private static boolean cP = true;
+    private static volatile boolean cP = true;
     public static final ConcurrentLinkedQueue<Packet<?>> cQ = new ConcurrentLinkedQueue<>();
-    public static boolean cR;
-    public static boolean cS;
+    public static volatile boolean cR;
+    public static volatile boolean cS;
     public static ArrayList<Class<?>> cT = new ArrayList<>();
     public static StopWatch cU = new StopWatch();
     @EventLink(value = 0)

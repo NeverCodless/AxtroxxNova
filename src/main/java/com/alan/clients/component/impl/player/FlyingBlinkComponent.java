@@ -12,7 +12,7 @@ import net.minecraft.network.play.client.C03PacketPlayer;
 
 public class FlyingBlinkComponent extends Component {
     public static final ConcurrentLinkedQueue<Packet<?>> dA = new ConcurrentLinkedQueue<>();
-    public static boolean cR;
+    public static volatile boolean cR;
     @EventLink(value = 1)
     public final Listener<PacketSendEvent> onPacketSend = var0 -> {
         if (aEg.thePlayer == null) {

@@ -28,7 +28,7 @@ import net.minecraft.util.BlockPos;
 import net.minecraft.util.EnumFacing;
 
 public final class ItemDamageComponent extends Component {
-    public static boolean active;
+    public static volatile boolean active;
     private static boolean stop;
     private static int dl;
     private static int dm;
