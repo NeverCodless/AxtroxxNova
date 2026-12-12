@@ -71,19 +71,16 @@ public class BooleanValue extends Value<Boolean> {
 
     @Override
     public void setValueAsObject(Object valueAsObject) {
-        if (this.mode != null && this.wq() != null) {
-            this.mode.onDisable();
+        // unregister() 内部已经会调 onDisable()、a() 内部已经会调 onEnable()；
+        // 之前再手动补一次，等于每个开关都执行两遍 onDisable/onEnable（会重复扣包/重复复位状态）
+        boolean moduleEnabled = this.mode != null && this.wq() != null && ((Module)this.wq()).isEnabled();
+        if (moduleEnabled) {
             this.mode.unregister();
         }
 
         super.setValueAsObject(valueAsObject);
-        if (this.mode != null && this.wq() != null && ((Module)this.wq()).isEnabled() && this.wo()) {
-            if (this.wo()) {
-                this.mode.a();
-                this.mode.onEnable();
-            } else {
-                this.mode.onDisable();
-            }
+        if (moduleEnabled && this.wo()) {
+            this.mode.a();
         }
     }
 

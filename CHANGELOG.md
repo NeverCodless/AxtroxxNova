@@ -4,13 +4,20 @@
 
 | 项 | 值 |
 |---|---|
-| 版本 | `AxtroxxNova-B27.8`（小版本 0~9，满 10 归 0 且大版本 +1） |
+| 版本 | `AxtroxxNova-B27.9`（小版本 0~9，满 10 归 0 且大版本 +1） |
 | 注册模块 | 641（Forge；Nova 已冻结在 633） |
 | Nova 构建 | `./gradlew compileJava`（JDK21 / Gradle 9.6）通过 |
 | Forge 构建 | `./gradlew bundleForgeJar`（JDK17 / Gradle 7.6.4）通过 |
 | 产物 | `build/libs/AxtroxxNova-B25.3.jar`（102,035,729 B，含最小运行期依赖） |
 | JVM 校验 | Java 8 隔离 classpath（仅 mod jar + MC/Forge 库）加载 ok=8243 / other=0；缺失 35 项全为外部平台 API（launchwrapper/FML/Bukkit/Bungee/Sponge/Velocity），无项目类缺失 |
 | 未验证 | 无图形环境，未跑真实 Forge 客户端 / Android(Pojav) / Windows / Linux |
+
+## 2026-12-13 — 修复：BooleanValue 开关子模式时生命周期执行两遍（B27.9）
+
+- `BooleanValue.setValueAsObject`（配置加载、后端同步都走这条路径）先手动 `mode.onDisable()` 再 `mode.unregister()`，而 `unregister()` 内部本来就调 `onDisable()`；启用分支又 `mode.a()`（内部调 `onEnable()`）后再补一次 `onEnable()`。
+- 结果：每次切换带子模式的布尔开关，子模式的 `onDisable`/`onEnable` 各执行两次——重复扣包、重复复位全局状态（如 timer、crd）、重复注册/解绑监听器。
+- 改为只调用 `unregister()` / `a()`，生命周期回到 `Mode` 自身的配对逻辑。
+- Java 8 隔离 classpath：`ok=8243 / other=0`；`check_jar` 641/0，十道门禁全通过。
 
 ## 2026-12-13 — 修复：AttackEvent 目标可被上游置空（B27.8）
 
