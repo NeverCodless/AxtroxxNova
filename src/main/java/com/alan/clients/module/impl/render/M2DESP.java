@@ -55,6 +55,9 @@ extends Module {
     private final BooleanValue glow = new BooleanValue("Glow", (Module)this, (Boolean)false);
     @EventLink
     public final Listener<Render2DEvent> onRender2D = render2DEvent -> {
+        if (aEg.gameSettings == null || aEg.gameSettings.hideGUI) {
+            return;
+        }
         List<EntityLivingBase> list = TargetComponent.renderCached(((Boolean)this.player.wo()).booleanValue(), ((Boolean)this.invisibles.wo()).booleanValue(), ((Boolean)this.animals.wo()).booleanValue(), ((Boolean)this.mobs.wo()).booleanValue(), ((Boolean)this.playerTeammates.wo()).booleanValue(), true);
         if (M2DESP.aEg.gameSettings.thirdPersonView != 0) {
             list.add(M2DESP.aEg.thePlayer);

@@ -90,7 +90,8 @@ public final class DamageTagsRavenB4 extends Module {
 
     @EventLink
     public final Listener<Render2DEvent> onRender2D = event -> {
-        if (this.tags.isEmpty() || aEg.thePlayer == null) {
+        if (this.tags.isEmpty() || aEg.thePlayer == null
+                || aEg.gameSettings == null || aEg.gameSettings.hideGUI) {
             return;
         }
         long now = System.currentTimeMillis();

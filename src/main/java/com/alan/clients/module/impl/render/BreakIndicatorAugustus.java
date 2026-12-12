@@ -38,7 +38,8 @@ public final class BreakIndicatorAugustus extends Module {
 
     @EventLink
     public final Listener<Render2DEvent> onRender2D = event -> {
-        if (aEg.playerController == null || aEg.objectMouseOver == null
+        if (aEg.gameSettings == null || aEg.gameSettings.hideGUI
+                || aEg.playerController == null || aEg.objectMouseOver == null
                 || !aEg.playerController.isHittingBlock
                 || aEg.objectMouseOver.typeOfHit != MovingObjectType.BLOCK) {
             return;

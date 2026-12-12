@@ -220,7 +220,8 @@ public final class AutoBlockInMyau extends Module {
 
     @EventLink
     public final Listener<Render2DEvent> onRender2D = event -> {
-        if (!this.showProgress.wo() || aEg.currentScreen != null) {
+        if (!this.showProgress.wo() || aEg.currentScreen != null
+                || aEg.gameSettings == null || aEg.gameSettings.hideGUI) {
             return;
         }
         ScaledResolution sr = event.getScaledResolution();
