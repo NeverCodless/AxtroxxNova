@@ -97,6 +97,10 @@ public class WatchdogFireBall2LongJump extends Mode<LongJump> {
                     this.previousSlot = aEg.thePlayer.inventory.currentItem;
                     if (aEg.thePlayer.cqL > 1) {
                         aEg.thePlayer.inventory.currentItem = i;
+                        // 只改本地槽位服务端不知道，紧接着的 C08 会按旧槽校验
+                        if (aEg.playerController != null) {
+                            aEg.playerController.syncCurrentPlayItem();
+                        }
                     }
                 }
             }
@@ -109,6 +113,9 @@ public class WatchdogFireBall2LongJump extends Mode<LongJump> {
             } else if (this.stage == 2 && this.previousSlot != -1) {
                 aEg.thePlayer.inventory.currentItem = this.previousSlot;
                 this.previousSlot = -1;
+                if (aEg.playerController != null) {
+                    aEg.playerController.syncCurrentPlayItem();
+                }
             }
 
             if (this.velocityTicks > 1) {
@@ -230,6 +237,9 @@ public class WatchdogFireBall2LongJump extends Mode<LongJump> {
 
         if (aEg.thePlayer != null && this.previousSlot != -1) {
             aEg.thePlayer.inventory.currentItem = this.previousSlot;
+            if (aEg.playerController != null) {
+                aEg.playerController.syncCurrentPlayItem();
+            }
         }
 
         this.velocityTicks = this.previousSlot = -1;

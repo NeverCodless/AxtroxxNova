@@ -4,13 +4,24 @@
 
 | 项 | 值 |
 |---|---|
-| 版本 | `AxtroxxNova-B31.9`（小版本 0~9，满 10 归 0 且大版本 +1） |
+| 版本 | `AxtroxxNova-B32.0`（小版本 0~9，满 10 归 0 且大版本 +1） |
 | 注册模块 | 641（Forge；Nova 已冻结在 633） |
 | Nova 构建 | `./gradlew compileJava`（JDK21 / Gradle 9.6）通过 |
 | Forge 构建 | `./gradlew bundleForgeJar`（JDK17 / Gradle 7.6.4）通过 |
 | 产物 | `build/libs/AxtroxxNova-B25.3.jar`（102,035,729 B，含最小运行期依赖） |
 | JVM 校验 | Java 8 隔离 classpath（仅 mod jar + MC/Forge 库）加载 ok=8243 / other=0；缺失 35 项全为外部平台 API（launchwrapper/FML/Bukkit/Bungee/Sponge/Velocity），无项目类缺失 |
 | 未验证 | 无图形环境，未跑真实 Forge 客户端 / Android(Pojav) / Windows / Linux |
+
+## 2026-12-13 — 汇总 B31.1–B31.9（B32.0，大版本）
+
+本轮大版本汇总 B31.1–B31.9，主线是"配置能存住、槽位能同步、渲染不串状态"：
+
+- 配置：颜色通道夹到 0..255（B31.1）；`StringValue`/`DragValue` 为 null 时不再让整份保存失败（B31.2）。
+- 生命周期：`VPN Status` 不再在 `onEnable` 里递归 `toggle()`（B31.3）。
+- **切槽不发 C09**：`ThrowableAura`（B30.1）、`WatchdogFlight` 与两个 FireBall LongJump、`ScaffoldBase` 关闭还原，全部补同步，否则服务端按旧槽校验、物品用不出来。
+- 性能：`BloxdFlight`/`WatchdogJumpSprint` 每 tick 的 `new Random()` 改进、`Chat` 每帧背景色提为常量、`Sprint` 重复扫剑槽（B31.5/B31.7/B31.8）。
+- 门禁从十四道扩到**十六道**：新增 `gl_unbalanced`（矩阵栈配平）、`gl_state_leak`（disable 状态必须复位/有 pushAttrib 保护），均做负向测试。
+- Java 8 隔离 classpath：`ok=8243 / other=0`；`check_jar` 641/0，十六道门禁全通过。
 
 ## 2026-12-13 — 修复：WatchdogFlight 切槽不发 C09（B31.9）
 

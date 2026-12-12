@@ -398,6 +398,8 @@ public abstract class ScaffoldBase extends Module {
         this.releaseSneak();
         if (aEg.thePlayer != null && this.lastSlot != -1) {
             aEg.thePlayer.inventory.currentItem = this.lastSlot;
+            // 关闭时切回原槽同样要同步，否则服务端一直停留在方块槽
+            PacketUtil.send(new l(this.lastSlot));
             this.lastSlot = -1;
         }
     }
