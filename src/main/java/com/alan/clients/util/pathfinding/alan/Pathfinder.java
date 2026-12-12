@@ -21,7 +21,16 @@ import rip.vantage.commons.util.time.StopWatch;
 
 public class Pathfinder extends ArrayList<Path> implements InstanceAccess {
     public static int aNu = 100;
-    public Point aNv = new Point((int)aEg.thePlayer.posX, (int)aEg.thePlayer.posY, (int)aEg.thePlayer.posZ);
+    /**
+     * 原实现每次 run() 都 Executors.newFixedThreadPool(1) 且从不 shutdown：
+     * 每寻路一次泄漏一个非守护线程池，关游戏后 JVM 退不出去。改为共享守护池。
+     */
+    private static final java.util.concurrent.ExecutorService WORKER =
+            Executors.newSingleThreadExecutor(ThreadUtil.daemon("Axtroxx-Pathfinder"));
+    public Point aNv = new Point(
+            aEg.thePlayer == null ? 0 : (int)aEg.thePlayer.posX,
+            aEg.thePlayer == null ? 0 : (int)aEg.thePlayer.posY,
+            aEg.thePlayer == null ? 0 : (int)aEg.thePlayer.posZ);
     public Point aNw;
     private final PathGrid aNx = new PathGrid(100, this.aNv);
     private final PathGrid aNy = new PathGrid(100, this.aNv);
@@ -43,7 +52,7 @@ public class Pathfinder extends ArrayList<Path> implements InstanceAccess {
     }
 
     public void run() {
-        Executors.newFixedThreadPool(1).execute(() -> {
+        WORKER.execute(() -> {
             StopWatch a = new StopWatch();
 
             while (this.aNz == null && !a.T(this.aNC ? 15000L : 50L)) {

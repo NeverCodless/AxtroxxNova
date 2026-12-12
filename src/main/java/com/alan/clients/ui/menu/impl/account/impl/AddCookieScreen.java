@@ -53,7 +53,7 @@ public class AddCookieScreen extends GuiScreen implements InstanceAccess {
     private static final Gson gson = new Gson();
     private static final Runnable TEXT_BOX_RUNNABLE = () -> usernameBox.setSelected(true);
     private static final Runnable CANCEL_RUNNABLE = () -> aEg.displayGuiScreen(new AccountManagerScreen(reference));
-    private static final Runnable SELECT_FILE_RUNNABLE = () -> new Thread(() -> {
+    private static final Runnable SELECT_FILE_RUNNABLE = () -> daemon("Cookie file picker", () -> {
         FileDialog filedialog = new FileDialog((Frame)null, "Select Cookie File");
         filedialog.setMode(0);
         File file1 = LocaltsOrderStore.g(600000L);
@@ -84,8 +84,8 @@ public class AddCookieScreen extends GuiScreen implements InstanceAccess {
         } else {
             filedialog.dispose();
         }
-    }, "Select Cookie File").start();
-    private static final Runnable LOGIN_RUNNABLE = () -> new Thread(
+    }).start();
+    private static final Runnable LOGIN_RUNNABLE = () -> daemon("Cookie login thread", 
             () -> {
                 try {
                     if (cookie_string.length != 0) {
@@ -189,8 +189,7 @@ public class AddCookieScreen extends GuiScreen implements InstanceAccess {
                     System.out.println("[DEBUG] Exception during login: " + exception.getMessage());
                     text_to_render = "Invalid Account";
                 }
-            },
-            "Login To Cookie"
+            }
         )
         .start();
     private static final Runnable BACKGROUND_RUNNABLE = () -> {
@@ -261,5 +260,12 @@ public class AddCookieScreen extends GuiScreen implements InstanceAccess {
         this.menuButtons[3] = new MenuTextButton(vector2d.x + short1 / 2 * 1.5 + b1, vector2d.y + (b0 + b1) * 2, short1 / 2 * 0.5 - b1, b0, CANCEL_RUNNABLE, "Cancel");
         this.animation = new Animation(Easing.EASE_OUT_QUINT, 600L);
         this.animation.setStartValue(-200.0);
+    }
+
+    /** 后台 UI 线程统一走守护线程：登录或文件对话框卡住时不会阻止 JVM 退出 */
+    private static Thread daemon(String name, Runnable runnable) {
+        Thread thread = new Thread(runnable, name);
+        thread.setDaemon(true);
+        return thread;
     }
 }

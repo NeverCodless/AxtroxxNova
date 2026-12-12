@@ -4,13 +4,19 @@
 
 | 项 | 值 |
 |---|---|
-| 版本 | `AxtroxxNova-B29.0`（小版本 0~9，满 10 归 0 且大版本 +1） |
+| 版本 | `AxtroxxNova-B29.1`（小版本 0~9，满 10 归 0 且大版本 +1） |
 | 注册模块 | 641（Forge；Nova 已冻结在 633） |
 | Nova 构建 | `./gradlew compileJava`（JDK21 / Gradle 9.6）通过 |
 | Forge 构建 | `./gradlew bundleForgeJar`（JDK17 / Gradle 7.6.4）通过 |
 | 产物 | `build/libs/AxtroxxNova-B25.3.jar`（102,035,729 B，含最小运行期依赖） |
 | JVM 校验 | Java 8 隔离 classpath（仅 mod jar + MC/Forge 库）加载 ok=8243 / other=0；缺失 35 项全为外部平台 API（launchwrapper/FML/Bukkit/Bungee/Sponge/Velocity），无项目类缺失 |
 | 未验证 | 无图形环境，未跑真实 Forge 客户端 / Android(Pojav) / Windows / Linux |
+
+## 2026-12-13 — 修复：线程泄漏与关不掉的进程（B29.1）
+
+- `Pathfinder.run()` 每次寻路都 `Executors.newFixedThreadPool(1)` 且**从不 shutdown**：每寻路一次泄漏一个**非守护**线程池，关游戏后 JVM 退不出去。改为共享守护线程池；构造期 `thePlayer` 为空时不再 NPE。
+- 账号/配置相关 UI 线程全部是裸 `new Thread(...)`（非守护）：`ScriptScreen` 在线配置拉取、`AddCrackedScreen` 随机名、`AddSessionIDScreen` 登录、`AddCookieScreen` 文件选择/登录、`AddLocaltsScreen` 订单/状态/库存/购买/商品加载。网络或文件对话框卡住时游戏关不掉，统一改走守护线程。
+- Java 8 隔离 classpath：`ok=8243 / other=0`；`check_jar` 641/0，十道门禁全通过。
 
 ## 2026-12-13 — 汇总 B28.1–B28.9 + onEnable 空判（B29.0，大版本）
 

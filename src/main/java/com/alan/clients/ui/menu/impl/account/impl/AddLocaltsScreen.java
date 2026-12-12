@@ -109,7 +109,7 @@ public class AddLocaltsScreen extends GuiScreen implements MenuColors, InstanceA
         apiKeyBox.setSelected(false);
     };
     private static final Runnable CANCEL_RUNNABLE = () -> aEg.displayGuiScreen(new AccountManagerScreen(reference));
-    private static final Runnable OPEN_LATEST_ORDER_RUNNABLE = () -> new Thread(() -> {
+    private static final Runnable OPEN_LATEST_ORDER_RUNNABLE = () -> daemon("Localts latest order thread", () -> {
         String s = apiKeyBox.text.trim();
         if (s.isEmpty()) {
             statusMessage = "Enter your Localts API key first";
@@ -139,7 +139,7 @@ public class AddLocaltsScreen extends GuiScreen implements MenuColors, InstanceA
                 statusColor = Color.YELLOW;
             }
         }
-    }, "Localts latest order thread").start();
+    }).start();
     private static final Runnable CYCLE_PRODUCT_RUNNABLE = () -> {
         if (products.isEmpty()) {
             refreshProducts(true);
@@ -148,7 +148,7 @@ public class AddLocaltsScreen extends GuiScreen implements MenuColors, InstanceA
             LocaltsConfig.bw(selectedProduct().aFC);
         }
     };
-    private static final Runnable CHECK_STATUS_RUNNABLE = () -> new Thread(() -> {
+    private static final Runnable CHECK_STATUS_RUNNABLE = () -> daemon("Localts status check thread", () -> {
         String s = apiKeyBox.text.trim();
         if (s.isEmpty()) {
             statusMessage = "Enter your Localts API key first";
@@ -156,8 +156,8 @@ public class AddLocaltsScreen extends GuiScreen implements MenuColors, InstanceA
         } else {
             refreshAccountSummary(s, true);
         }
-    }, "Localts status check thread").start();
-    private static final Runnable CHECK_STOCK_RUNNABLE = () -> new Thread(() -> {
+    }).start();
+    private static final Runnable CHECK_STOCK_RUNNABLE = () -> daemon("Localts stock check thread", () -> {
         statusMessage = "Refreshing Localts products...";
         statusColor = Color.YELLOW;
         refreshProducts(false);
@@ -166,7 +166,7 @@ public class AddLocaltsScreen extends GuiScreen implements MenuColors, InstanceA
             statusMessage = aew.aFD + " | Stock: " + aew.aFH + " | " + aew.aFG + " credits each";
             statusColor = aew.aFH > 0 ? Color.GREEN : Color.RED;
         }
-    }, "Localts stock check thread").start();
+    }).start();
     private static final Runnable PURCHASE_RUNNABLE = () -> {
         String s = apiKeyBox.text.trim();
         if (s.isEmpty()) {
@@ -194,7 +194,7 @@ public class AddLocaltsScreen extends GuiScreen implements MenuColors, InstanceA
                 statusColor = Color.YELLOW;
             } else {
                 LocaltsConfig.bv(s);
-                new Thread(() -> purchase(s, aew, i), "Localts purchase thread").start();
+                daemon("Localts purchase thread", () -> purchase(s, aew, i)).start();
             }
         }
     };
@@ -531,9 +531,9 @@ public class AddLocaltsScreen extends GuiScreen implements MenuColors, InstanceA
         isPurchasing = false;
         productModalOpen = false;
         productPage = 0;
-        new Thread(() -> refreshProducts(true), "Localts product load thread").start();
+        daemon("Localts product load thread", () -> refreshProducts(true)).start();
         if (!s.isEmpty()) {
-            new Thread(() -> refreshAccountSummary(s, false), "Localts account load thread").start();
+            daemon("Localts account load thread", () -> refreshAccountSummary(s, false)).start();
         }
     }
 
@@ -861,5 +861,12 @@ public class AddLocaltsScreen extends GuiScreen implements MenuColors, InstanceA
 
     private static String shorten(String var0, int var1) {
         return var0.length() <= var1 ? var0 : var0.substring(0, var1 - 3) + "...";
+    }
+
+    /** 账号/配置等后台 UI 线程统一走守护线程：登录或网络卡住时不会阻止 JVM 退出 */
+    private static Thread daemon(String name, Runnable runnable) {
+        Thread thread = new Thread(runnable, name);
+        thread.setDaemon(true);
+        return thread;
     }
 }

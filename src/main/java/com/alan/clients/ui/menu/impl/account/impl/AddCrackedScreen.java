@@ -31,12 +31,12 @@ public class AddCrackedScreen extends GuiScreen implements InstanceAccess {
     private Animation animation;
     private static final Runnable TEXT_BOX_RUNNABLE = () -> usernameBox.setSelected(true);
     private static final Runnable CANCEL_RUNNABLE = () -> aEg.displayGuiScreen(new AccountManagerScreen(reference));
-    private static final Runnable GENERATE_RANDOM_RUNNABLE = () -> new Thread(() -> {
+    private static final Runnable GENERATE_RANDOM_RUNNABLE = () -> daemon("Account generation thread", () -> {
         String s = UsernameGenerator.sy();
         if (s != null && validate(s)) {
             usernameBox.bW(s);
         }
-    }, "Account generation thread").start();
+    }).start();
     private static final Runnable ADD_RUNNABLE = () -> {
         String s = usernameBox.text;
         if (validate(s)) {
@@ -129,5 +129,12 @@ public class AddCrackedScreen extends GuiScreen implements InstanceAccess {
             return true;
         }
         return false;
+    }
+
+    /** 账号/配置等后台 UI 线程统一走守护线程：登录或网络卡住时不会阻止 JVM 退出 */
+    private static Thread daemon(String name, Runnable runnable) {
+        Thread thread = new Thread(runnable, name);
+        thread.setDaemon(true);
+        return thread;
     }
 }

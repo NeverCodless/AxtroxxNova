@@ -176,7 +176,7 @@ InstanceAccess {
             return true;
         }).collect(Collectors.toCollection(ArrayList::new));
         VantageNetwork.aKB().aKK().sendMessage(new rip.vantage.commons.packet.impl.client.community.C2SPacketConfigListRequest().aJk());
-        new Thread(() -> {
+        daemon("Axtroxx-OnlineConfigs", () -> {
             ArrayList<Triple<String, String, String>> arrayList = this.qi();
             this.azF.clear();
             arrayList.forEach(ajt2 -> this.azF.add(new ConfigCard("Click to load", (String)ajt2.getFirst(), () -> VantageNetwork.aKB().aKK().sendMessage(new C2SPacketConfig(NetworkUtil.aY("https://raw.githubusercontent.com/axtroxxllc/AxtroxxOnlineConfigs/main/" + ((String)ajt2.getFirst()).toLowerCase() + ".json")).aJk()))));
@@ -284,5 +284,12 @@ InstanceAccess {
     @Generated
     public void setAnimation(Animation animation) {
         this.animation = animation;
+    }
+
+    /** 账号/配置等后台 UI 线程统一走守护线程：登录或网络卡住时不会阻止 JVM 退出 */
+    private static Thread daemon(String name, Runnable runnable) {
+        Thread thread = new Thread(runnable, name);
+        thread.setDaemon(true);
+        return thread;
     }
 }

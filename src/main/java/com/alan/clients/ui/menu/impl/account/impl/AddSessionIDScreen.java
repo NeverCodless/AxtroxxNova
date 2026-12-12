@@ -49,7 +49,7 @@ public class AddSessionIDScreen extends GuiScreen implements InstanceAccess {
     private static String statusMessage = "Enter Session- or Refresh-Token";
     private static final Runnable FOCUS_BOX = () -> sessionBox.setSelected(true);
     private static final Runnable CANCEL = () -> aEg.displayGuiScreen(new AccountManagerScreen(reference));
-    private static final Runnable LOGIN = () -> new Thread(() -> {
+    private static final Runnable LOGIN = () -> daemon("Session Login Thread", () -> {
         String s = sessionBox.text.trim();
         if (s.isEmpty()) {
             statusMessage = "Nothing to log in with";
@@ -81,7 +81,7 @@ public class AddSessionIDScreen extends GuiScreen implements InstanceAccess {
 
             CANCEL.run();
         }
-    }, "Session Login Thread").start();
+    }).start();
     private static final Runnable PASTE_AND_LOGIN = () -> {
         try {
             String s = com.alan.clients.util.ClipboardUtil.get();
@@ -274,5 +274,12 @@ public class AddSessionIDScreen extends GuiScreen implements InstanceAccess {
                 return new String[]{jsonobject.get("name").getAsString(), jsonobject.get("id").getAsString()};
             }
         }
+    }
+
+    /** 账号/配置等后台 UI 线程统一走守护线程：登录或网络卡住时不会阻止 JVM 退出 */
+    private static Thread daemon(String name, Runnable runnable) {
+        Thread thread = new Thread(runnable, name);
+        thread.setDaemon(true);
+        return thread;
     }
 }
