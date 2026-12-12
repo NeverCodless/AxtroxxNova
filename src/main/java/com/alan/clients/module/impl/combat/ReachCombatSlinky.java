@@ -48,10 +48,12 @@ public final class ReachCombatSlinky extends Module {
         }
         double reach = this.distance.wo().doubleValue();
         Vec3 eyes = aEg.thePlayer.getPositionEyes(1.0F);
-        float yaw = (float)Math.toRadians(-aEg.thePlayer.pl - 180.0F);
-        float pitch = (float)Math.toRadians(-aEg.thePlayer.rotationPitch);
+        // MC Entity#getVectorForRotation：look=(-sin(yaw)cos(pitch), -sin(pitch), cos(yaw)cos(pitch))；
+        // 之前用 -yaw-180 推导，X/Y 都对但 Z 符号反，射线会落到沿 Z 轴的镜像方向
+        float yaw = (float)Math.toRadians(aEg.thePlayer.pl);
+        float pitch = (float)Math.toRadians(aEg.thePlayer.rotationPitch);
         float cosPitch = MathHelper.cos(pitch);
-        Vec3 look = new Vec3(-MathHelper.sin(yaw) * cosPitch, MathHelper.sin(pitch), MathHelper.cos(yaw) * cosPitch);
+        Vec3 look = new Vec3(-MathHelper.sin(yaw) * cosPitch, -MathHelper.sin(pitch), MathHelper.cos(yaw) * cosPitch);
         Vec3 end = eyes.addVector(look.xCoord * reach, look.yCoord * reach, look.zCoord * reach);
         AxisAlignedBB scan = aEg.thePlayer.getEntityBoundingBox().addCoord(look.xCoord * reach, look.yCoord * reach, look.zCoord * reach)
                 .expand(1.0, 1.0, 1.0);

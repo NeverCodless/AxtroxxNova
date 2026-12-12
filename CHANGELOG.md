@@ -4,13 +4,20 @@
 
 | 项 | 值 |
 |---|---|
-| 版本 | `AxtroxxNova-B27.0`（小版本 0~9，满 10 归 0 且大版本 +1） |
+| 版本 | `AxtroxxNova-B27.1`（小版本 0~9，满 10 归 0 且大版本 +1） |
 | 注册模块 | 641（Forge；Nova 已冻结在 633） |
 | Nova 构建 | `./gradlew compileJava`（JDK21 / Gradle 9.6）通过 |
 | Forge 构建 | `./gradlew bundleForgeJar`（JDK17 / Gradle 7.6.4）通过 |
 | 产物 | `build/libs/AxtroxxNova-B25.3.jar`（102,035,729 B，含最小运行期依赖） |
 | JVM 校验 | Java 8 隔离 classpath（仅 mod jar + MC/Forge 库）加载 ok=8243 / other=0；缺失 35 项全为外部平台 API（launchwrapper/FML/Bukkit/Bungee/Sponge/Velocity），无项目类缺失 |
 | 未验证 | 无图形环境，未跑真实 Forge 客户端 / Android(Pojav) / Windows / Linux |
+
+## 2026-12-13 — 修复：其余射线模块的视线向量（B27.1）
+
+- B26.8 只修了 `Piercing`，同类推导还有 5 个模块：`Hitbox - RavenB4`、`Reach - RavenB4`、`Hitboxes - Slinky`、`Hitboxes Weapon - Slinky`、`Reach Combat - Slinky`。它们都用 `-yaw-180` 推视线，X/Y 正确但 **Z 分量符号反**，射线实际落在沿 Z 轴的镜像方向——表现为"准星对着人却选不中/选到反方向"。
+- 统一改为 MC `Entity#getVectorForRotation` 公式（`look=(-sin(yaw)cos(pitch), -sin(pitch), cos(yaw)cos(pitch))`）。
+- `Velocity Combat - Slinky` / `Velocity Reduce - Slinky` 的 FOV 判定同样写错：改为参考实现的 `facing = -yaw*PI/180 - PI`，`dot = sin(facing)*motionX + cos(facing)*motionZ`，否则"只减正面击退"会按镜像方向判角。
+- Java 8 隔离 classpath：`ok=8243 / other=0`；`check_jar` 641/0，十道门禁全通过。
 
 ## 2026-12-13 — 汇总 B26.1–B26.9 + 按键状态复位（B27.0，大版本）
 

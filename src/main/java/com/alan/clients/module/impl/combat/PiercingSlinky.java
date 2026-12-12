@@ -137,7 +137,7 @@ public final class PiercingSlinky extends Module {
     private List<Hit> rayTraceEntities() {
         Vec3 eyes = aEg.thePlayer.getPositionEyes(1.0F);
         // 直接用 MC 的 Entity#getLook 公式：lookX=-sin(yaw)cos(pitch)，lookY=-sin(pitch)，lookZ=cos(yaw)cos(pitch)。
-        // 之前用 -yaw-180 推导，X 对但 Z 符号反了，射线会落到身后镜像方向。
+        // 之前用 -yaw-180 推导，X/Y 都对但 Z 符号反，射线会落到沿 Z 轴的镜像方向。
         float yaw = (float)Math.toRadians(aEg.thePlayer.pl);
         float pitch = (float)Math.toRadians(aEg.thePlayer.rotationPitch);
         float cosPitch = MathHelper.cos(pitch);

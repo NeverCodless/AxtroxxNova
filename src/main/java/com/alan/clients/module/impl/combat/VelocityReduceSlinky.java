@@ -66,8 +66,9 @@ public final class VelocityReduceSlinky extends Module {
                 this.knockback = false;
                 return;
             }
-            float yaw = (float)Math.toRadians(-aEg.thePlayer.pl - 180.0F);
-            double dot = (-Math.sin(yaw) * aEg.thePlayer.motionX + Math.cos(yaw) * aEg.thePlayer.motionZ) / speed;
+            // 参考实现：facing = -yaw*PI/180 - PI，dot = sin(facing)*motionX + cos(facing)*motionZ
+            float facing = (float)(-aEg.thePlayer.pl * Math.PI / 180.0 - Math.PI);
+            double dot = (Math.sin(facing) * aEg.thePlayer.motionX + Math.cos(facing) * aEg.thePlayer.motionZ) / speed;
             double angle = Math.acos(Math.max(-1.0, Math.min(1.0, dot)));
             if (angle > Math.toRadians(this.fov.wo().doubleValue())) {
                 this.knockback = false;
