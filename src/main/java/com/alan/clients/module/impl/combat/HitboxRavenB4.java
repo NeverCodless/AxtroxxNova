@@ -34,7 +34,7 @@ import org.lwjgl.input.Mouse;
 @ModuleInfo(aliases = {"Hitbox - RavenB4"}, description = "扩大命中盒攻击（移植自 RavenB4）", category = Category.COMBAT)
 public final class HitboxRavenB4 extends Module {
 
-    private final NumberValue multiplier = new NumberValue("Multiplier", this, 1.0, 0.0, 5.0, 0.1);
+    private final NumberValue multiplier = new NumberValue("Multiplier", this, 1.0, 0.0, 2.0, 0.1);
     private final BooleanValue playersOnly = new BooleanValue("Players only", this, false);
     private final BooleanValue showModifiedHitbox = new BooleanValue("Show modified hitbox", this, true);
     private final BooleanValue weaponOnly = new BooleanValue("Weapon only", this, true);
