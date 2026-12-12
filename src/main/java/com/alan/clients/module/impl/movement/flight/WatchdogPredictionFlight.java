@@ -115,6 +115,10 @@ extends Mode<Flight> {
 
     @Override
     public void onEnable() {
+        // 主菜单/切服时 thePlayer 为空；之前直接解引用会让启用失败并回滚
+        if (aEg.thePlayer == null) {
+            return;
+        }
         ChatUtil.c(WatchdogPredictionFlight.aEg.thePlayer.tR, new Object[0]);
         if (WatchdogPredictionFlight.aEg.thePlayer.onGround) {
             WatchdogPredictionFlight.aEg.thePlayer.jump();
