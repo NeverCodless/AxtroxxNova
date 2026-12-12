@@ -62,6 +62,11 @@ public class DragValue extends Value implements InstanceAccess {
         }
 
         ScaledResolution scaledresolution = aEg.jY;
+        // 配置加载/脚本可能在窗口还没创建时写入坐标，jY 为空时只记录不换算
+        if (scaledresolution == null) {
+            this.aQX = vector2d;
+            return;
+        }
         if (this.apP.x > scaledresolution.getScaledWidth() / 2.0F) {
             this.atg.x = this.atg.x + (this.aQX.x - this.aHe.x);
             this.apP = this.atg;
