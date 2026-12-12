@@ -179,6 +179,10 @@ public final class BlinkComponent extends Component {
                 flag = !set1.isEmpty();
                 if (flag) {
                     set.forEach(BlinkChannel::bq);
+                    // 异常情况下（通道不释放）也别让队列无限增长
+                    if (packets.size() >= 4096) {
+                        packets.poll();
+                    }
                     packets.add(new BlinkPacket(packet, set1));
                 }
             }
