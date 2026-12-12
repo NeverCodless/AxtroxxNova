@@ -4,13 +4,20 @@
 
 | 项 | 值 |
 |---|---|
-| 版本 | `AxtroxxNova-B28.2`（小版本 0~9，满 10 归 0 且大版本 +1） |
+| 版本 | `AxtroxxNova-B28.3`（小版本 0~9，满 10 归 0 且大版本 +1） |
 | 注册模块 | 641（Forge；Nova 已冻结在 633） |
 | Nova 构建 | `./gradlew compileJava`（JDK21 / Gradle 9.6）通过 |
 | Forge 构建 | `./gradlew bundleForgeJar`（JDK17 / Gradle 7.6.4）通过 |
 | 产物 | `build/libs/AxtroxxNova-B25.3.jar`（102,035,729 B，含最小运行期依赖） |
 | JVM 校验 | Java 8 隔离 classpath（仅 mod jar + MC/Forge 库）加载 ok=8243 / other=0；缺失 35 项全为外部平台 API（launchwrapper/FML/Bukkit/Bungee/Sponge/Velocity），无项目类缺失 |
 | 未验证 | 无图形环境，未跑真实 Forge 客户端 / Android(Pojav) / Windows / Linux |
+
+## 2026-12-13 — 修复：GrimReduceVelocity 没有 onDisable（B28.3）
+
+- `GrimReduceVelocity` 用**静态** `dj`/`dk` 表示"正在扣击退包"，被 `LegitReach` 等多处读取；但它**完全没有 `onDisable`**。中途关闭/切模式后 `dj` 会永久为 true，`LegitReach` 的 BackTrack 从此永远不再触发；扣住的 S12/事务/实体包也不会补发。
+- 补 `onDisable`：先 `flushDelayed()` 补发全部 delayedPackets 并复位 `flushingPackets`，再清 `dj`/`dk`。
+- 顺带核对其它速度模块的静态标志（`GrimVelocity`/`WatchdogVelocity`/`WatchdogPredictionVelocity`）：均有对应复位，无需改动。
+- Java 8 隔离 classpath：`ok=8243 / other=0`；`check_jar` 641/0，十道门禁全通过。
 
 ## 2026-12-13 — 修复：Grim NoFall 关闭后包被永久扣住（B28.2）
 

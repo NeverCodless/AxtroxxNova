@@ -274,4 +274,25 @@ extends Mode<Velocity> {
         RotationComponent.setRotations(new Vector2f(vector2f.x, GrimReduceVelocity.aEg.thePlayer.rotationPitch), 10.0, MovementFix.NORMAL);
     }
 
+
+    @Override
+    public void onDisable() {
+        // 静态 dj/dk 会被 LegitReach 等读取；关闭/切模式时必须复位并补发扣住的包，
+        // 否则其它模块会一直以为"减速击退进行中"，BackTrack 永久失效
+        this.flushDelayed();
+        dj = false;
+        dk = false;
+        flushingPackets = false;
+    }
+
+    private void flushDelayed() {
+        if (this.delayedPackets.isEmpty()) {
+            return;
+        }
+        flushingPackets = true;
+        BlinkComponent.dispatch();
+        this.delayedPackets.forEach(PacketUtil::receive);
+        this.delayedPackets.clear();
+        flushingPackets = false;
+    }
 }
