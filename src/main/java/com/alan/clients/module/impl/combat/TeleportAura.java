@@ -81,7 +81,7 @@ public final class TeleportAura extends Module {
     };
     @EventLink
     public final Listener<Render3DEvent> onRender3D = var1 -> {
-        if (this.render.wo() && this.path != null && this.target != null) {
+        if (this.render.wo() && this.path != null && this.target != null && this.target.worldObj == aEg.theWorld) {
             Vec3 ahyx = null;
 
             for (Vec3 ahyx2 : this.path) {

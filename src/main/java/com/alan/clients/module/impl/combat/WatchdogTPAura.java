@@ -117,7 +117,7 @@ extends Module {
     };
     @EventLink
     public final Listener<Render2DEvent> onRender2D = render2DEvent -> {
-        if (this.target != null && this.blinking) {
+        if (this.target != null && this.blinking && !this.target.isDead && this.target.worldObj == aEg.theWorld) {
             ScaledResolution scaledResolution = render2DEvent.getScaledResolution();
             String string = this.target.getName();
             float f2 = this.target.getHealth();

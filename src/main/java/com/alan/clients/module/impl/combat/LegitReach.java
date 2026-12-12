@@ -124,7 +124,7 @@ public final class LegitReach extends Module {
     };
     @EventLink
     public final Listener<Render2DEvent> onRender2D = var1 -> {
-        if (this.targetEntity != null && aEg.thePlayer != null) {
+        if (this.targetEntity != null && aEg.thePlayer != null && this.targetEntity.worldObj == aEg.theWorld) {
             double d0 = this.realTargetPosition.N(aEg.thePlayer);
             double d1 = this.targetEntity.getDistanceToEntity(aEg.thePlayer);
             boolean flag;
@@ -141,7 +141,7 @@ public final class LegitReach extends Module {
     };
     @EventLink
     public final Listener<Render3DEvent> onRender3D = var1 -> {
-        if (this.targetEntity != null && this.renderRealLocation.wo()) {
+        if (this.targetEntity != null && this.renderRealLocation.wo() && this.targetEntity.worldObj == aEg.theWorld) {
             if (this.watchdogMode.wo()) {
                 this.xAnimation.setDuration(0L);
                 this.yAnimation.setDuration(0L);

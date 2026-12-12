@@ -60,6 +60,9 @@ public class TargetStrafe extends Module {
                 this.forcedThirdPerson = false;
                 aEg.gameSettings.thirdPersonView = this.previousPerspective;
             }
+        } else if (this.target.worldObj != aEg.theWorld) {
+            // 跨世界残留的目标不能再触发第三人称/圆环
+            this.target = null;
         } else {
             if (this.autoThirdPersonCamera.wo()) {
                 if (!this.forcedThirdPerson) {
@@ -141,7 +144,7 @@ public class TargetStrafe extends Module {
     };
     @EventLink(value = 1)
     public final Listener<Render3DEvent> onRender3D = var1 -> {
-        if (this.circle.wo() && this.target != null && this.active) {
+        if (this.circle.wo() && this.target != null && this.active && this.target.worldObj == aEg.theWorld) {
             this.drawCircle(var1.getPartialTicks());
         }
     };

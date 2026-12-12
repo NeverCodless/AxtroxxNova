@@ -499,7 +499,7 @@ public final class WatchdogVelocity extends Mode<Velocity> {
     };
     @EventLink
     public final Listener<Render3DEvent> onRender3D = var1x -> {
-        if (this.target != null && this.watchdogBacktrack.wo() && (this.inBacktrackRange || dj)) {
+        if (this.target != null && this.watchdogBacktrack.wo() && (this.inBacktrackRange || dj) && this.target.worldObj == aEg.theWorld) {
             GlStateManager.pushMatrix();
             GlStateManager.pushAttrib();
             GlStateManager.enableBlend();

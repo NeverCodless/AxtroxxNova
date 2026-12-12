@@ -4,13 +4,20 @@
 
 | 项 | 值 |
 |---|---|
-| 版本 | `AxtroxxNova-B20.3`（小版本 0~9，满 10 归 0 且大版本 +1） |
+| 版本 | `AxtroxxNova-B20.4`（小版本 0~9，满 10 归 0 且大版本 +1） |
 | 注册模块 | 640（Forge；Nova 已冻结在 633） |
 | Nova 构建 | `./gradlew compileJava`（JDK21 / Gradle 9.6）通过 |
 | Forge 构建 | `./gradlew bundleForgeJar`（JDK17 / Gradle 7.6.4）通过 |
-| 产物 | `build/libs/AxtroxxNova-B20.3.jar`（86,485,613 B） |
+| 产物 | `build/libs/AxtroxxNova-B20.4.jar`（86,485,990 B） |
 | JVM 校验 | 全部 class 加载 ok=5617，VERIFY_ERR=0；LINK_ERR=35 均为外部平台 API（launchwrapper/Nashorn/Bukkit/Bungee/Sponge），无 `com.alan` 链接错误 |
 | 未验证 | 无图形环境，未跑真实 Forge 客户端 / Android(Pojav) / Windows / Linux |
+
+## 2026-12-12 — 深度检查修复：跨世界残留目标引用
+
+- 扫描所有在渲染阶段使用缓存 `EntityLivingBase/EntityPlayer` 的模块，发现 7 处只判空、不校验世界/死亡的引用：`LegitReach`（2D/3D）、`WatchdogTPAura`（2D）、`TeleportAura`（3D）、`WatchdogVelocity`（3D）、`VulcanVelocity`（3D）、`TargetInfo`（2D）、`TargetStrafe`（2D/3D）。
+- 统一追加 `target.worldObj == aEg.theWorld`（TPAura 同时加 `!isDead`），切世界后旧实体不会继续画虚影/命中回溯框/强制第三人称或圆环；`TargetStrafe` 在渲染发现跨世界目标时直接清空引用。
+- 顺带核实 `WatchdogJumpSprint.onDisable` 已把 `timer.dzD` 复位为 1.0，无需改动。
+- 构建通过，产物 `AxtroxxNova-B20.4.jar`（86,485,990 B）；`check_jar` 640 注册 / 0 错误。
 
 ## 2026-12-12 — 深度检查修复：AimBacktrack 攻击与 MatrixNoFall 计时器回主线程
 

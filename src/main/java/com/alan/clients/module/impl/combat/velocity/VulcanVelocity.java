@@ -482,7 +482,7 @@ public final class VulcanVelocity extends Mode<Velocity> {
     };
     @EventLink
     public final Listener<Render3DEvent> onRender3D = var1x -> {
-        if (this.target != null && this.backtrack.wo() && (this.inBacktrackRange || this.blinking)) {
+        if (this.target != null && this.backtrack.wo() && (this.inBacktrackRange || this.blinking) && this.target.worldObj == aEg.theWorld) {
             GlStateManager.pushMatrix();
             GlStateManager.pushAttrib();
             GlStateManager.enableBlend();
