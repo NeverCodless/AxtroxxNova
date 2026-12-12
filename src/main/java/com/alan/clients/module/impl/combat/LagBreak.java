@@ -71,6 +71,9 @@ extends Module {
     private final BooleanValue dispatchOnHurtime = new BooleanValue("Dispatch On Hurtime", (Module)this, (Boolean)false);
     @EventLink
     public final Listener<PreUpdateEvent> onPreUpdate = preUpdateEvent -> {
+        if (LagBreak.aEg.gameSettings == null || LagBreak.aEg.gameSettings.hideGUI) {
+            return;
+        }
         if (LagBreak.aEg.gameSettings.cgI.isKeyDown()) {
             this.cancelBlink();
             return;

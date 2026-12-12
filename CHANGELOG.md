@@ -4,13 +4,19 @@
 
 | 项 | 值 |
 |---|---|
-| 版本 | `AxtroxxNova-B21.0`（小版本 0~9，满 10 归 0 且大版本 +1） |
+| 版本 | `AxtroxxNova-B21.1`（小版本 0~9，满 10 归 0 且大版本 +1） |
 | 注册模块 | 641（Forge；Nova 已冻结在 633） |
 | Nova 构建 | `./gradlew compileJava`（JDK21 / Gradle 9.6）通过 |
 | Forge 构建 | `./gradlew bundleForgeJar`（JDK17 / Gradle 7.6.4）通过 |
-| 产物 | `build/libs/AxtroxxNova-B21.0.jar`（86,489,051 B） |
+| 产物 | `build/libs/AxtroxxNova-B21.1.jar`（86,489,136 B） |
 | JVM 校验 | 全部 class 加载 ok=5617，VERIFY_ERR=0；LINK_ERR=35 均为外部平台 API（launchwrapper/Nashorn/Bukkit/Bungee/Sponge），无 `com.alan` 链接错误 |
 | 未验证 | 无图形环境，未跑真实 Forge 客户端 / Android(Pojav) / Windows / Linux |
+
+## 2026-12-12 — 深度检查修复：补齐剩余 HUD 的 hideGUI 守卫
+
+- 继续扫描 Render2D 监听器，补上两处仍会在 F1 后绘制的模块：`combat/LagBreak`（进度条/圆环可视化）、`movement/Clipper`（剪辑提示文字）；均加 `gameSettings == null || hideGUI` 早退，Clipper 同时补玩家/世界空判。
+- 顺带核实：`PlayerESPRavenB4` 的 `disableLighting` 由 `pushAttrib/popAttrib` 平衡，非泄漏；全部 `NumberValue` 默认值均落在 min/max 区间内（0 违规）。
+- 构建通过，产物 `AxtroxxNova-B21.1.jar`（86,489,136 B）；`check_jar` 641 注册 / 0 错误 / netty_player_writes=0。
 
 ## 2026-12-12 — 深度检查修复：HUD 模块未响应 hideGUI（B21.0 大版本）
 

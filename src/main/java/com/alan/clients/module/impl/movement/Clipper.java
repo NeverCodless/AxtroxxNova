@@ -27,6 +27,10 @@ public class Clipper extends Module {
     private int cooldown = 0;
     @EventLink
     public final Listener<Render2DEvent> onRender2D = var1 -> {
+        if (aEg.thePlayer == null || aEg.theWorld == null
+                || aEg.gameSettings == null || aEg.gameSettings.hideGUI) {
+            return;
+        }
         boolean flag = this.clippableFacings.contains(EnumFacing.UP);
         boolean flag1 = this.clippableFacings.contains(EnumFacing.DOWN);
         if (flag || flag1) {
