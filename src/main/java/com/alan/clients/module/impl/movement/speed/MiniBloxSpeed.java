@@ -125,6 +125,8 @@ public final class MiniBloxSpeed extends Mode<Speed> {
 
     @Override
     public void onDisable() {
+        // 关闭时放行 blink 扣住的包，避免长超时窗口内位置包一直不发
+        BlinkComponent.dispatch();
         MoveUtil.stop();
     }
 

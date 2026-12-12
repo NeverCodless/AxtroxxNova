@@ -40,4 +40,9 @@ public class BlinkAntiVoid extends Mode<AntiVoid> {
     public BlinkAntiVoid(String var1, AntiVoid antiVoid) {
         super(var1, antiVoid);
     }
+
+    @Override
+    public void onDisable() {
+        BlinkComponent.dispatch();
+    }
 }

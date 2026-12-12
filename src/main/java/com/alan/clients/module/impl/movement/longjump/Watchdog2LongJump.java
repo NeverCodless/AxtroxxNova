@@ -86,6 +86,8 @@ public class Watchdog2LongJump extends Mode<LongJump>
 
     @Override
     public void onDisable() {
+        // 关闭时放行 blink 扣住的包，避免长超时窗口内位置包一直不发
+        BlinkComponent.dispatch();
         ++this.generation;
         if (aEg.thePlayer != null && aEg.theWorld != null) {
             final double n = aEg.thePlayer.posX - this.startX;

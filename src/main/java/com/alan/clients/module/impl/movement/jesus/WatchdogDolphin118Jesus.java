@@ -198,6 +198,8 @@ public class WatchdogDolphin118Jesus extends Mode<Jesus> {
 
     @Override
     public void onDisable() {
+        // 关闭时放行 blink 扣住的包，避免长超时窗口内位置包一直不发
+        BlinkComponent.dispatch();
         this.packets.forEach(PacketUtil::receive);
         this.packets.clear();
         this.boostReady = false;

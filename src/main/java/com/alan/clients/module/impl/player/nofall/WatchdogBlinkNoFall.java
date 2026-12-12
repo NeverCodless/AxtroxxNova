@@ -66,6 +66,8 @@ public final class WatchdogBlinkNoFall extends Mode<NoFall> {
 
     @Override
     public void onDisable() {
+        // 关闭时放行 blink 扣住的包，避免长超时窗口内位置包一直不发
+        BlinkComponent.dispatch();
         // 关闭时必须把全局 timer 倍率复位，否则会永久沿用本模块最后一次写入的档位
         if (aEg.timer != null) {
             aEg.timer.dzD = 1.0F;
