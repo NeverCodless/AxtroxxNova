@@ -30,7 +30,6 @@ import net.minecraft.network.Packet;
 import net.minecraft.network.play.server.S14PacketEntity;
 import net.minecraft.network.play.server.z;
 import net.minecraft.util.AxisAlignedBB;
-import net.minecraft.util.Vec3;
 import org.lwjgl.opengl.GL11;
 
 @ModuleInfo(aliases = {"module.combat.legitreach.name", "Back Track"}, description = "module.combat.legitreach.description", category = Category.COMBAT)
@@ -39,7 +38,12 @@ public final class LegitReach extends Module {
     public NumberValue maxPingSpoof = new NumberValue("Max Ping Spoof", this, 1000, 50, 10000, 1);
     public BooleanValue renderRealLocation = new BooleanValue("Render Real Location", this, true);
     public BooleanValue watchdogMode = new BooleanValue("Watchdog Mode", this, false);
-    private volatile Vec3 realTargetPosition = new Vec3(0.0, 0.0, 0.0);
+    // Netty 线程按 S14/S18 增量更新真实坐标，主线程每 tick 读取；
+    // 原先共用一个可变 Vec3 会被两个线程原地改写，且 targetEntity 可能读到 null。
+    private volatile double realX;
+    private volatile double realY;
+    private volatile double realZ;
+    private volatile int targetEntityId = -1;
     private final Animation xAnimation = new Animation(Easing.LINEAR, 50L);
     private final Animation yAnimation = new Animation(Easing.LINEAR, 50L);
     private final Animation zAnimation = new Animation(Easing.LINEAR, 50L);
@@ -51,13 +55,15 @@ public final class LegitReach extends Module {
         if (list.isEmpty()) {
             this.isActive = true;
             this.targetEntity = null;
+            this.targetEntityId = -1;
         } else {
             Entity entity = (Entity)list.get(0);
             if (entity != this.targetEntity) {
                 this.targetEntity = entity;
-                this.realTargetPosition.xCoord = entity.posX;
-                this.realTargetPosition.yCoord = entity.posY;
-                this.realTargetPosition.zCoord = entity.posZ;
+                this.targetEntityId = entity.getEntityId();
+                this.realX = entity.posX;
+                this.realY = entity.posY;
+                this.realZ = entity.posZ;
             }
 
             Speed speed = this.e(Speed.class);
@@ -72,14 +78,14 @@ public final class LegitReach extends Module {
                 double d0 = this.targetEntity.width / 2.0;
                 double d1 = this.targetEntity.height;
                 realTargetBoundingBox = new AxisAlignedBB(
-                    this.realTargetPosition.xCoord - d0,
-                    this.realTargetPosition.yCoord,
-                    this.realTargetPosition.zCoord - d0,
-                    this.realTargetPosition.xCoord + d0,
-                    this.realTargetPosition.yCoord + d1,
-                    this.realTargetPosition.zCoord + d0
+                    this.realX - d0,
+                    this.realY,
+                    this.realZ - d0,
+                    this.realX + d0,
+                    this.realY + d1,
+                    this.realZ + d0
                 );
-                double d2 = this.realTargetPosition.N(aEg.thePlayer);
+                double d2 = distanceToPlayer(this.realX, this.realY, this.realZ);
                 double d3 = this.targetEntity.getDistanceToEntity(aEg.thePlayer);
                 boolean flag1;
                 if (this.watchdogMode.wo()) {
@@ -110,22 +116,26 @@ public final class LegitReach extends Module {
             return;
         }
         Packet packet = var1.getPacket();
-        if (this.targetEntity != null) {
-            if (packet instanceof S14PacketEntity) {
-                if (((S14PacketEntity) (packet)).entityId == this.targetEntity.getEntityId()) {
-                    this.realTargetPosition.xCoord = this.realTargetPosition.xCoord + ((S14PacketEntity) (packet)).agC() / 32.0;
-                    this.realTargetPosition.yCoord = this.realTargetPosition.yCoord + ((S14PacketEntity) (packet)).agD() / 32.0;
-                    this.realTargetPosition.zCoord = this.realTargetPosition.zCoord + ((S14PacketEntity) (packet)).agE() / 32.0;
-                }
-            } else if (packet instanceof z && ((z) (packet)).getEntityId() == this.targetEntity.getEntityId()) {
-                this.realTargetPosition = new Vec3(((z) (packet)).we() / 32.0, ((z) (packet)).wf() / 32.0, ((z) (packet)).wi() / 32.0);
+        int id = this.targetEntityId;
+        if (id == -1) {
+            return;
+        }
+        if (packet instanceof S14PacketEntity) {
+            if (((S14PacketEntity) (packet)).entityId == id) {
+                this.realX += ((S14PacketEntity) (packet)).agC() / 32.0;
+                this.realY += ((S14PacketEntity) (packet)).agD() / 32.0;
+                this.realZ += ((S14PacketEntity) (packet)).agE() / 32.0;
             }
+        } else if (packet instanceof z && ((z) (packet)).getEntityId() == id) {
+            this.realX = ((z) (packet)).we() / 32.0;
+            this.realY = ((z) (packet)).wf() / 32.0;
+            this.realZ = ((z) (packet)).wi() / 32.0;
         }
     };
     @EventLink
     public final Listener<Render2DEvent> onRender2D = var1 -> {
         if (this.targetEntity != null && aEg.thePlayer != null && this.targetEntity.worldObj == aEg.theWorld) {
-            double d0 = this.realTargetPosition.N(aEg.thePlayer);
+            double d0 = distanceToPlayer(this.realX, this.realY, this.realZ);
             double d1 = this.targetEntity.getDistanceToEntity(aEg.thePlayer);
             boolean flag;
             if (this.watchdogMode.wo()) {
@@ -152,9 +162,9 @@ public final class LegitReach extends Module {
                 this.zAnimation.setDuration(150L);
             }
 
-            this.xAnimation.Q(this.realTargetPosition.xCoord);
-            this.yAnimation.Q(this.realTargetPosition.yCoord);
-            this.zAnimation.Q(this.realTargetPosition.zCoord);
+            this.xAnimation.Q(this.realX);
+            this.yAnimation.Q(this.realY);
+            this.zAnimation.Q(this.realZ);
             GlStateManager.pushMatrix();
             GlStateManager.pushAttrib();
             GlStateManager.enableBlend();
@@ -179,6 +189,21 @@ public final class LegitReach extends Module {
             GlStateManager.resetColor();
         }
     };
+
+    /** 等价于 Vec3#N(EntityPlayer)：本坐标到玩家脚底坐标的距离。 */
+    private double distanceToPlayer(double x, double y, double z) {
+        double dx = x - aEg.thePlayer.posX;
+        double dy = y - aEg.thePlayer.posY;
+        double dz = z - aEg.thePlayer.posZ;
+        return Math.sqrt(dx * dx + dy * dy + dz * dz);
+    }
+
+    @Override
+    public void onDisable() {
+        this.targetEntity = null;
+        this.targetEntityId = -1;
+        this.isActive = false;
+    }
 
     public LegitReach() {
     }

@@ -4,13 +4,20 @@
 
 | 项 | 值 |
 |---|---|
-| 版本 | `AxtroxxNova-B26.8`（小版本 0~9，满 10 归 0 且大版本 +1） |
+| 版本 | `AxtroxxNova-B26.9`（小版本 0~9，满 10 归 0 且大版本 +1） |
 | 注册模块 | 641（Forge；Nova 已冻结在 633） |
 | Nova 构建 | `./gradlew compileJava`（JDK21 / Gradle 9.6）通过 |
 | Forge 构建 | `./gradlew bundleForgeJar`（JDK17 / Gradle 7.6.4）通过 |
 | 产物 | `build/libs/AxtroxxNova-B25.3.jar`（102,035,729 B，含最小运行期依赖） |
 | JVM 校验 | Java 8 隔离 classpath（仅 mod jar + MC/Forge 库）加载 ok=8243 / other=0；缺失 35 项全为外部平台 API（launchwrapper/FML/Bukkit/Bungee/Sponge/Velocity），无项目类缺失 |
 | 未验证 | 无图形环境，未跑真实 Forge 客户端 / Android(Pojav) / Windows / Linux |
+
+## 2026-12-13 — 修复：LegitReach 跨线程竞态（B26.9）
+
+- `LegitReach`（别名 Back Track）：`realTargetPosition` 是一个可变 `Vec3`，Netty 线程在收 S14/S18 时原地改写 x/y/z，主线程同时读它算距离与渲染框——典型的 torn read；同时 Netty 侧读 `targetEntity.getEntityId()`，而主线程可能已把它置 null，直接 NPE。
+- 改为 `volatile` 的三个 `double` 坐标 + `volatile int targetEntityId`：Netty 只按实体 ID 比对，不再碰实体引用；主线程用同一组坐标算距离/画框。距离计算内联 `Vec3#N` 的语义（到玩家脚底坐标的欧氏距离），行为不变。
+- 补 `onDisable` 清理 target/坐标状态，切世界或关模块不会残留上一个目标的 ID。
+- Java 8 隔离 classpath：`ok=8243 / other=0`；`check_jar` 641/0，十道门禁全通过。
 
 ## 2026-12-13 — 修复：Piercing 视线方向 / MLGHelper 判定（B26.8）
 
