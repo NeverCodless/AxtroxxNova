@@ -136,7 +136,6 @@ public class CreidaModernTargetInfo extends Mode<TargetInfo> {
                     RenderUtil.dropShadow(3, d0 + 10.0 + d8, d1 + 10.0 + d8, b0 - d7, b0 - d7, 20.0, this.rz().getRound() * 2);
                     this.hurtAnimation.Q(d7 / 2.0);
                     double d12 = this.hurtAnimation.getValue() == 0.0 ? 1.0 : this.hurtAnimation.getValue();
-                    System.out.println(this.hurtAnimation.getValue());
                     this.drawHead(abstractclientplayer, d0 + 10.0 + d12 / 2.0, d1 + 10.0 + d12 / 2.0, b0 - d7 / 2.0);
                     GlStateManager.popMatrix();
                 });

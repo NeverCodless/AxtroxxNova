@@ -4,13 +4,20 @@
 
 | 项 | 值 |
 |---|---|
-| 版本 | `AxtroxxNova-B20.5`（小版本 0~9，满 10 归 0 且大版本 +1） |
+| 版本 | `AxtroxxNova-B20.6`（小版本 0~9，满 10 归 0 且大版本 +1） |
 | 注册模块 | 641（Forge；Nova 已冻结在 633） |
 | Nova 构建 | `./gradlew compileJava`（JDK21 / Gradle 9.6）通过 |
 | Forge 构建 | `./gradlew bundleForgeJar`（JDK17 / Gradle 7.6.4）通过 |
-| 产物 | `build/libs/AxtroxxNova-B20.5.jar`（86,488,370 B） |
+| 产物 | `build/libs/AxtroxxNova-B20.6.jar`（86,488,419 B） |
 | JVM 校验 | 全部 class 加载 ok=5617，VERIFY_ERR=0；LINK_ERR=35 均为外部平台 API（launchwrapper/Nashorn/Bukkit/Bungee/Sponge），无 `com.alan` 链接错误 |
 | 未验证 | 无图形环境，未跑真实 Forge 客户端 / Android(Pojav) / Windows / Linux |
+
+## 2026-12-12 — 深度检查修复：热路径日志刷屏
+
+- `render/targetinfo/CreidaModernTargetInfo`：Render2D 里每个受伤动画帧都 `System.out.println(hurtAnimation)`，控制台 I/O 会直接拖慢帧；删除调试输出。
+- `ghost/GuiClicker`：PreMotionEvent 的 catch 每 tick `printStackTrace`，持续异常时刷屏；改为最多 5 秒打印一次。
+- 顺带核实 `ChatUtil` 已内置 `isCallingFromMinecraftThread` 归一化（非主线程转 `addScheduledTask`），packet 监听器里的聊天输出无需改动。
+- 构建通过，产物 `AxtroxxNova-B20.6.jar`（86,488,419 B）；`check_jar` 641 注册 / 0 错误。
 
 ## 2026-12-12 — 新模块：InvCleaner（Augustus）
 
