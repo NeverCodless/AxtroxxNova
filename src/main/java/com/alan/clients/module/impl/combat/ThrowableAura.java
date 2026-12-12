@@ -15,6 +15,8 @@ import com.alan.clients.value.impl.NumberValue;
 import com.alan.clients.util.RayCastUtil;
 import com.alan.clients.util.player.PlayerUtil;
 import com.alan.clients.util.player.SlotUtil;
+import com.alan.clients.util.packet.PacketUtil;
+import net.minecraft.network.play.client.l;
 import java.util.Comparator;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
@@ -70,6 +72,7 @@ public class ThrowableAura extends Module {
     public void onDisable() {
         if (this.autoSwitch.wo() && this.previousSlot != -1 && aEg.thePlayer != null) {
             aEg.thePlayer.inventory.currentItem = this.previousSlot;
+            PacketUtil.sendNoEvent(new l(this.previousSlot));
         }
 
         this.throwing = false;
@@ -168,12 +171,15 @@ public class ThrowableAura extends Module {
                                             }
 
                                             aEg.thePlayer.inventory.currentItem = gu2;
+                                            // 只改本地槽位服务端并不知道，投掷会按旧槽处理
+                                            PacketUtil.sendNoEvent(new l(gu2));
                                         }
 
                                         ItemStack itemstack = aEg.thePlayer.getHeldItem();
                                         if (!this.isThrowable(itemstack)) {
                                             if (this.autoSwitch.wo() && this.previousSlot != -1) {
                                                 aEg.thePlayer.inventory.currentItem = this.previousSlot;
+                                                PacketUtil.sendNoEvent(new l(this.previousSlot));
                                                 this.previousSlot = -1;
                                             }
                                         } else {
@@ -192,6 +198,7 @@ public class ThrowableAura extends Module {
 
                                             if (this.autoSwitch.wo() && this.previousSlot != -1) {
                                                 aEg.thePlayer.inventory.currentItem = this.previousSlot;
+                                                PacketUtil.sendNoEvent(new l(this.previousSlot));
                                                 this.previousSlot = -1;
                                             }
 
