@@ -28,11 +28,11 @@ public final class BlockPlacementFixComponent extends Component {
             Packet packet = var0.dq();
             if (packet instanceof C07PacketPlayerDigging
                 && (((C07PacketPlayerDigging) (packet)).getStatus() == Action.DROP_ITEM || ((C07PacketPlayerDigging) (packet)).getStatus() == Action.DROP_ALL_ITEMS)) {
-                PacketUtil.send(new m());
+                PacketUtil.sendNoEvent(new m());
             }
 
             if (packet instanceof C0EPacketClickWindow && ((C0EPacketClickWindow) (packet)).getMode() == 4) {
-                PacketUtil.send(new m());
+                PacketUtil.sendNoEvent(new m());
             }
 
             if (ViaLoadingBase.getInstance().getTargetVersion().newerThanOrEqualTo(ProtocolVersion.v1_17)
