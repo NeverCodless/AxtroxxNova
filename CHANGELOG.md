@@ -4,13 +4,19 @@
 
 | 项 | 值 |
 |---|---|
-| 版本 | `AxtroxxNova-B25.2`（小版本 0~9，满 10 归 0 且大版本 +1） |
+| 版本 | `AxtroxxNova-B25.3`（小版本 0~9，满 10 归 0 且大版本 +1） |
 | 注册模块 | 641（Forge；Nova 已冻结在 633） |
 | Nova 构建 | `./gradlew compileJava`（JDK21 / Gradle 9.6）通过 |
 | Forge 构建 | `./gradlew bundleForgeJar`（JDK17 / Gradle 7.6.4）通过 |
-| 产物 | `build/libs/AxtroxxNova-B25.2.jar`（102,035,700 B，含最小运行期依赖） |
+| 产物 | `build/libs/AxtroxxNova-B25.3.jar`（102,035,729 B，含最小运行期依赖） |
 | JVM 校验 | Java 8 隔离 classpath（仅 mod jar + MC/Forge 库）加载 ok=8243 / other=0；缺失 35 项全为外部平台 API（launchwrapper/FML/Bukkit/Bungee/Sponge/Velocity），无项目类缺失 |
 | 未验证 | 无图形环境，未跑真实 Forge 客户端 / Android(Pojav) / Windows / Linux |
+
+## 2026-12-12 — 深度检查修复：WatchdogFlight onEnable 顺序（B25.3）
+
+- `onEnable` 把 `thePlayer.crd = true` 放在最前面，之后才查 Scaffold/火球；若中途抛异常（Scaffold 为 null）`crd` 已置位且不回滚 → 永久禁止自动下蹲/掉落。
+- 改为所有校验（Scaffold 判空、火球槽检查）通过后才写 `crd`。
+- Java 8 隔离 classpath：`ok=8243 / other=0`；`check_jar` 641/0，八道门禁全通过。
 
 ## 2026-12-12 — 修复：Disabler 变体描述不完整（B25.2）
 

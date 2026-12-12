@@ -295,9 +295,10 @@ public class WatchdogFlight extends Mode<Flight> {
 
     @Override
     public void onEnable() {
-        aEg.thePlayer.crd = true;
-        if (this.e(Scaffold.class).isEnabled()) {
-            this.e(Scaffold.class).toggle();
+        // 先完成所有校验再改持久字段：校验失败/抛异常时不能残留 crd=true
+        Scaffold scaffold = this.e(Scaffold.class);
+        if (scaffold != null && scaffold.isEnabled()) {
+            scaffold.toggle();
         }
 
         this.antiFireBall = Client.a.g().c(AntiFireBall.class);
@@ -306,6 +307,7 @@ public class WatchdogFlight extends Mode<Flight> {
             ChatUtil.b("Could not find Fireball");
             this.toggle();
         } else {
+            aEg.thePlayer.crd = true;
             aEg.thePlayer.motionX *= -1.0;
             aEg.thePlayer.motionZ *= -1.0;
             active = true;
