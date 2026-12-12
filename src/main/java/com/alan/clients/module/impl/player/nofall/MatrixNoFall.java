@@ -6,6 +6,7 @@ import com.alan.clients.newevent.annotations.EventLink;
 import com.alan.clients.newevent.impl.motion.PreUpdateEvent;
 import com.alan.clients.newevent.impl.packet.PacketSendEvent;
 import com.alan.clients.value.Mode;
+import com.alan.clients.util.MainThreadUtil;
 import com.alan.clients.util.packet.PacketUtil;
 import net.minecraft.network.play.client.C03PacketPlayer;
 
@@ -38,10 +39,15 @@ public class MatrixNoFall extends Mode<NoFall> {
             return;
         }
         if (var1x.dq() instanceof C03PacketPlayer && this.pendingGroundSpoof) {
-            aEg.timer.dzD = 0.5F;
             ((C03PacketPlayer) (var1x.dq())).aO = false;
             PacketUtil.sendNoEvent(new C03PacketPlayer(true));
             this.pendingGroundSpoof = false;
+            // timer.dzD 是全局倍率，主线程 tick 也在读；Netty 线程不能直接写
+            MainThreadUtil.run(() -> {
+                if (aEg.timer != null) {
+                    aEg.timer.dzD = 0.5F;
+                }
+            });
         }
     };
 

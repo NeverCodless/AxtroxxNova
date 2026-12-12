@@ -4,13 +4,19 @@
 
 | 项 | 值 |
 |---|---|
-| 版本 | `AxtroxxNova-B20.2`（小版本 0~9，满 10 归 0 且大版本 +1） |
+| 版本 | `AxtroxxNova-B20.3`（小版本 0~9，满 10 归 0 且大版本 +1） |
 | 注册模块 | 640（Forge；Nova 已冻结在 633） |
 | Nova 构建 | `./gradlew compileJava`（JDK21 / Gradle 9.6）通过 |
 | Forge 构建 | `./gradlew bundleForgeJar`（JDK17 / Gradle 7.6.4）通过 |
-| 产物 | `build/libs/AxtroxxNova-B20.2.jar`（86,485,357 B） |
+| 产物 | `build/libs/AxtroxxNova-B20.3.jar`（86,485,613 B） |
 | JVM 校验 | 全部 class 加载 ok=5617，VERIFY_ERR=0；LINK_ERR=35 均为外部平台 API（launchwrapper/Nashorn/Bukkit/Bungee/Sponge），无 `com.alan` 链接错误 |
 | 未验证 | 无图形环境，未跑真实 Forge 客户端 / Android(Pojav) / Windows / Linux |
+
+## 2026-12-12 — 深度检查修复：AimBacktrack 攻击与 MatrixNoFall 计时器回主线程
+
+- `ghost/AimBacktrack`：PacketSendEvent 在 Netty 线程里做射线检测、派发 AttackEvent 并调用 `playerController.attackEntity`（世界读 + 发包 + 动画）。整段迁入 `MainThreadUtil.run`，主线程内重新校验玩家、`objectMouseOver` 与 `attacked` 标志，避免跨线程攻击与世界状态竞争。
+- `player/nofall/MatrixNoFall`：PacketSendEvent 在 Netty 线程写全局 `aEg.timer.dzD = 0.5F`，与主线程 tick 读 timer 竞争；改为 `MainThreadUtil.run` 内写，包结构改动（`aO = false` + 补发 onGround 包）保持在包线程即时完成。
+- 构建通过，产物 `AxtroxxNova-B20.3.jar`（86,485,613 B）；`check_jar` 640 注册 / 0 错误。
 
 ## 2026-12-12 — 深度检查修复：Netty 写、主线程读的模块状态加 volatile
 

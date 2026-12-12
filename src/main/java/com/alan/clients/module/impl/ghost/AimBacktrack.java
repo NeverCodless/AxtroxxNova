@@ -9,6 +9,7 @@ import com.alan.clients.newevent.annotations.EventLink;
 import com.alan.clients.newevent.impl.motion.PreMotionEvent;
 import com.alan.clients.newevent.impl.other.AttackEvent;
 import com.alan.clients.newevent.impl.packet.PacketSendEvent;
+import com.alan.clients.util.MainThreadUtil;
 import com.alan.clients.util.vector.Vector2f;
 import com.alan.clients.value.impl.NumberValue;
 import com.alan.clients.util.type.EvictingList;
@@ -37,15 +38,20 @@ public class AimBacktrack extends Module {
     };
     @EventLink
     public final Listener<PacketSendEvent> onPacketSend = var1 -> {
-        if (aEg.thePlayer == null) {
+        if (!(var1.dq() instanceof m)) {
             return;
         }
-        if (var1.dq() instanceof m && aEg.objectMouseOver.typeOfHit == MovingObjectType.MISS) {
+        // PacketSendEvent 在 Netty 线程：射线、AttackEvent、playerController.attackEntity 都必须回主线程
+        MainThreadUtil.run(() -> {
+            if (aEg.thePlayer == null || aEg.playerController == null || aEg.objectMouseOver == null
+                    || aEg.objectMouseOver.typeOfHit != MovingObjectType.MISS || this.attacked) {
+                return;
+            }
             for (Vector2f vector2f : this.previousRotations) {
                 Reach reach = this.e(Reach.class);
                 MovingObjectPosition movingobjectposition = RayCastUtil.c(vector2f, reach.isEnabled() ? 3.0 + reach.range.wo().doubleValue() : 3.0);
                 if (movingobjectposition.entityHit != null && !this.attacked && movingobjectposition.entityHit instanceof EntityLivingBase) {
-                    AttackEvent attackevent = new AttackEvent((EntityLivingBase)movingobjectposition.entityHit);
+                    AttackEvent attackevent = new AttackEvent((EntityLivingBase) movingobjectposition.entityHit);
                     Client.a.e().d(attackevent);
                     if (attackevent.isCancelled()) {
                         return;
@@ -54,7 +60,7 @@ public class AimBacktrack extends Module {
                     aEg.playerController.attackEntity(aEg.thePlayer, movingobjectposition.entityHit);
                 }
             }
-        }
+        });
     };
     @EventLink
     public final Listener<AttackEvent> onAttack = var1 -> {
