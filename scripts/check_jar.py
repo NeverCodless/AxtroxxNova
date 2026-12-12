@@ -384,13 +384,38 @@ def main() -> None:
                     if re.search(r'\b' + re.escape(name) + r'\s*=(?!=)', body):
                         static_vis.append(f"{f}: {name}")
 
+    # 门禁 14：description 键必须归属本模块（类名与键里的模块段互含），防止借用别人的描述
+    desc_mismatch = []
+    ALLOWED_LEGACY_DESC = {
+        "bwutils", "antifsuffocate", "projectionesp", "eagle", "aimbacktract"
+    }
+    desc_key_pat = re.compile(r'description\s*=\s*"(module\.([a-z0-9_]+)\.([a-z0-9_]+)\.description)"')
+    for dirpath, _, filenames in os.walk(IMPL):
+        for f in filenames:
+            if not f.endswith(".java"):
+                continue
+            text = open(os.path.join(dirpath, f), encoding="utf-8", errors="ignore").read()
+            m = re.search(r'@ModuleInfo\(([^)]*)\)', text, re.S)
+            if not m:
+                continue
+            dm = desc_key_pat.search(m.group(1))
+            if not dm:
+                continue
+            modseg = dm.group(3)
+            if modseg in ALLOWED_LEGACY_DESC:
+                continue
+            cls = f[:-5].lower()
+            if modseg not in cls and cls not in modseg:
+                desc_mismatch.append(f"{f}: {dm.group(1)}")
+
     print(f"registered={len(registered)} missing_in_jar={len(missing)} impl_classes_in_jar={impl_count} "
           f"aliases={len(aliases)} duplicate_aliases={len(dup)} bad_bounds={len(num_bad)} bad_mode_default={len(mode_bad)} "
           f"missing_module_info={len(missing_info)} netty_player_writes={len(netty_writes)} "
           f"dup_setting={len(dup_setting)} bad_step={len(bad_step)} dup_first_alias={len(dup_first)} "
           f"missing_desc_key={len(missing_desc)} locale_gaps={len(missing_locale)} dead_settings={len(dead_settings)} bad_category={len(bad_category)} hud_no_hidegui={len(hud_no_hidegui)} "
           f"missing_category={len(missing_category)} mode_no_tostring={len(mode_no_tostring)} "
-          f"enable_player_deref={len(enable_deref)} static_visibility={len(static_vis)}")
+          f"enable_player_deref={len(enable_deref)} static_visibility={len(static_vis)} "
+          f"desc_mismatch={len(desc_mismatch)}")
     if missing:
         print("MISSING: " + ", ".join(missing[:30]))
     for d in dup[:10]:
