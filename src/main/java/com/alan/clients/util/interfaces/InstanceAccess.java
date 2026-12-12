@@ -43,7 +43,12 @@ public interface InstanceAccess {
     }
 
     default <T extends Module> T e(Class<T> type) {
-        return this.rN().g().c(type);
+        // 启动早期 / 关闭时 Client 或 ModuleManager 可能尚未就绪，统一返回 null 由调用方判空
+        Client client = this.rN();
+        if (client == null || client.g() == null) {
+            return null;
+        }
+        return client.g().c(type);
     }
 
     default Gson A() {
