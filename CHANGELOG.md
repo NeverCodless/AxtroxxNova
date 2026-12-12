@@ -4,13 +4,29 @@
 
 | 项 | 值 |
 |---|---|
-| 版本 | `AxtroxxNova-B22.9`（小版本 0~9，满 10 归 0 且大版本 +1） |
+| 版本 | `AxtroxxNova-B23.0`（小版本 0~9，满 10 归 0 且大版本 +1） |
 | 注册模块 | 641（Forge；Nova 已冻结在 633） |
 | Nova 构建 | `./gradlew compileJava`（JDK21 / Gradle 9.6）通过 |
 | Forge 构建 | `./gradlew bundleForgeJar`（JDK17 / Gradle 7.6.4）通过 |
-| 产物 | `build/libs/AxtroxxNova-B22.9.jar`（102,020,110 B，含最小运行期依赖） |
+| 产物 | `build/libs/AxtroxxNova-B23.0.jar`（102,020,110 B，含最小运行期依赖） |
 | JVM 校验 | Java 8 隔离 classpath（仅 mod jar + MC/Forge 库）加载 ok=8243 / other=0；缺失 35 项全为外部平台 API（launchwrapper/FML/Bukkit/Bungee/Sponge/Velocity），无项目类缺失 |
 | 未验证 | 无图形环境，未跑真实 Forge 客户端 / Android(Pojav) / Windows / Linux |
+
+## 2026-12-12 — B23.0 大版本轮（汇总 B22.1~B22.9）
+
+本轮为满 10 进位的大版本轮，汇总并推送自 B22.0 起的全部改动：
+
+- **B22.1** 版本号改读 `version.json`（不再硬编码 B20.0）；`LoginMenu` 版本比较健壮化；6 处 UI 除零保护。
+- **B22.2** `Module.setEnabled` 按 enable/disable 方向区分失败处理；`ClipAugustus` 切模式导致 timer 卡 100 的修复；`WatchdogFlight`/`WatchdogVelocity` 的 `crd` 残留修复。
+- **B22.3** 9 个模块 onEnable 玩家空判。
+- **B22.4** 3 处 onDisable 的 gameSettings/timer 空判。
+- **B22.5** `Glint` 三处渲染错误（无条件取消 / hue÷255 / hashCode 当颜色）。
+- **B22.6** `check_jar` 新增 `dup_setting` / `bad_step` 门禁（含反向验证）。
+- **B22.7** `PotionHUDBase` 药水名缓存（语言感知、世界切换清空）。
+- **B22.8** `ScoreBoard` 背景色缓存，去掉每帧 `new Color`。
+- **B22.9** `check_jar` 新增 `dup_first_alias` 门禁（配置键唯一性）。
+- 收尾核查：Render2D 的 `theWorld` 空判 0 缺失、`timer.dzD` 的 enable/disable 配对 0 缺失。
+- 构建通过，产物 `AxtroxxNova-B23.0.jar`（102,020,110 B）；Java 8 隔离 classpath `ok=8243 / other=0`；`check_jar` 641/0，三道新门禁全通过。
 
 ## 2026-12-12 — 工具：check_jar 增加首别名唯一门禁（B22.9）
 
