@@ -41,7 +41,7 @@ public class WatchdogFlight extends Mode<Flight> {
     private int previousSlot = -1;
     private volatile int boostTicks = -1;
     private volatile boolean velocityReceived;
-    public static boolean active;
+    public static volatile boolean active;
     private boolean placedFireball;
     private int stage;
     private boolean waitingForVelocity;

@@ -60,9 +60,9 @@ public final class WatchdogVelocity extends Mode<Velocity> {
     public final BooleanValue pingSpoof = new BooleanValue("Ping Spoof", this, true);
     public final BooleanValue alwaysCancelVertical = new BooleanValue("Always Cancel Vertical", this, false);
     public final BooleanValue watchdogBacktrack = new BooleanValue("Watchdog Backtrack", this, false);
-    public static boolean dj;
+    public static volatile boolean dj;
     public static volatile boolean releasing;
-    public static boolean velocityCancelled;
+    public static volatile boolean velocityCancelled;
     private Vec3 backtrackPos = new Vec3(0.0, 0.0, 0.0);
     public Entity target;
     private int stackCount;

@@ -32,13 +32,13 @@ public class WatchdogFireBallLongJump extends Mode<LongJump> {
     private int previousSlot = -1;
     private volatile int velocityTicks = -1;
     private volatile boolean receivedVelocity;
-    public static boolean boosting;
+    public static volatile boolean boosting;
     private boolean sentPlacement;
     private int stage;
     private boolean sentFireball;
     private boolean Ms;
     StopWatch stopWatch = new StopWatch();
-    public static boolean active = false;
+    public static volatile boolean active = false;
     public static boolean replaying;
     private int tR;
     // Netty 线程 add、主线程 replay/clear，避免 CME

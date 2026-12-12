@@ -23,7 +23,7 @@ import net.minecraft.network.play.server.a;
 
 public class GrimServer19NoFall extends Mode<NoFall> {
     private boolean shouldNoFall;
-    public static boolean holdingPackets = false;
+    public static volatile boolean holdingPackets = false;
     public static boolean releasing;
     private int tR;
     private final ArrayList<Packet<?>> heldPackets = new ArrayList<>();

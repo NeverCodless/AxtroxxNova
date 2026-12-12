@@ -24,7 +24,7 @@ public class WatchdogFireBall2LongJump extends Mode<LongJump> {
     private int previousSlot = -1;
     private volatile int velocityTicks = -1;
     private volatile boolean receivedVelocity;
-    public static boolean boosting;
+    public static volatile boolean boosting;
     private boolean sentPlacement;
     private int stage;
     private boolean sentFireball;

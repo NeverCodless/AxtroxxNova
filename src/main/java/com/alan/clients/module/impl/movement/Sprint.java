@@ -29,7 +29,7 @@ import net.minecraft.util.BlockPos;
 public class Sprint extends Module {
     private float forward;
     private float strafe;
-    public static int predictionTicks;
+    public static volatile int predictionTicks;
     private boolean dk;
     private boolean El;
     private BlockPos Em;

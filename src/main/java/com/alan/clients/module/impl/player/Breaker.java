@@ -89,7 +89,7 @@ public class Breaker extends Module {
     private int breakCooldownTicks;
     public static boolean spoofingGround;
     public static boolean bedBroken;
-    public static boolean breakingBed = false;
+    public static volatile boolean breakingBed = false;
     private int lastDiggingTick;
     private boolean holdingAttackKey;
     private float breakProgress;

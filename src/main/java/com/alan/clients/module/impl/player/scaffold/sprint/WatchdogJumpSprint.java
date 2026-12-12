@@ -42,7 +42,7 @@ public class WatchdogJumpSprint extends Mode<Scaffold> {
     private int startTick = -1;
     public static boolean boostPending = false;
     public static boolean boostNextJump = false;
-    public static boolean blockChanged = false;
+    public static volatile boolean blockChanged = false;
     public static boolean ajz = false;
     private int groundTicks = 0;
     private int blockChanges;

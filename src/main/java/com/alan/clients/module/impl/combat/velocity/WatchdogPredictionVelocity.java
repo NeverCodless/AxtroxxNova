@@ -35,7 +35,7 @@ import net.minecraft.network.status.server.S01PacketPong;
 public class WatchdogPredictionVelocity extends Mode<Velocity> {
     public final NumberValue velocityToLetThrough = new NumberValue("Velocity to let through", this, 0.3, 0, 0.6, 0.01);
     private final BooleanValue preventGhosting = new BooleanValue("Prevent Ghosting", this, true);
-    public static boolean dj = false;
+    public static volatile boolean dj = false;
     public static boolean releasing;
     private int tR;
     // 收包线程（Netty）会 add，主线程 stream/clear：普通 ArrayList 并发会抛 CME 或丢包
