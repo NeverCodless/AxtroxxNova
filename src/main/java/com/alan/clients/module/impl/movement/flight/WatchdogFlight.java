@@ -222,6 +222,10 @@ public class WatchdogFlight extends Mode<Flight> {
             if (i != -1 && i != aEg.thePlayer.inventory.currentItem) {
                 this.previousSlot = aEg.thePlayer.inventory.currentItem;
                 aEg.thePlayer.inventory.currentItem = i;
+                // 只改本地槽位服务端不知道，紧接着的 C08 会被按旧槽校验
+                if (aEg.playerController != null) {
+                    aEg.playerController.syncCurrentPlayItem();
+                }
             }
         }
 
@@ -237,6 +241,9 @@ public class WatchdogFlight extends Mode<Flight> {
         } else if (this.stage == 2 && this.previousSlot != -1) {
             aEg.thePlayer.inventory.currentItem = this.previousSlot;
             this.previousSlot = -1;
+            if (aEg.playerController != null) {
+                aEg.playerController.syncCurrentPlayItem();
+            }
         }
 
         if (this.boostTicks > 1) {
@@ -356,14 +363,19 @@ public class WatchdogFlight extends Mode<Flight> {
             MoveUtil.stop();
         }
 
-        if (aEg.thePlayer != null && this.startSlot != -1) {
-            aEg.thePlayer.inventory.currentItem = this.startSlot;
-        }
-
         this.packets.forEach(PacketUtil::receive);
         this.packets.clear();
+        // 之前先写 startSlot 又用 previousSlot 覆盖，且都不发 C09；只还原一次并同步槽位
         if (aEg.thePlayer != null && this.previousSlot != -1) {
             aEg.thePlayer.inventory.currentItem = this.previousSlot;
+            if (aEg.playerController != null) {
+                aEg.playerController.syncCurrentPlayItem();
+            }
+        } else if (aEg.thePlayer != null && this.startSlot != -1) {
+            aEg.thePlayer.inventory.currentItem = this.startSlot;
+            if (aEg.playerController != null) {
+                aEg.playerController.syncCurrentPlayItem();
+            }
         }
 
         this.boostTicks = this.previousSlot = -1;

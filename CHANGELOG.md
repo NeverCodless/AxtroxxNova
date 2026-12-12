@@ -4,13 +4,19 @@
 
 | 项 | 值 |
 |---|---|
-| 版本 | `AxtroxxNova-B31.8`（小版本 0~9，满 10 归 0 且大版本 +1） |
+| 版本 | `AxtroxxNova-B31.9`（小版本 0~9，满 10 归 0 且大版本 +1） |
 | 注册模块 | 641（Forge；Nova 已冻结在 633） |
 | Nova 构建 | `./gradlew compileJava`（JDK21 / Gradle 9.6）通过 |
 | Forge 构建 | `./gradlew bundleForgeJar`（JDK17 / Gradle 7.6.4）通过 |
 | 产物 | `build/libs/AxtroxxNova-B25.3.jar`（102,035,729 B，含最小运行期依赖） |
 | JVM 校验 | Java 8 隔离 classpath（仅 mod jar + MC/Forge 库）加载 ok=8243 / other=0；缺失 35 项全为外部平台 API（launchwrapper/FML/Bukkit/Bungee/Sponge/Velocity），无项目类缺失 |
 | 未验证 | 无图形环境，未跑真实 Forge 客户端 / Android(Pojav) / Windows / Linux |
+
+## 2026-12-13 — 修复：WatchdogFlight 切槽不发 C09（B31.9）
+
+- `WatchdogFlight` 的烟花飞行会把 `currentItem` 切到烟花槽、发射后再切回，但**全程不发 C09**：服务端仍按旧槽校验紧接着的 C08 放烟花请求，烟花实际放不出来；`onDisable` 里还先写 `startSlot` 又被 `previousSlot` 覆盖，逻辑冗余。
+- 三处（切到烟花槽、stage 2 切回、`onDisable` 还原）都补 `syncCurrentPlayItem()`；`onDisable` 合并为一次还原（优先 `previousSlot`，没有则 `startSlot`）。
+- Java 8 隔离 classpath：`ok=8243 / other=0`；`check_jar` 641/0，十六道门禁全通过。
 
 ## 2026-12-13 — 优化：Sprint 重复扫描剑槽（B31.8）
 
