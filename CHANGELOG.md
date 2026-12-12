@@ -4,13 +4,28 @@
 
 | 项 | 值 |
 |---|---|
-| 版本 | `AxtroxxNova-B25.9`（小版本 0~9，满 10 归 0 且大版本 +1） |
+| 版本 | `AxtroxxNova-B26.0`（小版本 0~9，满 10 归 0 且大版本 +1） |
 | 注册模块 | 641（Forge；Nova 已冻结在 633） |
 | Nova 构建 | `./gradlew compileJava`（JDK21 / Gradle 9.6）通过 |
 | Forge 构建 | `./gradlew bundleForgeJar`（JDK17 / Gradle 7.6.4）通过 |
 | 产物 | `build/libs/AxtroxxNova-B25.3.jar`（102,035,729 B，含最小运行期依赖） |
 | JVM 校验 | Java 8 隔离 classpath（仅 mod jar + MC/Forge 库）加载 ok=8243 / other=0；缺失 35 项全为外部平台 API（launchwrapper/FML/Bukkit/Bungee/Sponge/Velocity），无项目类缺失 |
 | 未验证 | 无图形环境，未跑真实 Forge 客户端 / Android(Pojav) / Windows / Linux |
+
+## 2026-12-12 — B26.0 大版本轮（汇总 B25.1~B25.9）
+
+满 10 进位的大版本轮，汇总并推送自 B25.0 起全部改动：
+
+- **B25.1** `ModeValue.update` 三处空判（切换子模式生命周期已核实配对）。
+- **B25.2** Disabler Expo/Raven 描述补默认模式；92 个 Base 变体核查无空壳。
+- **B25.3** `WatchdogFlight.onEnable` 顺序修正（crd 校验后才写）。
+- **B25.4** 移植状态文档更新（标记已移植模块）。
+- **B25.5** `WatchdogFireBallLongJump`/`WatchdogPredictionVelocity` 关闭丢包修复。
+- **B25.6** `CubecraftDisabler` 关闭残留交易包修复。
+- **B25.7** OVERVIEW 补「打包与跨平台」要点。
+- **B25.8** `check_jar` 新增 `bad_category` 门禁（共 9 道）。
+- **B25.9** ScoreBoard/HotBar/HealthExhibition/BreakProgress 补 hideGUI。
+- 构建通过，产物 `AxtroxxNova-B26.0.jar`（102,036,347 B）；Java 8 隔离 classpath `ok=8243 / other=0`；`check_jar` 641/0，九道门禁全通过。
 
 ## 2026-12-12 — 深度检查修复：4 个 HUD 缺 hideGUI（B25.9）
 
