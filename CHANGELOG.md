@@ -4,13 +4,20 @@
 
 | 项 | 值 |
 |---|---|
-| 版本 | `AxtroxxNova-B24.4`（小版本 0~9，满 10 归 0 且大版本 +1） |
+| 版本 | `AxtroxxNova-B24.5`（小版本 0~9，满 10 归 0 且大版本 +1） |
 | 注册模块 | 641（Forge；Nova 已冻结在 633） |
 | Nova 构建 | `./gradlew compileJava`（JDK21 / Gradle 9.6）通过 |
 | Forge 构建 | `./gradlew bundleForgeJar`（JDK17 / Gradle 7.6.4）通过 |
-| 产物 | `build/libs/AxtroxxNova-B24.4.jar`（102,034,876 B，含最小运行期依赖） |
+| 产物 | `build/libs/AxtroxxNova-B24.5.jar`（102,034,948 B，含最小运行期依赖） |
 | JVM 校验 | Java 8 隔离 classpath（仅 mod jar + MC/Forge 库）加载 ok=8243 / other=0；缺失 35 项全为外部平台 API（launchwrapper/FML/Bukkit/Bungee/Sponge/Velocity），无项目类缺失 |
 | 未验证 | 无图形环境，未跑真实 Forge 客户端 / Android(Pojav) / Windows / Linux |
+
+## 2026-12-12 — 深度检查修复：WatchdogSprint 按键未释放 + timer 空判（B24.5）
+
+- `WatchdogSprint` 会 `cgG.setPressed(true)` 模拟疾跑键，`onDisable` 从不释放 → 关闭后角色持续疾跑；补释放，且用 `GameSettings.isKeyDown`（物理输入）判断而非 `KeyBinding.isKeyDown`（被模拟污染的 pressed）。
+- `onDisable` 里 `aEg.timer.dzD = 1.0F` 无判空 → 退出时 NPE；补判空。
+- 另核对 `EagleBase`（release() 已正确处理）、`LegitWTap`/`SprintResetSlinky`/`HeypixelNoFall`（属每 tick 重设或已处理）。
+- Java 8 隔离 classpath：`ok=8243 / other=0`；`check_jar` 641/0，七道门禁全通过。
 
 ## 2026-12-12 — 深度检查修复：AntiAFK 按键未释放（B24.4）
 

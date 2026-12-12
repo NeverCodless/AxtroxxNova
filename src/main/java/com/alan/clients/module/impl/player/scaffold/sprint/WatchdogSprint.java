@@ -40,6 +40,14 @@ public class WatchdogSprint extends Mode<Scaffold> {
         if (aEg.thePlayer != null) {
             aEg.thePlayer.capabilities.isFlying = false;
         }
-        aEg.timer.dzD = 1.0F;
+        // 模块模拟按住疾跑键，关闭必须按物理按键状态释放，否则角色一直疾跑
+        // 物理按键状态要用 GameSettings.isKeyDown，KeyBinding.isKeyDown 读的是被模拟污染的 pressed
+        if (aEg.gameSettings != null && aEg.gameSettings.cgG != null
+                && !net.minecraft.client.settings.GameSettings.isKeyDown(aEg.gameSettings.cgG)) {
+            aEg.gameSettings.cgG.setPressed(false);
+        }
+        if (aEg.timer != null) {
+            aEg.timer.dzD = 1.0F;
+        }
     }
 }
