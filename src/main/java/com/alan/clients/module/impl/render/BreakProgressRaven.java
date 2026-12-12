@@ -34,7 +34,8 @@ public final class BreakProgressRaven extends Module {
 
     @EventLink
     public final Listener<Render2DEvent> onRender2D = event -> {
-        if (aEg.thePlayer == null || aEg.currentScreen != null) {
+        if (aEg.thePlayer == null || aEg.currentScreen != null
+                || aEg.gameSettings == null || aEg.gameSettings.hideGUI) {
             return;
         }
         // 松手超过 250ms 视为放弃挖掘，避免进度条卡住

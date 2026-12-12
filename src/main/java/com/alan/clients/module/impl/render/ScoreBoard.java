@@ -47,7 +47,7 @@ extends Module {
     private final int fontHeight = 9;
     @EventLink
     public final Listener<Render2DEvent> onRender2D = render2DEvent -> {
-        if (this.scoreObjective == null) {
+        if (aEg.gameSettings == null || aEg.gameSettings.hideGUI || this.scoreObjective == null) {
             return;
         }
         if (this.interfaceModule == null) {

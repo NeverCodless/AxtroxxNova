@@ -48,6 +48,9 @@ public class HotBar extends Module {
     private final Font levelFont = FontManager.MAIN.a(18, FontWeight.MEDIUM);
     @EventLink
     public final Listener<Render2DEvent> onPreMotionEvent = var1 -> {
+        if (aEg.gameSettings == null || aEg.gameSettings.hideGUI) {
+            return;
+        }
         if (aEg.getRenderViewEntity() instanceof EntityPlayer) {
             ScaledResolution scaledresolution = var1.getScaledResolution();
             EntityPlayer entityplayer = (EntityPlayer)aEg.getRenderViewEntity();
