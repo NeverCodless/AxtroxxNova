@@ -73,6 +73,25 @@ def main() -> None:
         if len(files) > 1:
             dup.append(f"{a} -> {files}")
 
+    # 配置以 aliases()[0] 作为模块键，首个别名重复会导致配置互相覆盖
+    first_alias = {}
+    dup_first = []
+    for dirpath, _, filenames in os.walk(IMPL):
+        for f in filenames:
+            if not f.endswith(".java"):
+                continue
+            text = open(os.path.join(dirpath, f), encoding="utf-8", errors="ignore").read()
+            m = re.search(r"@ModuleInfo\(\s*aliases\s*=\s*\{([^}]*)\}", text, re.S)
+            if not m:
+                continue
+            names = re.findall(r'"([^"]+)"', m.group(1))
+            if not names:
+                continue
+            first_alias.setdefault(names[0].strip(), []).append(f)
+    for a, files in first_alias.items():
+        if len(files) > 1:
+            dup_first.append(f"{a} -> {files}")
+
     # 注册类必须带 @ModuleInfo，否则 UI/序列化会出错
     missing_info = []
     for cls in registered:
@@ -164,7 +183,7 @@ def main() -> None:
     print(f"registered={len(registered)} missing_in_jar={len(missing)} impl_classes_in_jar={impl_count} "
           f"aliases={len(aliases)} duplicate_aliases={len(dup)} bad_bounds={len(num_bad)} bad_mode_default={len(mode_bad)} "
           f"missing_module_info={len(missing_info)} netty_player_writes={len(netty_writes)} "
-          f"dup_setting={len(dup_setting)} bad_step={len(bad_step)}")
+          f"dup_setting={len(dup_setting)} bad_step={len(bad_step)} dup_first_alias={len(dup_first)}")
     if missing:
         print("MISSING: " + ", ".join(missing[:30]))
     for d in dup[:10]:
@@ -181,7 +200,9 @@ def main() -> None:
         print("DUP_SETTING: " + d)
     for b in bad_step[:10]:
         print("BAD_STEP: " + b)
-    if missing or dup or num_bad or mode_bad or missing_info or netty_writes or dup_setting or bad_step:
+    for d in dup_first[:10]:
+        print("DUP_FIRST_ALIAS: " + d)
+    if missing or dup or num_bad or mode_bad or missing_info or netty_writes or dup_setting or bad_step or dup_first:
         raise SystemExit(1)
 
 

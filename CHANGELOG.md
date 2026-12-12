@@ -4,13 +4,20 @@
 
 | 项 | 值 |
 |---|---|
-| 版本 | `AxtroxxNova-B22.8`（小版本 0~9，满 10 归 0 且大版本 +1） |
+| 版本 | `AxtroxxNova-B22.9`（小版本 0~9，满 10 归 0 且大版本 +1） |
 | 注册模块 | 641（Forge；Nova 已冻结在 633） |
 | Nova 构建 | `./gradlew compileJava`（JDK21 / Gradle 9.6）通过 |
 | Forge 构建 | `./gradlew bundleForgeJar`（JDK17 / Gradle 7.6.4）通过 |
-| 产物 | `build/libs/AxtroxxNova-B22.8.jar`（102,020,110 B，含最小运行期依赖） |
+| 产物 | `build/libs/AxtroxxNova-B22.9.jar`（102,020,110 B，含最小运行期依赖） |
 | JVM 校验 | Java 8 隔离 classpath（仅 mod jar + MC/Forge 库）加载 ok=8243 / other=0；缺失 35 项全为外部平台 API（launchwrapper/FML/Bukkit/Bungee/Sponge/Velocity），无项目类缺失 |
 | 未验证 | 无图形环境，未跑真实 Forge 客户端 / Android(Pojav) / Windows / Linux |
+
+## 2026-12-12 — 工具：check_jar 增加首别名唯一门禁（B22.9）
+
+- 配置系统以 `@ModuleInfo(aliases)[0]` 作为模块键（`ConfigFile.f()`）；两个模块首个别名相同会让配置互相覆盖。
+- 原 `duplicate_aliases` 只检查全部别名，查不出“首别名重复”；新增 `dup_first_alias` 门禁。当前 641 模块 0 冲突。
+- 顺带核查：无空别名数组、无 `aliases` 缺失、`other/` 包 category 多样属正常（目录仅作文件组织）。
+- 仅脚本变更，产物 102,020,110 B；Java 8 隔离 classpath `ok=8243 / other=0`。
 
 ## 2026-12-12 — 性能：ScoreBoard 每帧 Color 分配（B22.8）
 
