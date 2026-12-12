@@ -4,9 +4,9 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-TAG="${TAG:-B20.0-forge.1}"
-TITLE="${TITLE:-Axtroxx Forge B20.0-forge.1}"
-JAR="dist/AxtroxxForge-B20.0-forge.1.jar"
+TAG="${TAG:-$(python3 scripts/version.py)}"
+TITLE="${TITLE:-Axtroxx Forge $TAG}"
+JAR="dist/$(python3 scripts/version.py jar)"
 NOTES="dist/release-notes.md"
 
 [ -f "$JAR" ] || { echo "缺少 $JAR，请先构建并复制到 dist/"; exit 1; }

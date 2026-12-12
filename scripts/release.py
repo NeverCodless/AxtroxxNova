@@ -3,7 +3,7 @@
 
 相比 gh，这条路径只需要环境变量里的 token，不依赖本机安装 gh：
   GITHUB_TOKEN=... python3 scripts/release.py
-默认仓库取 git remote origin，可用 REPO=owner/name 覆盖；TAG 默认 B20.0-forge.1。
+默认仓库取 git remote origin，可用 REPO=owner/name 覆盖；TAG 默认读 gradle.properties 的 version。
 """
 import json
 import os
@@ -19,6 +19,14 @@ API = "https://api.github.com"
 
 def git(*args: str) -> str:
     return subprocess.check_output(["git", *args], cwd=ROOT, text=True).strip()
+
+
+def _version() -> str:
+    with open(os.path.join(ROOT, "gradle.properties"), encoding="utf-8") as f:
+        for line in f:
+            if line.strip().startswith("version"):
+                return line.split("=", 1)[1].strip()
+    raise SystemExit("gradle.properties 里找不到 version=")
 
 
 def repo_slug() -> str:
@@ -66,12 +74,12 @@ def main() -> None:
     token = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
     if not token:
         raise SystemExit("缺少 GITHUB_TOKEN / GH_TOKEN")
-    tag = os.environ.get("TAG", "B20.0-forge.1")
-    name = os.environ.get("TITLE", "Axtroxx Forge B20.0-forge.1")
+    tag = os.environ.get("TAG") or _version()
+    name = os.environ.get("TITLE", "AxtroxxNova " + tag)
     repo = repo_slug()
     notes_path = os.path.join(ROOT, "dist", "release-notes.md")
     assets = [
-        os.path.join(ROOT, "dist", "AxtroxxForge-B20.0-forge.1.jar"),
+        os.path.join(ROOT, "dist", "AxtroxxNova-%s.jar" % tag),
         os.path.join(ROOT, "dist", "CHANGELOG.md"),
     ]
     if not os.path.isfile(notes_path):

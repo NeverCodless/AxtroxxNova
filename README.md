@@ -1,10 +1,10 @@
 # Axtroxx (Forge 1.8.9)
 
 Axtroxx 是一个 Minecraft **1.8.9 Forge** 客户端 mod，基于开源项目 Rise 6.9.5 二次开发。
-本仓库是 Forge 技术栈版本（Java 8），构建产物为 `AxtroxxForge-B20.0-forge.1.jar`。
+本仓库是 Forge 技术栈版本（Java 8），构建产物为 `AxtroxxNova-B<大版本>.<小版本>.jar`（当前版本见 `gradle.properties`）。
 
 - 模块数量：640
-- 版本：B20.0（artifact 后缀 `forge.1`）
+- 版本：`AxtroxxNova-B<大版本>.<小版本>`，小版本 0~9、满 10 归 0 且大版本 +1（每轮递增，见 `scripts/version.py`）
 - 产物大小：约 86 MB
 
 ## 构建
@@ -16,7 +16,7 @@ export JAVA_HOME=/path/to/jdk-17
 ./gradlew bundleForgeJar --no-daemon
 ```
 
-产物输出到 `build/libs/AxtroxxForge-B20.0-forge.1.jar`。
+产物输出到 `build/libs/AxtroxxNova-B<大版本>.<小版本>.jar`（`python3 scripts/version.py jar` 可查当前文件名）。
 构建流程依次执行：编译 → 成员重映射 → 合并 merged MC → 合并 Optifine 接口 → 打包。
 
 ## 安装
@@ -27,8 +27,9 @@ export JAVA_HOME=/path/to/jdk-17
 
 ## 发布
 
-push 后 GitHub Actions（`.github/workflows/build.yml`）会自动构建并跑这条校验；本地也可用 `python3 scripts/check_jar.py` 校验；把 jar 与 `CHANGELOG.md` 放进 `dist/`，执行 `scripts/release.sh` 即可创建/刷新 GitHub Release
-（tag `B20.0-forge.1`）。有 gh 时用 `gh auth login`；没有 gh 时设置 `GITHUB_TOKEN` 后执行同一脚本，会走 API 直传。
+GitHub Actions（`.github/workflows/build.yml`）在 push 时自动构建并跑 `check_jar`；本地也可用 `python3 scripts/check_jar.py` 校验。
+
+发布节奏：每轮开发用 `python3 scripts/version.py bump` 递增小版本并本地构建/提交；**只有小版本满 10 进新大版本时**才推送 GitHub、打 tag（与版本同名，如 `B21.0`）并创建/刷新 Release。`PUSH=1 scripts/publish.sh "msg"` 会一次性完成构建→校验→提交→推送→tag→Release。
 
 更多开发细节见 [docs/OVERVIEW.md](docs/OVERVIEW.md)；已移植/跳过模块及原因见 [docs/PORTING_STATUS.md](docs/PORTING_STATUS.md)。
 
@@ -36,7 +37,7 @@ push 后 GitHub Actions（`.github/workflows/build.yml`）会自动构建并跑�
 
 ```
 src/main/java/com/alan/clients/
-  module/          模块（633 个，注册入口 module/api/manager/ModuleManager.java）
+  module/          模块（640 个，注册入口 module/api/manager/ModuleManager.java）
   newevent/        事件系统
   value/           设置项（Boolean/Number/BoundsNumber/Mode/Color/String）
   component/       Rotation / Blink / Notification / Target 等组件

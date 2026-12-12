@@ -3,10 +3,10 @@
 ## 这是什么
 
 Axtroxx 是 Minecraft **1.8.9 Forge** 客户端 mod，基于开源项目 Rise 6.9.5 二次开发。
-仓库只有 Forge 技术栈（Java 8 字节码，Gradle 7.6.4 构建），产物为 `AxtroxxForge-B20.0-forge.1.jar`。
+仓库只有 Forge 技术栈（Java 8 字节码，Gradle 7.6.4 构建），产物为 `AxtroxxNova-B<大版本>.<小版本>.jar`（当前版本见 `gradle.properties`）。
 
 - 模块：640 个
-- 版本：B20.0（artifact `forge.1`）
+- 版本：`AxtroxxNova-B<大版本>.<小版本>`；小版本 0~9，满 10 归 0 且大版本 +1（每轮递增，`scripts/version.py bump`）
 - 构建 JDK：17（运行 Gradle）；产物按 Java 8 输出
 - 离线依赖：`libs/`、`gradle/` 已内置
 
@@ -15,12 +15,12 @@ Axtroxx 是 Minecraft **1.8.9 Forge** 客户端 mod，基于开源项目 Rise 6.
 ```bash
 export JAVA_HOME=/path/to/jdk-17
 ./gradlew bundleForgeJar --no-daemon
-# 产物：build/libs/AxtroxxForge-B20.0-forge.1.jar
+# 产物：build/libs/$(python3 scripts/version.py jar)
 ```
 
 安装：Minecraft 1.8.9 + 对应 Forge，把 jar 放进 `.minecraft/mods/`。
 
-发布：构建后把 jar 与 CHANGELOG 复制到 `dist/`，执行 `scripts/release.sh`（需 `gh auth login`）。
+发布节奏：每轮只本地构建 + 本地 commit；只有小版本满 10 进新大版本时才 push GitHub、打同名 tag 并发布 Release（`PUSH=1 scripts/publish.sh "msg"` 一键完成，需 gh 登录或 `GITHUB_TOKEN`）。
 
 ## 目录
 

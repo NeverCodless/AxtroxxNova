@@ -2,7 +2,7 @@
 """发布前检查：ModuleManager 注册的模块类是否全部打进了 jar。
 
 用法：python3 scripts/check_jar.py [jar路径]
-默认检查 dist/AxtroxxForge-B20.0-forge.1.jar。
+默认检查 dist/AxtroxxNova-<version>.jar。
 """
 import os
 import re
@@ -10,7 +10,17 @@ import sys
 import zipfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DEFAULT_JAR = os.path.join(ROOT, "dist", "AxtroxxForge-B20.0-forge.1.jar")
+
+
+def _version():
+    with open(os.path.join(ROOT, "gradle.properties"), encoding="utf-8") as f:
+        for line in f:
+            if line.strip().startswith("version"):
+                return line.split("=", 1)[1].strip()
+    raise SystemExit("gradle.properties 里找不到 version=")
+
+
+DEFAULT_JAR = os.path.join(ROOT, "dist", "AxtroxxNova-%s.jar" % _version())
 MANAGER = os.path.join(ROOT, "src", "main", "java", "com", "alan", "clients",
                        "module", "api", "manager", "ModuleManager.java")
 IMPL = os.path.join(ROOT, "src", "main", "java", "com", "alan", "clients", "module", "impl")

@@ -15,9 +15,12 @@ jobs:
           java-version: '17'
       - name: Build Forge jar
         run: ./gradlew bundleForgeJar --no-daemon
+      - name: Resolve jar name
+        id: jar
+        run: echo "name=$(python3 scripts/version.py jar)" >> "$GITHUB_OUTPUT"
       - name: Check registered modules are packaged
-        run: python3 scripts/check_jar.py build/libs/AxtroxxForge-B20.0-forge.1.jar
+        run: python3 scripts/check_jar.py "build/libs/${{ steps.jar.outputs.name }}"
       - uses: actions/upload-artifact@v4
         with:
-          name: AxtroxxForge-jar
-          path: build/libs/AxtroxxForge-B20.0-forge.1.jar
+          name: AxtroxxNova-jar
+          path: build/libs/${{ steps.jar.outputs.name }}

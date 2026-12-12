@@ -1,17 +1,19 @@
 #!/usr/bin/env bash
-# 一键发布：构建 → 校验 → 刷新 dist → 提交推送 → 打 tag → 发/刷 Release。
-# 用法：scripts/publish.sh "提交信息"
-# Release 需要 gh 已登录，或设置 GITHUB_TOKEN。
+# 每轮构建：读版本 → 构建 → 校验 → 刷新 dist → 本地提交。
+# 只有大版本迭代（小版本号满 10 进 1）才 push GitHub / 打 tag / 发 Release：
+#   scripts/publish.sh "提交信息"          # 本轮：构建 + 本地 commit，不 push
+#   PUSH=1 scripts/publish.sh "提交信息"   # 大版本轮：额外 push main + tag + Release
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
 MSG="${1:-Update build}"
-TAG="${TAG:-B20.0-forge.1}"
-JAR="dist/AxtroxxForge-B20.0-forge.1.jar"
+VERSION="$(python3 scripts/version.py)"
+JAR="dist/$(python3 scripts/version.py jar)"
+TAG="$VERSION"
 
 export JAVA_HOME="${JAVA_HOME:-/Library/Java/JavaVirtualMachines/zulu-17.jdk/Contents/Home}"
 ./gradlew bundleForgeJar --no-daemon
-cp build/libs/AxtroxxForge-B20.0-forge.1.jar "$JAR"
+cp "build/libs/$(python3 scripts/version.py jar)" "$JAR"
 cp CHANGELOG.md dist/CHANGELOG.md
 python3 scripts/make_notes.py
 python3 scripts/check_jar.py "$JAR"
@@ -20,6 +22,12 @@ git add -A
 if ! git diff --cached --quiet; then
   git commit -m "$MSG"
 fi
+
+if [ "${PUSH:-0}" != "1" ]; then
+  echo "已本地提交 $VERSION。小版本未满 10，本轮不推送 GitHub。"
+  exit 0
+fi
+
 git push origin main
 git tag -f -a "$TAG" -m "Axtroxx Forge $TAG" HEAD
 git push -f origin "$TAG"
