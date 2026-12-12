@@ -16,7 +16,7 @@ import net.minecraft.network.play.server.S12PacketEntityVelocity;
 public final class LegitVelocity extends Mode<Velocity> {
     public final NumberValue chance = new NumberValue("Chance", this, 100, 0, 100, 1);
     public final BooleanValue legitTiming = new BooleanValue("Legit Timing", this, false);
-    private boolean jump;
+    private volatile boolean jump;
     @EventLink
     public final Listener<PreMotionEvent> onPreMotion = var1x -> this.jump = false;
     @EventLink

@@ -61,22 +61,22 @@ public final class GrimTestVelocity extends Mode<Velocity> {
     private final NumberValue jumpResetTick = new NumberValue("Jump Reset Tick", this, 1, 0, 9, 1, () -> !this.u("Jump Reset"));
     private final NumberValue grimLevel = new NumberValue("Grim Level", this, 0.001, 0.001, 0.1, 0.001, () -> !this.u("Grim Full"));
     private final BooleanValue logging = new BooleanValue("Logging", this, true);
-    private Entity target;
-    private boolean velocityReceived;
-    private int jumpResetCountdown;
-    private double knockbackSpeed;
-    private int pendingAttacks;
+    private volatile Entity target;
+    private volatile boolean velocityReceived;
+    private volatile int jumpResetCountdown;
+    private volatile double knockbackSpeed;
+    private volatile int pendingAttacks;
     private boolean hurtReceived;
     private long enableTime;
-    private boolean wasNotSprinting;
+    private volatile boolean wasNotSprinting;
     private int attackCount;
     private final Random random = new Random();
     private final Queue<Packet<?>> delayedPackets = new ConcurrentLinkedQueue<>();
-    private boolean delaying;
-    private Vec3 pendingVelocity;
-    private long delayStart;
+    private volatile boolean delaying;
+    private volatile Vec3 pendingVelocity;
+    private volatile long delayStart;
     private boolean velocityApplied;
-    private boolean skipNextDelay;
+    private volatile boolean skipNextDelay;
     @EventLink
     public final Listener<PacketSendEvent> onPacketSend = var1x -> {
         if (aEg.thePlayer != null && aEg.theWorld != null) {

@@ -22,7 +22,7 @@ public class LegitNoSlow extends Mode<NoSlow> {
     private static final int MIN_USE_TICKS = 12;
     private static final int Ni = 0;
     private int useTicks;
-    private boolean heardBurp;
+    private volatile boolean heardBurp;
     private boolean slowDownStarted;
     private boolean delaying;
     private int delayTicks;

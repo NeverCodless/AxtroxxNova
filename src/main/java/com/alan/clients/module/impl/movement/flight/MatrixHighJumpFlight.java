@@ -19,11 +19,11 @@ public class MatrixHighJumpFlight extends Mode<Flight> {
     private final BooleanValue selfDamage = new BooleanValue("Self Damage", this, false);
     private final NumberValue height = new NumberValue("Height", this, 1.0, 0.42, 7.0, 0.1);
     private int damageJumps;
-    private boolean restoreMotion;
-    private boolean boosting;
-    private double savedMotionX;
-    private double savedMotionY;
-    private double savedMotionZ;
+    private volatile boolean restoreMotion;
+    private volatile boolean boosting;
+    private volatile double savedMotionX;
+    private volatile double savedMotionY;
+    private volatile double savedMotionZ;
     @EventLink
     public final Listener<PreUpdateEvent> onPreUpdate = var1x -> {
         if (this.boosting) {

@@ -22,8 +22,8 @@ public final class AutoRequeueRavenB4 extends Module {
 
     private final NumberValue delay = new NumberValue("Delay", this, 1.0, 0.1, 5.0, 0.1);
 
-    private String command;
-    private long executeAt;
+    private volatile String command;
+    private volatile long executeAt;
 
     @EventLink
     public final Listener<PacketReceiveEvent> onPacketReceive = event -> {

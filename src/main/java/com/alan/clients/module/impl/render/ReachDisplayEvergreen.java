@@ -30,8 +30,8 @@ public final class ReachDisplayEvergreen extends Module {
     private final DragValue position = new DragValue("Position", this, new Vector2d(6.0, 190.0));
     private final DecimalFormat format = new DecimalFormat("#.##");
 
-    private String label = "[Reach: 0]";
-    private long lastHit;
+    private volatile String label = "[Reach: 0]";
+    private volatile long lastHit;
 
     @EventLink
     public final Listener<PacketSendEvent> onSend = event -> {

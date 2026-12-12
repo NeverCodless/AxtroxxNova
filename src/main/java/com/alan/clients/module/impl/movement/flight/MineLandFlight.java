@@ -18,7 +18,7 @@ public class MineLandFlight extends Mode<Flight> {
     private double serverPosX;
     private double serverPosY;
     private double serverPosZ;
-    private boolean teleported;
+    private volatile boolean teleported;
     @EventLink
     public final Listener<PreMotionEvent> onPreMotionEvent = var1x -> {
         if (!this.teleported) {

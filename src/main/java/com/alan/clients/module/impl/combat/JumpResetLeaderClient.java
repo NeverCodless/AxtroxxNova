@@ -26,7 +26,7 @@ public final class JumpResetLeaderClient extends Module {
 
     private final NumberValue chance = new NumberValue("Chance", this, 100.0, 20.0, 100.0, 1.0);
 
-    private boolean jumpFlag;
+    private volatile boolean jumpFlag;
 
     @EventLink
     public final Listener<PacketReceiveEvent> onPacketReceive = event -> {

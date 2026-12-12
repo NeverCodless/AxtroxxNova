@@ -79,7 +79,7 @@ public final class CriticalsAugustus extends Module {
     private final BooleanValue forceLag = new BooleanValue("Force Lag", this, true);
 
     private final ConcurrentLinkedQueue<HeldPacket> queue = new ConcurrentLinkedQueue<>();
-    private boolean pendingAttack;
+    private volatile boolean pendingAttack;
     private boolean delaying;
     private long lagStarted;
 

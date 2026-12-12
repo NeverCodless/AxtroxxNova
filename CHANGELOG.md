@@ -4,13 +4,23 @@
 
 | 项 | 值 |
 |---|---|
-| 版本 | `AxtroxxNova-B20.1`（小版本 0~9，满 10 归 0 且大版本 +1） |
+| 版本 | `AxtroxxNova-B20.2`（小版本 0~9，满 10 归 0 且大版本 +1） |
 | 注册模块 | 640（Forge；Nova 已冻结在 633） |
 | Nova 构建 | `./gradlew compileJava`（JDK21 / Gradle 9.6）通过 |
 | Forge 构建 | `./gradlew bundleForgeJar`（JDK17 / Gradle 7.6.4）通过 |
-| 产物 | `build/libs/AxtroxxNova-B20.1.jar`（86,485,293 B） |
+| 产物 | `build/libs/AxtroxxNova-B20.2.jar`（86,485,357 B） |
 | JVM 校验 | 全部 class 加载 ok=5617，VERIFY_ERR=0；LINK_ERR=35 均为外部平台 API（launchwrapper/Nashorn/Bukkit/Bungee/Sponge），无 `com.alan` 链接错误 |
 | 未验证 | 无图形环境，未跑真实 Forge 客户端 / Android(Pojav) / Windows / Linux |
+
+## 2026-12-12 — 深度检查修复：Netty 写、主线程读的模块状态加 volatile
+
+- 扫描全部模块的 PacketReceive/PacketSend 监听器（Netty 线程）与其他事件监听器（主线程）的共享字段，命中 51 个文件、87 处：
+  - Velocity/BackTrack/KnockbackDelay 家族：`knockback`、`deadline`、`holding`、`active`、`flushRequested`、`lastSentX/Y`、`legitReset` 等；
+  - Flight/LongJump/Phase 家族：`blinking`、`pendingVelocity`、`teleported`、`boosting`、`restoreMotion`、`savedMotionX/Y/Z`、`readyToTeleport`、`stage`、`started` 等；
+  - Player/Scaffold/Jesus/NoFall 家族：`pendingGroundSpoof`、`pendingPickup`、`voidFalling`、`holdSneak`、`state` 等；
+  - Misc/Render：`sentAt`、`pendingTeleport`、`murderer`、`label`、`lastHit`、`enemy` 等。
+- 统一加 `volatile` 保证跨线程可见性（boolean/int 赋值本身原子；long/double/引用也避免撕裂）；不改变任何逻辑。
+- 构建通过，产物 `AxtroxxNova-B20.2.jar`（86,485,357 B）；`check_jar` 640 注册 / 0 错误。
 
 ## 2026-12-12 — 首次 GitHub Release（B20.1）
 

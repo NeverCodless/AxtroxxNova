@@ -95,7 +95,7 @@ public class Manager extends Module {
     private final StopWatch stopwatch = new StopWatch();
     private int chestTicks;
     private int attackTicks;
-    private int placeTicks;
+    private volatile int placeTicks;
     private boolean moved;
     private boolean open;
     private long nextClick;

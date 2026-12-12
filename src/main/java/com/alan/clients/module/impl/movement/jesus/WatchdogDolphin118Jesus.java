@@ -27,7 +27,7 @@ import net.minecraft.network.play.server.S32PacketConfirmTransaction;
 
 public class WatchdogDolphin118Jesus extends Mode<Jesus> {
     public static int outOfWaterTicks = 0;
-    private boolean boostReady;
+    private volatile boolean boostReady;
     private boolean keyCancelled;
     private int notInWaterTicks;
     private int velocityCount;
@@ -87,12 +87,12 @@ public class WatchdogDolphin118Jesus extends Mode<Jesus> {
     };
     // 收包在 Netty 线程 add，主线程 forEach/clear；并发列表避免 CME
     private final List<Packet<?>> packets = new CopyOnWriteArrayList<>();
-    private boolean pendingVelocity;
+    private volatile boolean pendingVelocity;
     private boolean replayingPackets;
     private boolean boosting;
     int startSlot = -1;
     double startY;
-    double velocityY = -1.0;
+    volatile double velocityY = -1.0;
     private int hurtTicks;
     private int boostTicks;
     @EventLink

@@ -30,8 +30,8 @@ public final class WtapMyau extends Module {
     private final NumberValue delay = new NumberValue("Delay", this, 5.5, 0.0, 10.0, 0.1);
     private final NumberValue duration = new NumberValue("Duration", this, 1.5, 1.0, 5.0, 0.1);
 
-    private boolean active;
-    private boolean stopForward;
+    private volatile boolean active;
+    private volatile boolean stopForward;
     private long delayTicks;
     private long durationTicks;
     private long lastAttack;

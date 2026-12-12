@@ -55,7 +55,7 @@ public final class MoreKBAugustus extends Module {
     private int hitsSinceFail;
     private int remainingFailHits;
     private boolean doublePerformed;
-    private boolean legitReset;
+    private volatile boolean legitReset;
     private boolean forcedSneak;
     private long lastHurt;
 

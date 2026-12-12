@@ -40,10 +40,10 @@ public class WatchdogPredictionVelocity extends Mode<Velocity> {
     private int tR;
     // 收包线程（Netty）会 add，主线程 stream/clear：普通 ArrayList 并发会抛 CME 或丢包
     private final java.util.concurrent.ConcurrentLinkedQueue<Packet<?>> heldPackets = new java.util.concurrent.ConcurrentLinkedQueue<>();
-    private float velocityYaw;
+    private volatile float velocityYaw;
     private double velocityX;
     private double velocityZ;
-    private boolean shouldJump;
+    private volatile boolean shouldJump;
     private int jumpCount;
     @EventLink(value = 2)
     public final Listener<PacketReceiveEvent> onPacketReceive = var1x -> {

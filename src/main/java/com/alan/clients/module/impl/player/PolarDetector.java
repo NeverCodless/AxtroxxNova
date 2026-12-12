@@ -14,7 +14,7 @@ import net.minecraft.network.play.client.C0FPacketConfirmTransaction;
 
 @ModuleInfo(aliases = "module.player.polardetector.name", description = "module.player.polardetector.description", category = Category.PLAYER)
 public class PolarDetector extends Module {
-    boolean polarEnabled = false;
+    volatile boolean polarEnabled = false;
     @EventLink
     public final Listener<PreMotionEvent> onPreMotion = var1 -> {
         if (aEg.thePlayer.ticksExisted == 30) {

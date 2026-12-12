@@ -89,10 +89,10 @@ public final class LagRangeSlinky extends Module {
     private int splashPause;
     private double targetX;
     private double targetZ;
-    private double lastSentX;
+    private volatile double lastSentX;
     private double lastSentY;
-    private double lastSentZ;
-    private boolean haveLastSent;
+    private volatile double lastSentZ;
+    private volatile boolean haveLastSent;
 
     @EventLink
     public final Listener<AttackEvent> onAttack = event -> {

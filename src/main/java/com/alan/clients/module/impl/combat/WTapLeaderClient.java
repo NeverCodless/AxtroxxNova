@@ -25,8 +25,8 @@ public final class WTapLeaderClient extends Module {
     private final NumberValue duration = new NumberValue("Duration", this, 1.5, 1.0, 5.0, 0.1);
 
     private long lastTrigger;
-    private boolean active;
-    private boolean stopForward;
+    private volatile boolean active;
+    private volatile boolean stopForward;
     private long delayTicks;
     private long durationTicks;
 

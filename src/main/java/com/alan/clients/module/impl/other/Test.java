@@ -119,7 +119,7 @@ extends Module {
     private World world;
     private boolean reset;
     private double speed;
-    private boolean placeHolder;
+    private volatile boolean placeHolder;
     Executor threadPool = Executors.newFixedThreadPool(1, ThreadUtil.daemon("Axtroxx-Test"));
     Pathfinder pathfinder;
     EntityPlayerSP playerSP;

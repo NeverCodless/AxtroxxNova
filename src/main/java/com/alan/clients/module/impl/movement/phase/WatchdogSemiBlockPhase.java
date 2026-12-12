@@ -25,7 +25,7 @@ public class WatchdogSemiBlockPhase extends Mode<Phase> {
     private final NumberValue amount = new NumberValue("Amount", this, 1, 0.1, 1.5, 0.1);
     private final NumberValue timer = new NumberValue("Timer", this, 0.1, 0.1, 1, 0.1);
     private final BooleanValue packet = new BooleanValue("Packet", this, false);
-    private boolean canPhase;
+    private volatile boolean canPhase;
     private boolean pushedThisTick;
     private double lastSetbackX;
     private double lastSetbackZ;

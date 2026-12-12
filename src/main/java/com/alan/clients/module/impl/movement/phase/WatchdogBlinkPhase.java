@@ -18,7 +18,7 @@ import net.minecraft.network.play.server.c;
 import rip.vantage.commons.util.time.StopWatch;
 
 public class WatchdogBlinkPhase extends Mode<Phase> {
-    private boolean gameStarting;
+    private volatile boolean gameStarting;
     private final StopWatch blinkStopWatch = new StopWatch();
     private final WatchdogBlinkNoFall blinkNoFall = null;
     @EventLink

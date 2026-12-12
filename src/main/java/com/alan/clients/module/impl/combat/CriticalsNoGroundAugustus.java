@@ -28,7 +28,7 @@ public final class CriticalsNoGroundAugustus extends Module {
     private final BooleanValue onlyOnHit = new BooleanValue("Only on hit", this, true);
     private final NumberValue floating = new NumberValue("Floating", this, 0.0, 0.0, 1.0, 0.01);
 
-    private boolean pending;
+    private volatile boolean pending;
     private long pendingAt;
 
     @EventLink

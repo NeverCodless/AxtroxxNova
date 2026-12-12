@@ -33,7 +33,7 @@ import rip.vantage.commons.util.time.StopWatch;
 public class Watchdog1171FullBlockPhase extends Mode<Phase> {
     public final BooleanValue smartModeIfYouWantItToBeAlwaysBeToggledOn = new BooleanValue("Smart Mode (if you want it to be always be toggled on)", this, false);
     public final BooleanValue silent = new BooleanValue("Silent", this, false);
-    private boolean readyToTeleport;
+    private volatile boolean readyToTeleport;
     private final StopWatch Oy = new StopWatch();
     private boolean ys;
     private static final int SEARCH_RADIUS = 10;

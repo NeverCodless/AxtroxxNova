@@ -31,7 +31,7 @@ public final class NoRotateExhibition extends Module {
 
     private float serverYaw;
     private float serverPitch;
-    private boolean pendingRestore;
+    private volatile boolean pendingRestore;
 
     @EventLink
     public final Listener<TeleportEvent> onTeleport = event -> {

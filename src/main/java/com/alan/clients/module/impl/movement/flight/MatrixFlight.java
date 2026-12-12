@@ -24,7 +24,7 @@ import net.minecraft.network.play.server.S08PacketPlayerPosLook;
 public class MatrixFlight extends Mode<Flight> {
     private boolean Hs;
     private boolean Ht;
-    private boolean teleported;
+    private volatile boolean teleported;
     private long generation;
     @EventLink
     public final Listener<PacketReceiveEvent> onPacketReceiveEvent = var1x -> {

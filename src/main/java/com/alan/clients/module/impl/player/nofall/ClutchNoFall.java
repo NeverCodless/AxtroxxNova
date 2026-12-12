@@ -24,7 +24,7 @@ import net.minecraft.util.Vec3;
 import rip.vantage.commons.util.time.StopWatch;
 
 public class ClutchNoFall extends Mode<NoFall> {
-    private ClutchState state = ClutchState.IDLE;
+    private volatile ClutchState state = ClutchState.IDLE;
     private BlockPos landingPos = null;
     private BlockPos waterPos = null;
     private StopWatch stateTimer = new StopWatch();
@@ -32,8 +32,8 @@ public class ClutchNoFall extends Mode<NoFall> {
     private int waterSlot = -1;
     private int bucketSlot = -1;
     private boolean placed = false;
-    private boolean pendingPlace = false;
-    private boolean pendingPickup = false;
+    private volatile boolean pendingPlace = false;
+    private volatile boolean pendingPickup = false;
     private Vector2f rotations = null;
     @EventLink(value = 2)
     public final Listener<PreUpdateEvent> onPreUpdate = var1x -> {

@@ -31,7 +31,7 @@ public class GrimServer19NoFall extends Mode<NoFall> {
     private double vB;
     private double vC;
     private final BooleanValue newestGrimMayFlagTheAnticheat = new BooleanValue("Newest Grim, may flag the anticheat", this, false);
-    private boolean shouldJump;
+    private volatile boolean shouldJump;
     @EventLink(value = 2)
     public final Listener<PacketReceiveEvent> onPacketReceive = var1x -> {
         if (aEg.thePlayer == null) {

@@ -24,7 +24,7 @@ import net.minecraft.util.AxisAlignedBB;
 public class VulcanAntiVoid extends Mode<AntiVoid> {
     private final NumberValue distance = new NumberValue("Distance", this, 2.6, 0, 10, 0.1);
     private boolean zd;
-    private boolean voidFalling;
+    private volatile boolean voidFalling;
     private Flight flight = null;
     private Speed speed = null;
     private LongJump longJump = null;

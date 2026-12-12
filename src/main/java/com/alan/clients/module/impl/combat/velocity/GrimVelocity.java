@@ -71,7 +71,7 @@ public final class GrimVelocity extends Mode<Velocity> {
     private double savedMotionX;
     private double savedMotionY;
     private double savedMotionZ;
-    private int ug;
+    private volatile int ug;
     @EventLink
     public final Listener<PacketReceiveEvent> onPacketReceive = var1x -> {
         if (aEg.thePlayer == null) {

@@ -39,7 +39,7 @@ public final class LegitReach extends Module {
     public NumberValue maxPingSpoof = new NumberValue("Max Ping Spoof", this, 1000, 50, 10000, 1);
     public BooleanValue renderRealLocation = new BooleanValue("Render Real Location", this, true);
     public BooleanValue watchdogMode = new BooleanValue("Watchdog Mode", this, false);
-    private Vec3 realTargetPosition = new Vec3(0.0, 0.0, 0.0);
+    private volatile Vec3 realTargetPosition = new Vec3(0.0, 0.0, 0.0);
     private final Animation xAnimation = new Animation(Easing.LINEAR, 50L);
     private final Animation yAnimation = new Animation(Easing.LINEAR, 50L);
     private final Animation zAnimation = new Animation(Easing.LINEAR, 50L);

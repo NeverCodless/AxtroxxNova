@@ -43,8 +43,8 @@ public final class BloxdTerrainSpeed extends Mode<TerrainSpeed> {
     private static final double TIME_STEP = 0.03333333333333333;
     private final PhysicsIntegrator integrator = new PhysicsIntegrator();
     private int groundTicks = 0;
-    private int jumpStacks = 0;
-    private long velocityEndTime = 0L;
+    private volatile int jumpStacks = 0;
+    private volatile long velocityEndTime = 0L;
     @EventLink
     public final Listener<StrafeEvent> onStrafe = var1x -> {
         EntityPlayerSP entityplayersp = aEg.thePlayer;

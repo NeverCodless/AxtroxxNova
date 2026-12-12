@@ -31,7 +31,7 @@ import net.minecraft.potion.Potion;
 public class WatchdogLongJump extends Mode<LongJump> {
     // Netty 线程 add、主线程 replay/clear，避免 CME
     private final List<Packet<?>> heldPackets = new CopyOnWriteArrayList<>();
-    private boolean active;
+    private volatile boolean active;
     private boolean replaying;
     private boolean launched;
     int previousSlot = -1;

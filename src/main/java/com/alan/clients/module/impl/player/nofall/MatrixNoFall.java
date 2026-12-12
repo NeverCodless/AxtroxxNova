@@ -12,7 +12,7 @@ import net.minecraft.network.play.client.C03PacketPlayer;
 public class MatrixNoFall extends Mode<NoFall> {
     private int fallStage = 0;
     private boolean fallTriggered = false;
-    private boolean pendingGroundSpoof = false;
+    private volatile boolean pendingGroundSpoof = false;
     @EventLink
     public final Listener<PreUpdateEvent> onPreUpdate = var1x -> {
         if (Math.round(aEg.thePlayer.fallDistance) - aEg.thePlayer.motionY > 3.0) {

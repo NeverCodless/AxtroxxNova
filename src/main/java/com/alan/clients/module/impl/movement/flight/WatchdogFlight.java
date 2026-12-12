@@ -39,8 +39,8 @@ import rip.vantage.commons.util.time.StopWatch;
 
 public class WatchdogFlight extends Mode<Flight> {
     private int previousSlot = -1;
-    private int boostTicks = -1;
-    private boolean velocityReceived;
+    private volatile int boostTicks = -1;
+    private volatile boolean velocityReceived;
     public static boolean active;
     private boolean placedFireball;
     private int stage;
@@ -49,7 +49,7 @@ public class WatchdogFlight extends Mode<Flight> {
     // Netty 线程 add、主线程 replay/clear，避免 CME
     private final List<Packet<?>> packets = new CopyOnWriteArrayList<>();
     StopWatch stopwatch = new StopWatch();
-    private boolean pendingVelocity;
+    private volatile boolean pendingVelocity;
     private boolean replayingPackets;
     private boolean boosting;
     int startSlot = -1;

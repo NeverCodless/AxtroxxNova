@@ -17,7 +17,7 @@ import net.minecraft.network.play.client.C0BPacketEntityAction;
 public class VulcanSprint extends Mode<Scaffold> {
     private final NumberValue speed = new NumberValue("Speed", this, 1.3, 0.9, 1.3, 0.05);
     private int time;
-    private int block;
+    private volatile int block;
     @EventLink
     public final Listener<PreMotionEvent> onPreMotionEvent = var1x -> {
         aEg.thePlayer.setSprinting(false);

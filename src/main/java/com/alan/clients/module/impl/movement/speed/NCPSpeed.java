@@ -14,7 +14,7 @@ import net.minecraft.network.play.server.S12PacketEntityVelocity;
 
 public class NCPSpeed extends Mode<Speed> {
     private boolean reset;
-    private double speed;
+    private volatile double speed;
     private final NumberValue jumpMotion = new NumberValue("Jump Motion", this, 0.4, 0.4, 0.42, 0.01);
     private final NumberValue groundSpeed = new NumberValue("Ground Speed", this, 1.75, 0.1, 2.5, 0.05);
     private final NumberValue bunnySlope = new NumberValue("Bunny Slope", this, 0.66, 0, 1, 0.01);

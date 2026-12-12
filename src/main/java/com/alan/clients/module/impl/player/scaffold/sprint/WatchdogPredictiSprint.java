@@ -26,7 +26,7 @@ import net.minecraft.util.MathHelper;
 
 public class WatchdogPredictiSprint extends Mode<Scaffold> {
     private float targetYaw;
-    private boolean holdSneak;
+    private volatile boolean holdSneak;
     private boolean awaitingBlockChange;
     private BlockPos lastBlockPos;
     private int sneakUntilTick;

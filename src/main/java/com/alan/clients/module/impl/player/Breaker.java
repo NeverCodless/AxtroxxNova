@@ -100,7 +100,7 @@ public class Breaker extends Module {
     private int lastStandSearchTick;
     private int lastSurroundingSearchTick;
     private final java.util.concurrent.ConcurrentLinkedQueue<Packet<?>> delayedPackets = new java.util.concurrent.ConcurrentLinkedQueue<>();
-    private boolean hasDelayedVelocity = false;
+    private volatile boolean hasDelayedVelocity = false;
     private FastBreak fastBreak;
     @EventLink
     public final Listener<Render3DEvent> onRender3D = var1 -> {

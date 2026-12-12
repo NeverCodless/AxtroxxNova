@@ -31,7 +31,7 @@ import org.lwjgl.opengl.GL11;
 @ModuleInfo(aliases = "module.combat.tickbase.name", description = "module.combat.legitreach.description", category = Category.COMBAT)
 public final class TickBase extends Module {
     private ModeValue mode = new ModeValue("Mode", this).add(new SubMode("Post")).setDefault("Post");
-    private Vector3d trackedPosition = new Vector3d(0.0, 0.0, 0.0);
+    private volatile Vector3d trackedPosition = new Vector3d(0.0, 0.0, 0.0);
     private int cooldownTicks = 0;
     private int ticksToSkip;
     private int skipDelayTicks;

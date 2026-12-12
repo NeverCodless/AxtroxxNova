@@ -23,7 +23,7 @@ import net.minecraft.network.play.server.e;
 public final class MurderMystery extends Module {
     private final BooleanValue newestMethod = new BooleanValue("Newest Method", this, true);
     private final BooleanValue callOut = new BooleanValue("Call Out", this, false);
-    private EntityPlayer murderer;
+    private volatile EntityPlayer murderer;
     private long generation;
     private final Set<Integer> announced = new HashSet<>();
     @EventLink

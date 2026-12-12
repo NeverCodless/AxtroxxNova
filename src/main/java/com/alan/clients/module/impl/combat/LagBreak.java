@@ -48,7 +48,7 @@ extends Module {
     public int blinkTicks;
     private static final int RELEASE_TICKS = 6;
     private EntityOtherPlayerMP fakePlayer;
-    private boolean pendingDispatch;
+    private volatile boolean pendingDispatch;
     private int blinkStartTick;
     private int releaseTicks;
     private int lastReleaseTick;

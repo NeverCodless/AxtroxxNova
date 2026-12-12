@@ -34,9 +34,9 @@ public final class AutoPlayAugustus extends Module {
             .setDefault("None");
     private final NumberValue delay = new NumberValue("Delay", this, 1500.0, 0.0, 5000.0, 100.0);
 
-    private boolean wasDead;
-    private String pending;
-    private long runAt;
+    private volatile boolean wasDead;
+    private volatile String pending;
+    private volatile long runAt;
 
     @EventLink
     public final Listener<PreUpdateEvent> onPreUpdate = event -> {

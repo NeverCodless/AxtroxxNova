@@ -22,8 +22,8 @@ import rip.vantage.commons.util.time.StopWatch;
 public class WatchdogFireBall2LongJump extends Mode<LongJump> {
     public final BooleanValue boost = new BooleanValue("Boost", this, true);
     private int previousSlot = -1;
-    private int velocityTicks = -1;
-    private boolean receivedVelocity;
+    private volatile int velocityTicks = -1;
+    private volatile boolean receivedVelocity;
     public static boolean boosting;
     private boolean sentPlacement;
     private int stage;

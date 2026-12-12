@@ -26,9 +26,9 @@ import net.minecraft.network.play.server.S08PacketPlayerPosLook;
 import net.minecraft.network.play.server.S12PacketEntityVelocity;
 
 public class Grim2Flight extends Mode<Flight> {
-    private boolean pendingFallFlying = false;
-    private boolean blinking = false;
-    private int pendingTicks = 0;
+    private volatile boolean pendingFallFlying = false;
+    private volatile boolean blinking = false;
+    private volatile int pendingTicks = 0;
     public static final Queue<Packet<?>> heldPackets = new LinkedList<>();
     @EventLink
     public final Listener<WorldChangeEvent> onWorldChange = var1x -> {
