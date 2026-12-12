@@ -142,7 +142,9 @@ public class MatrixDamageFlight extends Mode<Flight> {
         this.selfDamageJumps = 0;
         this.speedTicksLeft = 0;
         this.damaged = false;
-        aEg.timer.dzD = 1.0F;
+        if (aEg.timer != null) {
+            aEg.timer.dzD = 1.0F;
+        }
         if (this.packet.wo() && aEg.thePlayer != null) {
             PacketUtil.sendNoEvent(new C06PacketPlayerPosLook(aEg.thePlayer.posX, aEg.thePlayer.posY, aEg.thePlayer.posZ, aEg.thePlayer.pl, aEg.thePlayer.rotationPitch, false));
             PacketUtil.sendNoEvent(new C04PacketPlayerPosition(aEg.thePlayer.posX, aEg.thePlayer.posY, aEg.thePlayer.posZ, false));

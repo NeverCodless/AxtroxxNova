@@ -116,11 +116,13 @@ public class WatchdogPredictionSpeed extends Mode<Speed> {
     @Override
     public void onDisable() {
         this.tU = 0.0;
-        if (aEg.gameSettings.keyBindJump.isKeyDown()) {
+        if (aEg.gameSettings != null && aEg.gameSettings.keyBindJump.isKeyDown()) {
             aEg.gameSettings.keyBindJump.setPressed(false);
         }
 
-        aEg.timer.dzD = 1.0F;
+        if (aEg.timer != null) {
+            aEg.timer.dzD = 1.0F;
+        }
         if (aEg.thePlayer != null && this.savedMotion != null) {
             aEg.thePlayer.motionX = this.savedMotion.getX() * 0.91F;
             aEg.thePlayer.motionY = this.savedMotion.getY();

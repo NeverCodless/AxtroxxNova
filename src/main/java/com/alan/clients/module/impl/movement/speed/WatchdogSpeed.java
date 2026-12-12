@@ -925,7 +925,7 @@ public class WatchdogSpeed extends Mode<Speed> {
             aEg.thePlayer.motionZ *= 0.85;
         }
 
-        if (aEg.thePlayer != null && this.e(Scaffold.class).isEnabled() && aEg.gameSettings.keyBindJump.isKeyDown() && !aEg.thePlayer.isPotionActive(Potion.moveSpeed)) {
+        if (aEg.thePlayer != null && aEg.gameSettings != null && this.e(Scaffold.class).isEnabled() && aEg.gameSettings.keyBindJump.isKeyDown() && !aEg.thePlayer.isPotionActive(Potion.moveSpeed)) {
             MoveUtil.strafe(0.355);
         }
 
