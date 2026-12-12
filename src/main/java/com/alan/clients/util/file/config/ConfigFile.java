@@ -256,8 +256,9 @@ public class ConfigFile extends File implements Bindable {
                 } else if (value instanceof NumberValue) {
                     jsonobject3.addProperty("value", ((NumberValue) (value)).wo().doubleValue());
                 } else if (value instanceof StringValue) {
+                    // 脚本/后端可以把字符串置空；null 时 replace 会 NPE 并让整份配置保存失败
                     String s1 = ((StringValue) (value)).wo();
-                    String s2 = s1.replace("%", "<percentsign>");
+                    String s2 = s1 == null ? "" : s1.replace("%", "<percentsign>");
                     jsonobject3.addProperty("value", s2);
                 } else if (value instanceof BoundsNumberValue) {
                     jsonobject3.addProperty("first", ((BoundsNumberValue) (value)).wo().doubleValue());
@@ -268,6 +269,9 @@ public class ConfigFile extends File implements Bindable {
                     jsonobject3.addProperty("blue", ((ColorValue) (value)).wo().getBlue());
                     jsonobject3.addProperty("alpha", ((ColorValue) (value)).wo().getAlpha());
                 } else if (value instanceof DragValue) {
+                    if (((DragValue) (value)).apP == null || ((DragValue) (value)).aHe == null) {
+                        continue;
+                    }
                     jsonobject3.addProperty("positionX", ((DragValue) (value)).apP.x);
                     jsonobject3.addProperty("positionY", ((DragValue) (value)).apP.y);
                     jsonobject3.addProperty("scaleX", ((DragValue) (value)).aHe.x);

@@ -4,13 +4,21 @@
 
 | 项 | 值 |
 |---|---|
-| 版本 | `AxtroxxNova-B31.1`（小版本 0~9，满 10 归 0 且大版本 +1） |
+| 版本 | `AxtroxxNova-B31.2`（小版本 0~9，满 10 归 0 且大版本 +1） |
 | 注册模块 | 641（Forge；Nova 已冻结在 633） |
 | Nova 构建 | `./gradlew compileJava`（JDK21 / Gradle 9.6）通过 |
 | Forge 构建 | `./gradlew bundleForgeJar`（JDK17 / Gradle 7.6.4）通过 |
 | 产物 | `build/libs/AxtroxxNova-B25.3.jar`（102,035,729 B，含最小运行期依赖） |
 | JVM 校验 | Java 8 隔离 classpath（仅 mod jar + MC/Forge 库）加载 ok=8243 / other=0；缺失 35 项全为外部平台 API（launchwrapper/FML/Bukkit/Bungee/Sponge/Velocity），无项目类缺失 |
 | 未验证 | 无图形环境，未跑真实 Forge 客户端 / Android(Pojav) / Windows / Linux |
+
+## 2026-12-13 — 修复：配置保存遇到空值时整份失败（B31.2）
+
+- 保存配置时 `StringValue` 直接 `s1.replace("%", ...)`：脚本/后端把字符串设成 null 就会 NPE，`save()` 抛出后**整份配置都不会落盘**，玩家会以为"设置全丢了"。
+- `DragValue` 的 `apP`/`aHe` 为 null 时也会 NPE，同样会中断保存。
+- 两处补空判：字符串 null 按空串保存，DragValue 缺坐标时跳过该项。
+- 顺带核对了 `AttackEvent` 派发处均正确判 `isCancelled`、`ResourcePackSpoof` 取消后主动回包属设计、`isUsingItem()` 下 `getHeldItem()` 非空（MC 保证）。
+- Java 8 隔离 classpath：`ok=8243 / other=0`；`check_jar` 641/0，十四道门禁全通过。
 
 ## 2026-12-13 — 修复：配置颜色通道未夹取（B31.1）
 
