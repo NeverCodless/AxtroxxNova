@@ -21,6 +21,21 @@ import net.minecraft.client.network.NetworkPlayerInfo;
  */
 @ModuleInfo(aliases = {"Ping - RavenB4"}, description = "显示自身延迟 HUD（移植自 RavenB4）", category = Category.RENDER)
 public final class PingRaven extends Module {
+    private final com.alan.clients.util.font.Font font = FontManager.MAIN.a(14, FontWeight.REGULAR);
+    private long nextRefresh;
+    private String text = "Ping: ?ms";
+
+    private void refreshText() {
+        long now = System.currentTimeMillis();
+        if (now < this.nextRefresh) {
+            return;
+        }
+        this.nextRefresh = now + 500L;
+        NetworkPlayerInfo info = aEg.getNetHandler() == null || aEg.thePlayer == null
+                ? null : aEg.getNetHandler().getPlayerInfo(aEg.thePlayer.getUniqueID());
+        int ping = info == null ? -1 : info.getResponseTime();
+        this.text = "Ping: " + (ping < 0 ? "?" : String.valueOf(ping)) + "ms";
+    }
 
     private final DragValue position = new DragValue("Position", this, new Vector2d(6.0, 22.0));
     private final ColorValue color = new ColorValue("Color", this, new Color(0x7C9CFF));
@@ -30,10 +45,8 @@ public final class PingRaven extends Module {
         if (aEg.thePlayer == null || aEg.getNetHandler() == null || aEg.gameSettings == null || aEg.gameSettings.hideGUI) {
             return;
         }
-        NetworkPlayerInfo info = aEg.getNetHandler().getPlayerInfo(aEg.thePlayer.getUniqueID());
-        int ping = info == null ? -1 : info.getResponseTime();
-        String text = "Ping: " + (ping < 0 ? "?" : String.valueOf(ping)) + "ms";
-        Font font = FontManager.MAIN.a(14, FontWeight.REGULAR);
-        font.a(text, this.position.apP.x, this.position.apP.y, this.color.wo().getRGB());
+        // ping 每 500ms 才刷新一次，避免每帧查 tab 列表并拼接字符串
+        this.refreshText();
+        this.font.a(this.text, this.position.apP.x, this.position.apP.y, this.color.wo().getRGB());
     };
 }

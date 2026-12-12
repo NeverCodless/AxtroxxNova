@@ -4,13 +4,19 @@
 
 | 项 | 值 |
 |---|---|
-| 版本 | `AxtroxxNova-B24.7`（小版本 0~9，满 10 归 0 且大版本 +1） |
+| 版本 | `AxtroxxNova-B24.8`（小版本 0~9，满 10 归 0 且大版本 +1） |
 | 注册模块 | 641（Forge；Nova 已冻结在 633） |
 | Nova 构建 | `./gradlew compileJava`（JDK21 / Gradle 9.6）通过 |
 | Forge 构建 | `./gradlew bundleForgeJar`（JDK17 / Gradle 7.6.4）通过 |
-| 产物 | `build/libs/AxtroxxNova-B24.7.jar`（102,035,228 B，含最小运行期依赖） |
+| 产物 | `build/libs/AxtroxxNova-B24.8.jar`（102,035,598 B，含最小运行期依赖） |
 | JVM 校验 | Java 8 隔离 classpath（仅 mod jar + MC/Forge 库）加载 ok=8243 / other=0；缺失 35 项全为外部平台 API（launchwrapper/FML/Bukkit/Bungee/Sponge/Velocity），无项目类缺失 |
 | 未验证 | 无图形环境，未跑真实 Forge 客户端 / Android(Pojav) / Windows / Linux |
+
+## 2026-12-12 — 性能：PingRaven / WaterMarkMyau 每帧 ping 查询（B24.8）
+
+- `PingRaven`：每帧 `getNetHandler().getPlayerInfo(uuid)` + `String.valueOf` + 拼接 → 改 500ms 刷新缓存，字体提为字段。
+- `WaterMarkMyau`：每帧查 ping + 拼接 `Axtroxx [x FPS] [y ms]` → 改 300ms 刷新缓存。
+- Java 8 隔离 classpath：`ok=8243 / other=0`；`check_jar` 641/0，七道门禁全通过。
 
 ## 2026-12-12 — 深度检查修复：BlockPlacementFix 内部包重入事件（B24.7）
 

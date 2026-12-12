@@ -19,6 +19,8 @@ import net.minecraft.client.network.NetworkPlayerInfo;
  */
 @ModuleInfo(aliases = {"WaterMark - Myau"}, description = "FPS/延迟水印（移植自 Myau）", category = Category.RENDER)
 public final class WaterMarkMyau extends Module {
+    private long nextTextRefresh;
+    private String cachedText = "Axtroxx [0 FPS] [0 ms]";
 
     private final NumberValue posX = new NumberValue("PosX", this, 2.0, 0.0, 100.0, 0.5);
     private final NumberValue posY = new NumberValue("PosY", this, 2.0, 0.0, 100.0, 0.5);
@@ -29,15 +31,21 @@ public final class WaterMarkMyau extends Module {
         if (aEg.gameSettings == null || aEg.gameSettings.hideGUI) {
             return;
         }
-        int fps = Minecraft.getDebugFPS();
-        int ping = 0;
-        if (aEg.thePlayer != null && aEg.theWorld != null && aEg.getNetHandler() != null) {
-            NetworkPlayerInfo info = aEg.getNetHandler().getPlayerInfo(aEg.thePlayer.getUniqueID());
-            if (info != null) {
-                ping = info.getResponseTime();
+        // 每帧拼接 + 查 tab 列表有成本；300ms 刷新一次缓存文本
+        long nowMs = System.currentTimeMillis();
+        if (nowMs >= this.nextTextRefresh) {
+            this.nextTextRefresh = nowMs + 300L;
+            int fps = Minecraft.getDebugFPS();
+            int ping = 0;
+            if (aEg.thePlayer != null && aEg.theWorld != null && aEg.getNetHandler() != null) {
+                NetworkPlayerInfo info = aEg.getNetHandler().getPlayerInfo(aEg.thePlayer.getUniqueID());
+                if (info != null) {
+                    ping = info.getResponseTime();
+                }
             }
+            this.cachedText = "Axtroxx [" + fps + " FPS] [" + ping + " ms]";
         }
-        String text = "Axtroxx [" + fps + " FPS] [" + ping + " ms]";
+        String text = this.cachedText;
         int width = event.getScaledResolution().getScaledWidth();
         int height = event.getScaledResolution().getScaledHeight();
         double x = (width - 140.0) * (this.posX.wo().doubleValue() / 100.0);
