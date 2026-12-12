@@ -418,24 +418,25 @@ public class ConfigFile extends File implements Bindable {
                 ((BoundsNumberValue) (value)).a(json.get("second").getAsDouble());
             }
         } else if (value instanceof ColorValue) {
+            // new Color(int...) 只取低 8 位，配置里手写成 999/-5 会静默变成别的颜色，先夹到 0..255
             if (json.has("red")) {
                 Color color = ((ColorValue) (value)).wo();
-                ((ColorValue) (value)).n(new Color(json.get("red").getAsInt(), color.getGreen(), color.getBlue(), color.getAlpha()));
+                ((ColorValue) (value)).n(new Color(sanitizeChannel(json.get("red").getAsInt()), color.getGreen(), color.getBlue(), color.getAlpha()));
             }
 
             if (json.has("green")) {
                 Color color1 = ((ColorValue) (value)).wo();
-                ((ColorValue) (value)).n(new Color(color1.getRed(), json.get("green").getAsInt(), color1.getBlue(), color1.getAlpha()));
+                ((ColorValue) (value)).n(new Color(color1.getRed(), sanitizeChannel(json.get("green").getAsInt()), color1.getBlue(), color1.getAlpha()));
             }
 
             if (json.has("blue")) {
                 Color color2 = ((ColorValue) (value)).wo();
-                ((ColorValue) (value)).n(new Color(color2.getRed(), color2.getGreen(), json.get("blue").getAsInt(), color2.getAlpha()));
+                ((ColorValue) (value)).n(new Color(color2.getRed(), color2.getGreen(), sanitizeChannel(json.get("blue").getAsInt()), color2.getAlpha()));
             }
 
             if (json.has("alpha")) {
                 Color color3 = ((ColorValue) (value)).wo();
-                ((ColorValue) (value)).n(new Color(color3.getRed(), color3.getGreen(), color3.getBlue(), json.get("alpha").getAsInt()));
+                ((ColorValue) (value)).n(new Color(color3.getRed(), color3.getGreen(), color3.getBlue(), sanitizeChannel(json.get("alpha").getAsInt())));
             }
         } else if (value instanceof DragValue) {
             // HUD 坐标来自配置文件：NaN/Infinity/超大值会让元素渲染到不可见处或让 GL 矩阵溢出
@@ -469,6 +470,11 @@ public class ConfigFile extends File implements Bindable {
                 }
             }
         }
+    }
+
+    /** 颜色通道夹到 0..255：Color(int,int,int,int) 对越界值按低 8 位截断。 */
+    private static int sanitizeChannel(int value) {
+        return value < 0 ? 0 : (value > 255 ? 255 : value);
     }
 
     // 非有限值或绝对值过大时回落到旧值，避免异常坐标污染渲染
