@@ -139,5 +139,14 @@ public class GrimServer19NoFall extends Mode<NoFall> {
         if (aEg.gameSettings != null && aEg.gameSettings.keyBindJump != null) {
             aEg.gameSettings.keyBindJump.setPressed(net.minecraft.client.settings.GameSettings.isKeyDown(aEg.gameSettings.keyBindJump));
         }
+        // holdingPackets 是静态持久标志：关闭/切模式时必须补发扣住的包并复位，
+        // 否则包会被永久扣住（直到落地），且静态标志会污染下一次启用
+        releasing = true;
+        holdingPackets = false;
+        this.heldPackets.forEach(PacketUtil::receive);
+        this.heldPackets.clear();
+        releasing = false;
+        this.shouldNoFall = false;
+        this.shouldJump = false;
     }
 }
