@@ -51,10 +51,22 @@ public final class AutoBlockFakeRavenB4 extends Module {
         }
         double rangeSq = this.range.wo().doubleValue() * this.range.wo().doubleValue();
         for (Entity entity : aEg.theWorld.loadedEntityList) {
-            if (entity instanceof EntityLivingBase && ((EntityLivingBase) (entity)) != aEg.thePlayer && !((EntityLivingBase) (entity)).isDead
-                    && ((EntityLivingBase) (entity)).getDistanceSqToEntity(aEg.thePlayer) <= rangeSq) {
-                return true;
+            if (!(entity instanceof EntityLivingBase) || entity == aEg.thePlayer
+                    || ((EntityLivingBase) (entity)).isDead
+                    || ((EntityLivingBase) (entity)).getDistanceSqToEntity(aEg.thePlayer) > rangeSq) {
+                continue;
             }
+            // 队友/好友/机器人不该触发假格挡
+            if (entity instanceof net.minecraft.entity.player.EntityPlayer
+                    && (com.alan.clients.util.social.FriendManager.isFriend(entity.getName())
+                        || com.alan.clients.util.player.PlayerUtil.sameTeam((EntityLivingBase) entity)
+                        || com.alan.clients.module.impl.combat.TeamsAugustus.isTeammate((EntityLivingBase) entity))) {
+                continue;
+            }
+            if (com.alan.clients.Client.a != null && com.alan.clients.Client.a.getBotManager().a(entity)) {
+                continue;
+            }
+            return true;
         }
         return false;
     }
