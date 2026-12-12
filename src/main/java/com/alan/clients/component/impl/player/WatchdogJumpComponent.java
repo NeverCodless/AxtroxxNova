@@ -17,9 +17,16 @@ import net.minecraft.potion.Potion;
 public class WatchdogJumpComponent extends Component {
     private boolean gC = false;
     private boolean gD = false;
+    /** 记录本组件是否把 crd 置真；只有自己写过才复位，避免覆盖其它模块的取值 */
+    private boolean appliedCrd;
     @EventLink
     public final Listener<PreMotionEvent> onPreMotion = var1 -> {
-        if (this.e(Scaffold.class).sprint.wo().getName().equals("Watchdog Jump") || this.e(Scaffold.class).sprint.wo().getName().equals("Watchdog Fast")) {
+        Scaffold scaffold = this.e(Scaffold.class);
+        if (scaffold == null || aEg.thePlayer == null) {
+            this.resetCrd();
+            return;
+        }
+        if (scaffold.sprint.wo().getName().equals("Watchdog Jump") || scaffold.sprint.wo().getName().equals("Watchdog Fast")) {
             if (this.gD
                 && !aEg.gameSettings.keyBindJump.isKeyDown()
                 && this.e(Scaffold.class).isEnabled()
@@ -32,6 +39,7 @@ public class WatchdogJumpComponent extends Component {
                 }
 
                 aEg.thePlayer.crd = true;
+                this.appliedCrd = true;
                 RotationComponent.d(false);
                 RotationComponent.setRotations(
                     new Vector2f((float)(aEg.thePlayer.pl - 99.99999999999999 + (Math.random() - 0.5) * 3.0), 86.0F), 10.0, MovementFix.OFF
@@ -53,6 +61,7 @@ public class WatchdogJumpComponent extends Component {
                 }
 
                 aEg.thePlayer.crd = true;
+                this.appliedCrd = true;
                 this.gC = false;
             }
 
@@ -60,11 +69,25 @@ public class WatchdogJumpComponent extends Component {
                 this.gD = false;
             }
 
-            if (aEg.gameSettings.keyBindJump.isKeyDown() && this.e(Scaffold.class).isEnabled()) {
+            if (aEg.gameSettings.keyBindJump.isKeyDown() && scaffold.isEnabled()) {
                 this.gD = true;
             }
+        } else {
+            // 疾跑模式被切走/Scaffold 关闭：复位本组件写过的 crd，否则会永久禁止自动下蹲/掉落
+            this.resetCrd();
         }
     };
+
+    private void resetCrd() {
+        this.gC = false;
+        this.gD = false;
+        if (this.appliedCrd) {
+            this.appliedCrd = false;
+            if (aEg.thePlayer != null) {
+                aEg.thePlayer.crd = false;
+            }
+        }
+    }
     @EventLink
     public final Listener<StrafeEvent> onStrafe = var1 -> {
         if (this.gD

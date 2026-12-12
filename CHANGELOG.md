@@ -4,13 +4,20 @@
 
 | 项 | 值 |
 |---|---|
-| 版本 | `AxtroxxNova-B28.0`（小版本 0~9，满 10 归 0 且大版本 +1） |
+| 版本 | `AxtroxxNova-B28.1`（小版本 0~9，满 10 归 0 且大版本 +1） |
 | 注册模块 | 641（Forge；Nova 已冻结在 633） |
 | Nova 构建 | `./gradlew compileJava`（JDK21 / Gradle 9.6）通过 |
 | Forge 构建 | `./gradlew bundleForgeJar`（JDK17 / Gradle 7.6.4）通过 |
 | 产物 | `build/libs/AxtroxxNova-B25.3.jar`（102,035,729 B，含最小运行期依赖） |
 | JVM 校验 | Java 8 隔离 classpath（仅 mod jar + MC/Forge 库）加载 ok=8243 / other=0；缺失 35 项全为外部平台 API（launchwrapper/FML/Bukkit/Bungee/Sponge/Velocity），无项目类缺失 |
 | 未验证 | 无图形环境，未跑真实 Forge 客户端 / Android(Pojav) / Windows / Linux |
+
+## 2026-12-13 — 修复：WatchdogJump 组件残留 crd（B28.1）
+
+- `WatchdogJumpComponent`（Scaffold 的 Watchdog Jump/Fast 疾跑辅助）在 PreMotion 里写 `thePlayer.crd = true`，但**没有任何复位路径**：把 Scaffold 的疾跑模式切走、或直接关掉 Scaffold 后，`crd` 会永久保持 true，导致自动下蹲/掉落被永久禁用。
+- 补 `appliedCrd` 标记与 `resetCrd()`：只有本组件确实写过才复位；Scaffold 为空、或疾跑模式不再是 Watchdog Jump/Fast 时立即复位。
+- 顺带核对了其它 `crd=true` 写入点（`WatchdogCriticals`/`WatchdogVelocity`/`WatchdogFlight`/`Timer`/`Fences`）：均有对应的 `onDisable` 复位。
+- Java 8 隔离 classpath：`ok=8243 / other=0`；`check_jar` 641/0，十道门禁全通过。
 
 ## 2026-12-13 — 汇总 B27.1–B27.9 + 渲染空判（B28.0，大版本）
 
