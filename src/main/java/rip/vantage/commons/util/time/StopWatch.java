@@ -1,7 +1,11 @@
 package rip.vantage.commons.util.time;
 
 public class StopWatch {
-    public long millis;
+    /**
+     * 跨线程使用很常见（Netty 线程 aX()、主线程 T() 判断），裸 long 在 32 位 JVM 上还可能撕裂；
+     * volatile 只加一次内存屏障，开销可忽略。
+     */
+    public volatile long millis;
 
     public StopWatch() {
         this.aX();

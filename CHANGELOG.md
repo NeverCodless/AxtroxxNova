@@ -4,13 +4,20 @@
 
 | 项 | 值 |
 |---|---|
-| 版本 | `AxtroxxNova-B30.1`（小版本 0~9，满 10 归 0 且大版本 +1） |
+| 版本 | `AxtroxxNova-B30.2`（小版本 0~9，满 10 归 0 且大版本 +1） |
 | 注册模块 | 641（Forge；Nova 已冻结在 633） |
 | Nova 构建 | `./gradlew compileJava`（JDK21 / Gradle 9.6）通过 |
 | Forge 构建 | `./gradlew bundleForgeJar`（JDK17 / Gradle 7.6.4）通过 |
 | 产物 | `build/libs/AxtroxxNova-B25.3.jar`（102,035,729 B，含最小运行期依赖） |
 | JVM 校验 | Java 8 隔离 classpath（仅 mod jar + MC/Forge 库）加载 ok=8243 / other=0；缺失 35 项全为外部平台 API（launchwrapper/FML/Bukkit/Bungee/Sponge/Velocity），无项目类缺失 |
 | 未验证 | 无图形环境，未跑真实 Forge 客户端 / Android(Pojav) / Windows / Linux |
+
+## 2026-12-13 — 修复：StopWatch 跨线程可见性（B30.2）
+
+- `StopWatch.millis` 是裸 `public long`。全项目 130+ 处使用，其中大量是"Netty 线程 `aX()` 重置、主线程 `T()` 判断超时"（卡包/延迟类模块），缺少内存屏障时主线程可能长时间读到旧值，表现为延迟包该放不放、该收不收；32 位 JVM 上 `long` 还有撕裂风险。
+- 改为 `volatile long`，写路径只多一次屏障，开销可忽略。
+- 顺带复扫了 PacketReceive 监听器里的 `capabilities`/`currentItem`/`setSprinting`/`setPosition` 写入与 C09 发包，全部已有 `MainThreadUtil` 回主线程或本身在主线程，无新问题。
+- Java 8 隔离 classpath：`ok=8243 / other=0`；`check_jar` 641/0，十二道门禁全通过。
 
 ## 2026-12-13 — 修复：ThrowableAura 静默切槽不发包（B30.1）
 
