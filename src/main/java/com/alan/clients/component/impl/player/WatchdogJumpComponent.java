@@ -26,7 +26,9 @@ public class WatchdogJumpComponent extends Component {
             this.resetCrd();
             return;
         }
-        if (scaffold.sprint.wo().getName().equals("Watchdog Jump") || scaffold.sprint.wo().getName().equals("Watchdog Fast")) {
+        // "Watchdog Fast" 不是任何已注册的疾跑模式名（Scaffold.sprint 只有 Watchdog Jump / Watchdog Prediction / Watchdog 等），
+        // 之前的死比较没有任何效果，删掉以免误导
+        if (scaffold.sprint.wo().getName().equals("Watchdog Jump")) {
             if (this.gD
                 && !aEg.gameSettings.keyBindJump.isKeyDown()
                 && this.e(Scaffold.class).isEnabled()
