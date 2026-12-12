@@ -37,8 +37,9 @@ public final class Glint extends Module {
             var1.l(true);
         }
 
-        var1.setCancelled();
+        // 只有确实要自绘时才取消原版光效；否则非武器物品的附魔光效会被一并抹掉
         if (var1.dt() && var1.du()) {
+            var1.setCancelled();
             this.renderEffect(var1.getModel());
         }
     };
@@ -73,18 +74,15 @@ public final class Glint extends Module {
                 aEg.getRenderItem()
                     .renderModel(
                         iBakedModel,
-                        new Color(
-                                Color.HSBtoRGB(
-                                    (
-                                            this.hue.wo().intValue()
-                                                + Math.abs(this.hue.wA().intValue() - this.hue.wo().intValue()) * (i / this.layers.wo().floatValue())
-                                        )
-                                        / 255.0F,
-                                    1.0F,
-                                    1.0F
+                        Color.HSBtoRGB(
+                            (
+                                    this.hue.wo().intValue()
+                                        + Math.abs(this.hue.wA().intValue() - this.hue.wo().intValue()) * (i / this.layers.wo().floatValue())
                                 )
-                            )
-                            .hashCode()
+                                / 360.0F,
+                            1.0F,
+                            1.0F
+                        )
                     );
             }
 
