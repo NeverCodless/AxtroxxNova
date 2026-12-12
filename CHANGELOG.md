@@ -4,13 +4,20 @@
 
 | 项 | 值 |
 |---|---|
-| 版本 | `AxtroxxNova-B30.8`（小版本 0~9，满 10 归 0 且大版本 +1） |
+| 版本 | `AxtroxxNova-B30.9`（小版本 0~9，满 10 归 0 且大版本 +1） |
 | 注册模块 | 641（Forge；Nova 已冻结在 633） |
 | Nova 构建 | `./gradlew compileJava`（JDK21 / Gradle 9.6）通过 |
 | Forge 构建 | `./gradlew bundleForgeJar`（JDK17 / Gradle 7.6.4）通过 |
 | 产物 | `build/libs/AxtroxxNova-B25.3.jar`（102,035,729 B，含最小运行期依赖） |
 | JVM 校验 | Java 8 隔离 classpath（仅 mod jar + MC/Forge 库）加载 ok=8243 / other=0；缺失 35 项全为外部平台 API（launchwrapper/FML/Bukkit/Bungee/Sponge/Velocity），无项目类缺失 |
 | 未验证 | 无图形环境，未跑真实 Forge 客户端 / Android(Pojav) / Windows / Linux |
+
+## 2026-12-13 — 修复：KillAura 选取距离可能归零（B30.9）
+
+- `KillAura` 的 `MouseOver` 钩子写 `setRange(dA() + range - 3.0)`：`range` 当前下限是 3，所以增量恰为 0；一旦把下限调小（或配置被手改成 3 以下），选取距离会变成 0/负数，KillAura 直接选不中任何目标，且现象很难归因。
+- 加 `Math.max(1.0, ...)` 下限保护。
+- 顺带核对了全部别名（542 个）无大小写冲突、ModeValue 内无重名子模式、`attackEntity` 前均有空判、`onEnable` 写全局状态均有 `onDisable` 还原。
+- Java 8 隔离 classpath：`ok=8243 / other=0`；`check_jar` 641/0，十四道门禁全通过。
 
 ## 2026-12-13 — 修复：两个 HitBoxes 模块别名撞车（B30.8）
 

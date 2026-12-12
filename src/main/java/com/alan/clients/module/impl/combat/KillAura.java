@@ -1305,7 +1305,9 @@ public class KillAura extends Module {
             }
          }
       };
-      this.onMouseOver = var1x -> var1x.setRange(var1x.dA() + this.range.wo().doubleValue() - 3.0);
+      // 原版选取距离约 3；这里按配置 range 放大。range 最小 3 时增量为 0，
+      // 但若以后把下限改小会得到 0/负距离导致完全选不中，这里兜一个下限。
+      this.onMouseOver = var1x -> var1x.setRange(Math.max(1.0, var1x.dA() + this.range.wo().doubleValue() - 3.0));
       this.onPostMotion = var1x -> {
          if (!this.rightClickHandled) {
             if (this.jE != null && this.eX()) {
