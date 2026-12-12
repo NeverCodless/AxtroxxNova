@@ -58,6 +58,8 @@ public abstract class TargetHUDBased extends Module {
     private final Font nameFont = FontManager.MAIN.a(18, FontWeight.BOLD);
     private final Font healthFont = FontManager.MAIN.a(14, FontWeight.REGULAR);
     private final Font smallFont = FontManager.MAIN.a(12, FontWeight.REGULAR);
+    private final Font nameFont16 = FontManager.MAIN.a(16, FontWeight.BOLD);
+    private final Font healthFont14 = FontManager.MAIN.a(14, FontWeight.REGULAR);
 
     // 渲染线程按“十分位”缓存血量和距离文本，避免每帧 String.format
     private int lastHealthKey = Integer.MIN_VALUE;
@@ -174,26 +176,26 @@ public abstract class TargetHUDBased extends Module {
             }
             case "Rounded": {
                 RenderUtil.roundedRectangle(x, y, 148.0, 48.0, 6.0, BG_ROUNDED);
-                FontManager.MAIN.a(18, FontWeight.BOLD).a(name, x + 8, y + 7, this.color.wo().getRGB());
-                FontManager.MAIN.a(14, FontWeight.REGULAR).a(healthText, x + 140 - FontManager.MAIN.a(14, FontWeight.REGULAR).getStringWidth(healthText), y + 9, -1);
+                this.nameFont.a(name, x + 8, y + 7, this.color.wo().getRGB());
+                this.healthFont14.a(healthText, x + 140 - this.healthFont14.getStringWidth(healthText), y + 9, -1);
                 RenderUtil.d(x + 8, y + 26, 132.0, 7.0, BG_BAR);
                 RenderUtil.d(x + 8, y + 26, 132.0 * fraction, 7.0, this.healthColor(fraction));
                 String extra = (this.showArmor.wo() ? "ARMOR " + target.getTotalArmorValue() : "")
                         + (this.showDistance.wo() ? "  " + this.distanceText : "");
-                FontManager.MAIN.a(12, FontWeight.REGULAR).a(extra, x + 8, y + 36, TEXT_EXTRA.getRGB());
+                this.smallFont.a(extra, x + 8, y + 36, TEXT_EXTRA.getRGB());
                 break;
             }
             case "Minimal": {
                 String text = name + "  " + healthText;
-                FontManager.MAIN.a(18, FontWeight.BOLD).a(text, x, y, this.color.wo().getRGB());
-                FontManager.MAIN.a(18, FontWeight.BOLD).a(text, x + 1, y + 1, SHADOW);
+                this.nameFont.a(text, x, y, this.color.wo().getRGB());
+                this.nameFont.a(text, x + 1, y + 1, SHADOW);
                 break;
             }
             default: {
                 RenderUtil.d(x, y, 132.0, 34.0, BG_MINIMAL);
                 RenderUtil.d(x + 2, y + 26, 128.0 * fraction, 6.0, this.healthColor(fraction));
-                FontManager.MAIN.a(16, FontWeight.BOLD).a(name, x + 5, y + 5, this.color.wo().getRGB());
-                FontManager.MAIN.a(12, FontWeight.REGULAR).a(healthText, x + 127 - FontManager.MAIN.a(12, FontWeight.REGULAR).getStringWidth(healthText), y + 8, -1);
+                this.nameFont16.a(name, x + 5, y + 5, this.color.wo().getRGB());
+                this.smallFont.a(healthText, x + 127 - this.smallFont.getStringWidth(healthText), y + 8, -1);
                 break;
             }
         }
