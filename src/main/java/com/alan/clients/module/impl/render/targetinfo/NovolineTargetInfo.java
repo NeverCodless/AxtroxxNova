@@ -22,6 +22,8 @@ import net.minecraft.entity.Entity;
 import net.minecraft.util.ResourceLocation;
 
 public final class NovolineTargetInfo extends Mode<TargetInfo> {
+    private int pctKey = Integer.MIN_VALUE;
+    private String pctText;
     private TargetInfo targetInfo;
     private final Animation healthBarAnimation = new Animation(Easing.EASE_OUT_SINE, 500L);
     private final Animation widthAnimation = new Animation(Easing.EASE_IN_OUT_SINE, 300L);
@@ -78,7 +80,13 @@ public final class NovolineTargetInfo extends Mode<TargetInfo> {
         RenderUtil.d(d0 + 44.0, d1 + 22.0, d12, 11.0, ColorUtil.brighter(this.rz().rB(), 0.5F));
         double d13 = d11;
         RenderUtil.d(d0 + 44.0, d1 + 22.0, d13, 11.0, this.rz().rA());
-        String s2 = String.format("%.1f%%", d4);
+        // 每帧格式化百分比有 Formatter 开销；按十分位缓存
+        int pctKey = (int)Math.round(d4 * 10.0);
+        if (pctKey != this.pctKey || this.pctText == null) {
+            this.pctKey = pctKey;
+            this.pctText = (pctKey / 10) + "." + Math.abs(pctKey % 10) + "%";
+        }
+        String s2 = this.pctText;
         double d14 = aEg.fontRendererObj.getStringWidth(s2);
         aEg.fontRendererObj.b(s2, d0 + 44.0 + d10 / 2.0 - d14 / 2.0, d1 + 24.5, Color.WHITE.getRGB());
         if (this.isBloomEnabled()) {

@@ -4,13 +4,20 @@
 
 | 项 | 值 |
 |---|---|
-| 版本 | `AxtroxxNova-B24.5`（小版本 0~9，满 10 归 0 且大版本 +1） |
+| 版本 | `AxtroxxNova-B24.6`（小版本 0~9，满 10 归 0 且大版本 +1） |
 | 注册模块 | 641（Forge；Nova 已冻结在 633） |
 | Nova 构建 | `./gradlew compileJava`（JDK21 / Gradle 9.6）通过 |
 | Forge 构建 | `./gradlew bundleForgeJar`（JDK17 / Gradle 7.6.4）通过 |
-| 产物 | `build/libs/AxtroxxNova-B24.5.jar`（102,034,948 B，含最小运行期依赖） |
+| 产物 | `build/libs/AxtroxxNova-B24.6.jar`（102,035,224 B，含最小运行期依赖） |
 | JVM 校验 | Java 8 隔离 classpath（仅 mod jar + MC/Forge 库）加载 ok=8243 / other=0；缺失 35 项全为外部平台 API（launchwrapper/FML/Bukkit/Bungee/Sponge/Velocity），无项目类缺失 |
 | 未验证 | 无图形环境，未跑真实 Forge 客户端 / Android(Pojav) / Windows / Linux |
+
+## 2026-12-12 — 性能：最后两处每帧 String.format（B24.6）
+
+- `WatchdogTPAura` 的 `String.format("Target: %s [%d%%]", name, pct)` → 按 (name.hashCode, pct) 缓存字符串。
+- `NovolineTargetInfo` 的 `String.format("%.1f%%", d)` → 按十分位缓存。
+- 至此 HUD/目标信息类模块的每帧 `String.format` 已全部改为按值缓存（此前已修 6 处）。
+- Java 8 隔离 classpath：`ok=8243 / other=0`；`check_jar` 641/0，七道门禁全通过。
 
 ## 2026-12-12 — 深度检查修复：WatchdogSprint 按键未释放 + timer 空判（B24.5）
 

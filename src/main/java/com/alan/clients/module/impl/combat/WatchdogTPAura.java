@@ -36,6 +36,8 @@ import rip.vantage.commons.util.time.StopWatch;
 @ModuleInfo(aliases={"Watchdog TP Aura", "WatchdogTPAura"}, description="Teleport-based aura for Hypixel Watchdog", category=Category.COMBAT)
 public final class WatchdogTPAura
 extends Module {
+    private int hudTextKey = Integer.MIN_VALUE;
+    private String hudText;
     private final NumberValue range = new NumberValue("Range", this, (Number)20, (Number)6, (Number)20, (Number)1);
     private final BooleanValue players = new BooleanValue("Players", (Module)this, (Boolean)true);
     private final BooleanValue hostile = new BooleanValue("Hostile", (Module)this, (Boolean)false);
@@ -123,7 +125,13 @@ extends Module {
             float f2 = this.target.getHealth();
             float f3 = this.target.getMaxHealth();
             int n2 = (int)(f2 / f3 * 100.0f);
-            String string2 = String.format("Target: %s [%d%%]", string, n2);
+            // 每帧 String.format 有 Formatter 开销；目标名+百分比不变时复用
+            int key = string.hashCode() * 31 + n2;
+            if (key != this.hudTextKey || this.hudText == null) {
+                this.hudTextKey = key;
+                this.hudText = "Target: " + string + " [" + n2 + "%]";
+            }
+            String string2 = this.hudText;
             int n3 = WatchdogTPAura.aEg.fontRendererObj.getStringWidth(string2);
             WatchdogTPAura.aEg.fontRendererObj.b(string2, (float)scaledResolution.getScaledWidth() / 2.0f - (float)n3 / 2.0f, (float)scaledResolution.getScaledHeight() / 2.0f + 20.0f, -1);
         }
