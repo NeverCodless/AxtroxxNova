@@ -85,7 +85,7 @@ boolean held = axtroxx$switch0;
         }
         ScaledResolution resolution = new ScaledResolution(aEg);
         int mouseX = Mouse.getX() * resolution.getScaledWidth() / aEg.displayWidth;
-        int mouseY = resolution.getScaledHeight() - Mouse.getY() * resolution.getScaledHeight() / aEg.displayHeight - 1;
+        int mouseY = resolution.getScaledHeight() - Mouse.getY() * resolution.getScaledHeight() / Math.max(1, aEg.displayHeight) - 1;
         int x = mouseX - guiLeft;
         int y = mouseY - guiTop;
         for (Slot slot : screen.inventorySlots.inventorySlots) {

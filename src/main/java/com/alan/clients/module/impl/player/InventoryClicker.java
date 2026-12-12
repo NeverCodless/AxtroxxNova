@@ -41,7 +41,7 @@ public final class InventoryClicker extends Module {
         // 必须用 Mouse.getX/getY（当前光标）；getEventX/getEventY 只在事件轮询时有效，
         // 每 tick 调用会拿到 0 或上一次事件的过期坐标，导致点错槽位。
         int mouseX = Mouse.getX() * ((GuiContainer) (aEg.currentScreen)).width / aEg.displayWidth;
-        int mouseY = ((GuiContainer) (aEg.currentScreen)).height - Mouse.getY() * ((GuiContainer) (aEg.currentScreen)).height / aEg.displayHeight - 1;
+        int mouseY = ((GuiContainer) (aEg.currentScreen)).height - Mouse.getY() * ((GuiContainer) (aEg.currentScreen)).height / Math.max(1, aEg.displayHeight) - 1;
         ((GuiContainer) (aEg.currentScreen)).mouseClicked(mouseX, mouseY, 0);
     };
 

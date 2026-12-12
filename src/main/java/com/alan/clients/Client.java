@@ -45,7 +45,7 @@ public enum Client
      * 小版本递增到 9 后进位大版本（B5.9 -> B6.0）；
      * 大更新跨整数位，小更新/修 bug 只动小数位。
      */
-    public static final String VERSION = "B20.0";
+    public static final String VERSION = resolveVersion();
     public Gson K;
     public static boolean i;
     public static String e;
@@ -289,6 +289,29 @@ public enum Client
     @Generated
     public FileManager getFileManager() {
         return this.fileManager;
+    }
+
+    /** 版本号来自打包时 expand 的 version.json，避免和 gradle.properties 脱节。 */
+    private static String resolveVersion() {
+        try {
+            java.io.InputStream in = Client.class.getResourceAsStream("/version.json");
+            if (in != null) {
+                StringBuilder sb = new StringBuilder();
+                byte[] buf = new byte[512];
+                int n;
+                while ((n = in.read(buf)) != -1) {
+                    sb.append(new String(buf, 0, n, "UTF-8"));
+                }
+                in.close();
+                java.util.regex.Matcher m = java.util.regex.Pattern
+                        .compile("\"version\"\\s*:\\s*\"([^\"]+)\"").matcher(sb.toString());
+                if (m.find() && !m.group(1).contains("${")) {
+                    return m.group(1);
+                }
+            }
+        } catch (Throwable ignored) {
+        }
+        return "B22.1";
     }
 
     public void init() {

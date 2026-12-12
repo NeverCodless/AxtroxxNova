@@ -104,19 +104,19 @@ extends Menu {
                     this.rp();
                 }
 
-                String[] stringArray = Client.VERSION.split("\\.");
-                String[] stringArray2 = this.aCA.split("\\.");
-
-                // B2 这种非数字版本号就跳过在线版本比较，避免 parseFloat 抛异常
-                if (!stringArray[0].matches("\\d+")) {
-                    return;
-                }
-
-                for (int i = 0; i < 2; i++) {
-                    if (Float.parseFloat(stringArray[i]) < Float.parseFloat(stringArray2[i])) {
-                        System.out.println("A newer Axtroxx build is available");
-                        this.aX("A newer Axtroxx build is available");
-                        return;
+                // 版本格式 AxtroxxNova-B<大>.<小>：去掉前缀后按整数逐段比较，任何非数字都安全跳过
+                int[] local = parseVersion(Client.VERSION);
+                int[] remote = parseVersion(this.aCA);
+                if (local != null && remote != null) {
+                    for (int i = 0; i < Math.min(local.length, remote.length); i++) {
+                        if (local[i] < remote[i]) {
+                            System.out.println("A newer Axtroxx build is available");
+                            this.aX("A newer Axtroxx build is available");
+                            return;
+                        }
+                        if (local[i] > remote[i]) {
+                            break;
+                        }
                     }
                 }
             } catch (Exception exception) {
@@ -239,5 +239,31 @@ extends Menu {
             this.fadeAnimation.Q(0.0);
             RenderUtil.d(0.0, 0.0, LoginMenu.aEg.displayWidth, LoginMenu.aEg.displayHeight, new Color(0, 0, 0, (int)this.fadeAnimation.getValue()));
         });
+    }
+
+    /** 解析 "AxtroxxNova-B22.1" / "B22.1" / "22.1" 为 [22,1]；非法返回 null。 */
+    private static int[] parseVersion(String raw) {
+        if (raw == null) {
+            return null;
+        }
+        try {
+            String v = raw.trim();
+            int b = v.lastIndexOf('B');
+            if (b >= 0) {
+                v = v.substring(b + 1);
+            }
+            String[] parts = v.split("\\.");
+            int[] out = new int[Math.max(1, parts.length)];
+            for (int i = 0; i < parts.length; i++) {
+                String d = parts[i].replaceAll("[^0-9].*$", "");
+                if (d.isEmpty()) {
+                    return null;
+                }
+                out[i] = Integer.parseInt(d);
+            }
+            return out;
+        } catch (Throwable throwable) {
+            return null;
+        }
     }
 }

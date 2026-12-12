@@ -4,13 +4,21 @@
 
 | 项 | 值 |
 |---|---|
-| 版本 | `AxtroxxNova-B22.0`（小版本 0~9，满 10 归 0 且大版本 +1） |
+| 版本 | `AxtroxxNova-B22.1`（小版本 0~9，满 10 归 0 且大版本 +1） |
 | 注册模块 | 641（Forge；Nova 已冻结在 633） |
 | Nova 构建 | `./gradlew compileJava`（JDK21 / Gradle 9.6）通过 |
 | Forge 构建 | `./gradlew bundleForgeJar`（JDK17 / Gradle 7.6.4）通过 |
-| 产物 | `build/libs/AxtroxxNova-B22.0.jar`（102,017,585 B，含最小运行期依赖） |
+| 产物 | `build/libs/AxtroxxNova-B22.1.jar`（102,018,977 B，含最小运行期依赖） |
 | JVM 校验 | Java 8 隔离 classpath（仅 mod jar + MC/Forge 库）加载 ok=8243 / other=0；缺失 35 项全为外部平台 API（launchwrapper/FML/Bukkit/Bungee/Sponge/Velocity），无项目类缺失 |
 | 未验证 | 无图形环境，未跑真实 Forge 客户端 / Android(Pojav) / Windows / Linux |
+
+## 2026-12-12 — 版本号自动同步 + 小屏/后台除零保护（B22.1）
+
+- `Client.VERSION` 此前硬编码 `B20.0`，与 gradle 版本严重脱节；改为读取打包时 expand 的 `version.json`（兜底 `B22.1`），版本号此后自动跟随 `gradle.properties`。
+- `LoginMenu` 在线版本比较原用 `Float.parseFloat("B20")`（必抛异常走 catch），改为去前缀 + 整数逐段比较，非法格式安全跳过。
+- Android 切后台/窗口最小化时 `displayWidth/Height` 可能为 0，除零得 NaN/Infinity 会让点击坐标失效：
+  `MouseUtil`、`dragging/Mouse`、`GuiClicker`、`InventoryClicker`、`InventoryClickerRavenB4`、`ItemScrollerFDPClient` 共 6 处除零改为 `Math.max(1, ...)`。
+- Java 8 隔离 classpath 验证：`ok=8243 / other=0`，非平台类缺失 0；`check_jar` 641 注册 / 0 错误。
 
 ## 2026-12-12 — 修复：依赖打包收紧（避免遮蔽 MC 自带库）
 

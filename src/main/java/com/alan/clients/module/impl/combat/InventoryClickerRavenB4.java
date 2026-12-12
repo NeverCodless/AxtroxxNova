@@ -44,7 +44,7 @@ public final class InventoryClickerRavenB4 extends Module {
             return;
         }
         int x = Mouse.getX() * aEg.currentScreen.width / aEg.displayWidth;
-        int y = aEg.currentScreen.height - Mouse.getY() * aEg.currentScreen.height / aEg.displayHeight - 1;
+        int y = aEg.currentScreen.height - Mouse.getY() * aEg.currentScreen.height / Math.max(1, aEg.displayHeight) - 1;
         try {
             aEg.currentScreen.mouseClicked(x, y, 0);
         } catch (Exception ignored) {

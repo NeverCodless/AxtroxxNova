@@ -18,7 +18,7 @@ public class GuiClicker extends Module {
         if (aEg.currentScreen instanceof GuiContainer) {
             // getEventX/Y 只在鼠标事件轮询那一刻有效，这里每 tick 调用必须用当前光标坐标
             int i = Mouse.getX() * ((GuiContainer) (aEg.currentScreen)).width / aEg.displayWidth;
-            int j = ((GuiContainer) (aEg.currentScreen)).height - Mouse.getY() * ((GuiContainer) (aEg.currentScreen)).height / aEg.displayHeight - 1;
+            int j = ((GuiContainer) (aEg.currentScreen)).height - Mouse.getY() * ((GuiContainer) (aEg.currentScreen)).height / Math.max(1, aEg.displayHeight) - 1;
 
             try {
                 if (Mouse.isButtonDown(0)) {
