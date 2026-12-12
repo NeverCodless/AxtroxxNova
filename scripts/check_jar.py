@@ -92,6 +92,28 @@ def main() -> None:
         if len(files) > 1:
             dup_first.append(f"{a} -> {files}")
 
+    # description 引用 i18n 键时必须真实存在，否则 GUI 显示原始 key 或串成别的模块描述
+    LANG = os.path.join(ROOT, "src", "main", "resources", "assets", "minecraft",
+                        "axtroxx", "text", "en_US.properties")
+    lang_keys = set()
+    if os.path.isfile(LANG):
+        with open(LANG, encoding="utf-8", errors="ignore") as lf:
+            for line in lf:
+                line = line.strip()
+                if line and not line.startswith("#") and "=" in line:
+                    lang_keys.add(line.split("=", 1)[0].strip())
+    missing_desc = []
+    desc_pat = re.compile(r'description\s*=\s*"([^"]+)"')
+    for dirpath, _, filenames in os.walk(IMPL):
+        for f in filenames:
+            if not f.endswith(".java"):
+                continue
+            text = open(os.path.join(dirpath, f), encoding="utf-8", errors="ignore").read()
+            for m in desc_pat.finditer(text):
+                key = m.group(1)
+                if key.startswith("module.") and key not in lang_keys:
+                    missing_desc.append(f"{f}: {key}")
+
     # 注册类必须带 @ModuleInfo，否则 UI/序列化会出错
     missing_info = []
     for cls in registered:
@@ -183,7 +205,8 @@ def main() -> None:
     print(f"registered={len(registered)} missing_in_jar={len(missing)} impl_classes_in_jar={impl_count} "
           f"aliases={len(aliases)} duplicate_aliases={len(dup)} bad_bounds={len(num_bad)} bad_mode_default={len(mode_bad)} "
           f"missing_module_info={len(missing_info)} netty_player_writes={len(netty_writes)} "
-          f"dup_setting={len(dup_setting)} bad_step={len(bad_step)} dup_first_alias={len(dup_first)}")
+          f"dup_setting={len(dup_setting)} bad_step={len(bad_step)} dup_first_alias={len(dup_first)} "
+          f"missing_desc_key={len(missing_desc)}")
     if missing:
         print("MISSING: " + ", ".join(missing[:30]))
     for d in dup[:10]:
@@ -202,7 +225,9 @@ def main() -> None:
         print("BAD_STEP: " + b)
     for d in dup_first[:10]:
         print("DUP_FIRST_ALIAS: " + d)
-    if missing or dup or num_bad or mode_bad or missing_info or netty_writes or dup_setting or bad_step or dup_first:
+    for d in missing_desc[:10]:
+        print("MISSING_DESC_KEY: " + d)
+    if missing or dup or num_bad or mode_bad or missing_info or netty_writes or dup_setting or bad_step or dup_first or missing_desc:
         raise SystemExit(1)
 
 

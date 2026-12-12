@@ -15,7 +15,7 @@ import java.util.HashMap;
 import net.minecraft.client.entity.EntityPlayerSP;
 import net.minecraft.entity.EntityLivingBase;
 
-@ModuleInfo(aliases = "Sampler (Dev)", description = "module.other.antiafk.description", category = Category.PLAYER)
+@ModuleInfo(aliases = "Sampler (Dev)", description = "采样器（开发用）：记录本地移动/旋转样本便于调试", category = Category.PLAYER)
 public final class SamplerDev extends Module {
     private final HashMap<String, Vector2f> samples = new HashMap<>();
     private Vector2f lastRotation;
