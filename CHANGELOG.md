@@ -4,13 +4,19 @@
 
 | 项 | 值 |
 |---|---|
-| 版本 | `AxtroxxNova-B25.1`（小版本 0~9，满 10 归 0 且大版本 +1） |
+| 版本 | `AxtroxxNova-B25.2`（小版本 0~9，满 10 归 0 且大版本 +1） |
 | 注册模块 | 641（Forge；Nova 已冻结在 633） |
 | Nova 构建 | `./gradlew compileJava`（JDK21 / Gradle 9.6）通过 |
 | Forge 构建 | `./gradlew bundleForgeJar`（JDK17 / Gradle 7.6.4）通过 |
-| 产物 | `build/libs/AxtroxxNova-B25.1.jar`（102,035,673 B，含最小运行期依赖） |
+| 产物 | `build/libs/AxtroxxNova-B25.2.jar`（102,035,700 B，含最小运行期依赖） |
 | JVM 校验 | Java 8 隔离 classpath（仅 mod jar + MC/Forge 库）加载 ok=8243 / other=0；缺失 35 项全为外部平台 API（launchwrapper/FML/Bukkit/Bungee/Sponge/Velocity），无项目类缺失 |
 | 未验证 | 无图形环境，未跑真实 Forge 客户端 / Android(Pojav) / Windows / Linux |
+
+## 2026-12-12 — 修复：Disabler 变体描述不完整（B25.2）
+
+- `Disabler - Expo` / `Disabler - Raven` 的描述未标注默认模式（两者与 Zen 同为 `Grim BadPackets`），用户无法分辨；补全为「Expo/Raven 风格 Disabler（Grim BadPackets）」。
+- 核查 92 个继承 Base 的变体模块：均有不同默认值或风格标注，非空壳复制。
+- Java 8 隔离 classpath：`ok=8243 / other=0`；`check_jar` 641/0，八道门禁全通过。
 
 ## 2026-12-12 — 健壮性：ModeValue.update 空判（B25.1）
 
