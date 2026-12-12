@@ -57,6 +57,7 @@ public abstract class ChestAuraBase extends Module {
     private static final long RETRY_TIMEOUT = 2000L;
 
     private final Set<Long> opened = ConcurrentHashMap.newKeySet();
+    private final List<BlockPos> candidates = new ArrayList<>();
     /** 已发交互但还没被服务端确认的坐标 → 发出时间，超时后放开重试 */
     private final Map<Long, Long> pending = new ConcurrentHashMap<>();
     private volatile boolean containerOpened;
@@ -124,7 +125,9 @@ public abstract class ChestAuraBase extends Module {
         this.markChestsInUse();
         this.expandOpenedChests();
 
-        List<BlockPos> candidates = new ArrayList<>();
+        // 复用同一个列表，避免每 tick 分配（每 20 tick 才真正走一次）
+        this.candidates.clear();
+        List<BlockPos> candidates = this.candidates;
         for (TileEntity tile : aEg.theWorld.loadedTileEntityList) {
             if (!(tile instanceof TileEntityChest)
                     && !(this.openFurnace.wo() && (tile instanceof TileEntityFurnace
