@@ -4,13 +4,28 @@
 
 | 项 | 值 |
 |---|---|
-| 版本 | `AxtroxxNova-B24.9`（小版本 0~9，满 10 归 0 且大版本 +1） |
+| 版本 | `AxtroxxNova-B25.0`（小版本 0~9，满 10 归 0 且大版本 +1） |
 | 注册模块 | 641（Forge；Nova 已冻结在 633） |
 | Nova 构建 | `./gradlew compileJava`（JDK21 / Gradle 9.6）通过 |
 | Forge 构建 | `./gradlew bundleForgeJar`（JDK17 / Gradle 7.6.4）通过 |
-| 产物 | `build/libs/AxtroxxNova-B24.9.jar`（102,035,598 B，含最小运行期依赖） |
+| 产物 | `build/libs/AxtroxxNova-B25.0.jar`（102,035,598 B，含最小运行期依赖） |
 | JVM 校验 | Java 8 隔离 classpath（仅 mod jar + MC/Forge 库）加载 ok=8243 / other=0；缺失 35 项全为外部平台 API（launchwrapper/FML/Bukkit/Bungee/Sponge/Velocity），无项目类缺失 |
 | 未验证 | 无图形环境，未跑真实 Forge 客户端 / Android(Pojav) / Windows / Linux |
+
+## 2026-12-12 — B25.0 大版本轮（汇总 B24.1~B24.9）
+
+满 10 进位的大版本轮，汇总并推送自 B24.0 起全部改动：
+
+- **B24.1** `Animations`/`FlyingPacketFixComponent` 的 TerrainSpeed 查找未判空。
+- **B24.2** `InstanceAccess.e()` 统一兜底（覆盖 277 处链式模块查找）。
+- **B24.3** `InstanceAccess.d()` 组件查找兜底。
+- **B24.4** `AntiAFK` 模拟按键未释放。
+- **B24.5** `WatchdogSprint` 疾跑键未释放 + timer 空判。
+- **B24.6** HUD 最后两处每帧 `String.format` 改缓存。
+- **B24.7** `BlockPlacementFixComponent` 内部包改 `sendNoEvent`（避免事件重入）。
+- **B24.8** `PingRaven`/`WaterMarkMyau` 每帧 ping 查询改定时刷新。
+- **B24.9** `check_jar` 新增 `dead_settings` 门禁（已排除 42 条容器型误报）。
+- 构建通过，产物 `AxtroxxNova-B25.0.jar`（102,035,598 B）；Java 8 隔离 classpath `ok=8243 / other=0`；`check_jar` 641/0，八道门禁全通过。
 
 ## 2026-12-12 — 工具：check_jar 增加死设置门禁（B24.9）
 
