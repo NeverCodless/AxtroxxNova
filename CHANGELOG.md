@@ -4,13 +4,20 @@
 
 | 项 | 值 |
 |---|---|
-| 版本 | `AxtroxxNova-B23.2`（小版本 0~9，满 10 归 0 且大版本 +1） |
+| 版本 | `AxtroxxNova-B23.3`（小版本 0~9，满 10 归 0 且大版本 +1） |
 | 注册模块 | 641（Forge；Nova 已冻结在 633） |
 | Nova 构建 | `./gradlew compileJava`（JDK21 / Gradle 9.6）通过 |
 | Forge 构建 | `./gradlew bundleForgeJar`（JDK17 / Gradle 7.6.4）通过 |
-| 产物 | `build/libs/AxtroxxNova-B23.2.jar`（102,020,215 B，含最小运行期依赖） |
+| 产物 | `build/libs/AxtroxxNova-B23.3.jar`（102,020,559 B，含最小运行期依赖） |
 | JVM 校验 | Java 8 隔离 classpath（仅 mod jar + MC/Forge 库）加载 ok=8243 / other=0；缺失 35 项全为外部平台 API（launchwrapper/FML/Bukkit/Bungee/Sponge/Velocity），无项目类缺失 |
 | 未验证 | 无图形环境，未跑真实 Forge 客户端 / Android(Pojav) / Windows / Linux |
+
+## 2026-12-12 — 修复：中文语言包缺键 + locale 门禁（B23.3）
+
+- `zh_ZH.properties` 比 `en_US` 缺 15 个键（ThrowableAura / AutoStuck / AutoMLG / HealthBypass / BlackHoleOrbit / BlockTracker / GhostHand 的名称与描述），中文界面会直接显示原始 i18n key；已全部补齐（0 缺失）。
+- `scripts/check_jar.py` 新增 `locale_gaps` 门禁：中文包缺 `en_US` 的键即失败；其它语言允许渐进补齐。
+- 顺带核查：所有别名/子模式引用的 i18n 键均存在。
+- Java 8 隔离 classpath：`ok=8243 / other=0`；`check_jar` 641/0，六道门禁全通过。
 
 ## 2026-12-12 — 深度检查修复：SamplerDev 描述串用 + 新增描述键门禁（B23.2）
 

@@ -114,6 +114,30 @@ def main() -> None:
                 if key.startswith("module.") and key not in lang_keys:
                     missing_desc.append(f"{f}: {key}")
 
+    # 其它语言包缺 en_US 的键时，玩家会看到原始 i18n key；zh_ZH 为中文默认，必须齐全
+    missing_locale = []
+    text_dir = os.path.join(ROOT, "src", "main", "resources", "assets", "minecraft", "axtroxx", "text")
+    if os.path.isdir(text_dir):
+        def _load_keys(path):
+            keys = {}
+            with open(path, encoding="utf-8", errors="ignore") as lf:
+                for line in lf:
+                    line = line.strip()
+                    if line and not line.startswith("#") and "=" in line:
+                        keys[line.split("=", 1)[0].strip()] = True
+            return keys
+        en_path = os.path.join(text_dir, "en_US.properties")
+        if os.path.isfile(en_path):
+            en_keys = _load_keys(en_path)
+            for f in os.listdir(text_dir):
+                if not f.endswith(".properties") or f == "en_US.properties":
+                    continue
+                loc_keys = _load_keys(os.path.join(text_dir, f))
+                miss = [k for k in en_keys if k not in loc_keys]
+                # 只把中文当硬性要求；其它语言允许渐进补齐
+                if f.startswith("zh") and miss:
+                    missing_locale.append(f"{f}: {len(miss)} keys, e.g. {miss[:3]}")
+
     # 注册类必须带 @ModuleInfo，否则 UI/序列化会出错
     missing_info = []
     for cls in registered:
@@ -206,7 +230,7 @@ def main() -> None:
           f"aliases={len(aliases)} duplicate_aliases={len(dup)} bad_bounds={len(num_bad)} bad_mode_default={len(mode_bad)} "
           f"missing_module_info={len(missing_info)} netty_player_writes={len(netty_writes)} "
           f"dup_setting={len(dup_setting)} bad_step={len(bad_step)} dup_first_alias={len(dup_first)} "
-          f"missing_desc_key={len(missing_desc)}")
+          f"missing_desc_key={len(missing_desc)} locale_gaps={len(missing_locale)}")
     if missing:
         print("MISSING: " + ", ".join(missing[:30]))
     for d in dup[:10]:
@@ -227,7 +251,9 @@ def main() -> None:
         print("DUP_FIRST_ALIAS: " + d)
     for d in missing_desc[:10]:
         print("MISSING_DESC_KEY: " + d)
-    if missing or dup or num_bad or mode_bad or missing_info or netty_writes or dup_setting or bad_step or dup_first or missing_desc:
+    for d in missing_locale[:10]:
+        print("LOCALE_GAP: " + d)
+    if missing or dup or num_bad or mode_bad or missing_info or netty_writes or dup_setting or bad_step or dup_first or missing_desc or missing_locale:
         raise SystemExit(1)
 
 
