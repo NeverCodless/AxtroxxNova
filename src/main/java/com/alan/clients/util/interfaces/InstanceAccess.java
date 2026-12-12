@@ -35,7 +35,12 @@ public interface InstanceAccess {
     }
 
     default <T extends Component> T d(Class<T> type) {
-        return this.rN().h().b(type);
+        // 与 e() 同理：启动早期 ComponentManager 可能尚未就绪
+        Client client = this.rN();
+        if (client == null || client.h() == null) {
+            return null;
+        }
+        return client.h().b(type);
     }
 
     default Themes rz() {

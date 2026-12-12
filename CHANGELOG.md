@@ -4,13 +4,19 @@
 
 | 项 | 值 |
 |---|---|
-| 版本 | `AxtroxxNova-B24.2`（小版本 0~9，满 10 归 0 且大版本 +1） |
+| 版本 | `AxtroxxNova-B24.3`（小版本 0~9，满 10 归 0 且大版本 +1） |
 | 注册模块 | 641（Forge；Nova 已冻结在 633） |
 | Nova 构建 | `./gradlew compileJava`（JDK21 / Gradle 9.6）通过 |
 | Forge 构建 | `./gradlew bundleForgeJar`（JDK17 / Gradle 7.6.4）通过 |
-| 产物 | `build/libs/AxtroxxNova-B24.2.jar`（102,034,684 B，含最小运行期依赖） |
+| 产物 | `build/libs/AxtroxxNova-B24.3.jar`（102,034,678 B，含最小运行期依赖） |
 | JVM 校验 | Java 8 隔离 classpath（仅 mod jar + MC/Forge 库）加载 ok=8243 / other=0；缺失 35 项全为外部平台 API（launchwrapper/FML/Bukkit/Bungee/Sponge/Velocity），无项目类缺失 |
 | 未验证 | 无图形环境，未跑真实 Forge 客户端 / Android(Pojav) / Windows / Linux |
+
+## 2026-12-12 — 健壮性：d() 组件查找统一兜底（B24.3）
+
+- `InstanceAccess.d(Class)` 原直接 `Client.a.h().b(type)`；与 `e()` 同理，启动早期 `ComponentManager` 可能为 null。
+- 先判空再查，返回 null 由调用方处理。
+- Java 8 隔离 classpath：`ok=8243 / other=0`；`check_jar` 641/0，七道门禁全通过。
 
 ## 2026-12-12 — 健壮性：e() 模块查找统一兜底（B24.2）
 
