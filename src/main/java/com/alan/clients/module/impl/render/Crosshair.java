@@ -30,6 +30,7 @@ public final class Crosshair extends Module {
     private final ColorValue color = new ColorValue("Color", this, Color.WHITE);
     private final BooleanValue shadow = new BooleanValue("Shadow", this, true);
     private final BooleanValue hitFeedback = new BooleanValue("Hit Feedback", this, true);
+    private final BooleanValue rainbow = new BooleanValue("Rainbow", this, false);
     private final BooleanValue thirdPerson = new BooleanValue("Third Person", this, false);
     private long hitUntil;
 
@@ -58,7 +59,14 @@ public final class Crosshair extends Module {
         float hit = this.hitFeedback.wo() ? Math.max(0.0F, Math.min(1.0F,
                 (this.hitUntil - System.currentTimeMillis()) / 180.0F)) : 0.0F;
         float centerGap = (this.gap.wo().floatValue() + hit * 3.0F) * unit;
-        int base = this.color.wo().getRGB();
+        int base;
+        if (this.rainbow.wo()) {
+            // 色相随时间循环（参考 Augustus CrossHair Rainbow）
+            float hue = (System.currentTimeMillis() % 3000L) / 3000.0F;
+            base = 0xFF000000 | java.awt.Color.HSBtoRGB(hue, 1.0F, 1.0F);
+        } else {
+            base = this.color.wo().getRGB();
+        }
         int red = (int)(((base >> 16) & 0xFF) * (1.0F - hit) + 255.0F * hit);
         int green = (int)(((base >> 8) & 0xFF) * (1.0F - hit) + 255.0F * hit);
         int blue = (int)((base & 0xFF) * (1.0F - hit) + 255.0F * hit);
