@@ -67,13 +67,13 @@ public class BMSTargetInfo extends Mode<TargetInfo> {
                 float f = healthbypass != null && healthbypass.isEnabled() ? HealthBypass.getScoreboardHealth(abstractclientplayer) : abstractclientplayer.getHealth();
                 double d2 = Math.min(!this.targetInfo.inWorld ? 0.0 : MathUtil.round(f, 1), abstractclientplayer.getMaxHealth());
                 double d3 = Math.max(0, 100);
-                this.healthAnimation.Q(d2 / abstractclientplayer.getMaxHealth() * d3);
+                this.healthAnimation.Q(d2 / Math.max(0.1F, abstractclientplayer.getMaxHealth()) * d3);
                 this.healthAnimation.setEasing(Easing.EASE_OUT_QUINT);
                 this.healthAnimation.setDuration(250L);
                 double d4 = this.healthAnimation.getValue();
                 double d5 = (abstractclientplayer.hurtTime == 0 ? 0.0F : abstractclientplayer.hurtTime - aEg.timer.bWm) * 0.0F;
                 byte b0 = 32;
-                double d6 = Math.round(d2 / abstractclientplayer.getMaxHealth() * 100.0);
+                double d6 = Math.round(d2 / Math.max(0.1F, abstractclientplayer.getMaxHealth()) * 100.0);
                 double d7 = d5 / 2.0;
                 double d8 = this.padding + b0 + this.padding + d3 + this.barOffsetY + this.padding;
                 double d9 = b0 + this.padding * 2;

@@ -77,7 +77,7 @@ public class CreidaModernTargetInfo extends Mode<TargetInfo> {
                 double d3 = Math.min(!this.targetInfo.inWorld ? 0.0 : MathUtil.round(f, 1), abstractclientplayer.getMaxHealth());
                 double d4 = this.mediumFont.getStringWidth(String.valueOf(d3));
                 double d5 = Math.max(d2 + 35.0 - d4, 75.0);
-                this.healthAnimation.Q(d3 / abstractclientplayer.getMaxHealth() * d5);
+                this.healthAnimation.Q(d3 / Math.max(0.1F, abstractclientplayer.getMaxHealth()) * d5);
                 this.healthAnimation.setEasing(Easing.EASE_OUT_QUINT);
                 this.healthAnimation.setDuration(250L);
                 double d6 = this.healthAnimation.getValue();

@@ -66,7 +66,7 @@ public class CompactTargetInfo extends Mode<TargetInfo> {
                 double d2 = this.font.getStringWidth(s1);
                 double d3 = Math.min(!this.targetInfo.inWorld ? 0.0 : MathUtil.round(f, 1), abstractclientplayer.getMaxHealth());
                 double d4 = Math.max(d2 + 15.0, 70.0);
-                this.healthAnimation.Q(d3 / abstractclientplayer.getMaxHealth() * d4);
+                this.healthAnimation.Q(d3 / Math.max(0.1F, abstractclientplayer.getMaxHealth()) * d4);
                 this.healthAnimation.setEasing(Easing.EASE_OUT_QUINT);
                 this.healthAnimation.setDuration(250L);
                 double d5 = this.healthAnimation.getValue();

@@ -46,7 +46,7 @@ public class WurstTargetInfo extends Mode<TargetInfo> {
             ? HealthBypass.getScoreboardHealth(abstractclientplayer)
             : abstractclientplayer.getHealth();
         double d2 = Math.min(!this.targetInfo.inWorld ? 0.0 : MathUtil.round(f, 1), abstractclientplayer.getMaxHealth());
-        RenderUtil.d(d0 + 4.0, d1 + 16.0, 177.0 * (d2 / abstractclientplayer.getMaxHealth()), 10.0, Color.ORANGE);
+        RenderUtil.d(d0 + 4.0, d1 + 16.0, 177.0 * (d2 / Math.max(0.1F, abstractclientplayer.getMaxHealth())), 10.0, Color.ORANGE);
     };
 
     public WurstTargetInfo(String var1, TargetInfo targetInfo) {
