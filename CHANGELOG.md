@@ -4,13 +4,29 @@
 
 | 项 | 值 |
 |---|---|
-| 版本 | `AxtroxxNova-B33.2`（小版本 0~9，满 10 归 0 且大版本 +1） |
+| 版本 | `AxtroxxNova-B33.3`（小版本 0~9，满 10 归 0 且大版本 +1） |
 | 注册模块 | 641（Forge；Nova 已冻结在 633） |
 | Nova 构建 | `./gradlew compileJava`（JDK21 / Gradle 9.6）通过 |
 | Forge 构建 | `./gradlew bundleForgeJar`（JDK17 / Gradle 7.6.4）通过 |
-| 产物 | `build/libs/AxtroxxNova-B33.2.jar`（102,045,057 B，含最小运行期依赖） |
+| 产物 | `build/libs/AxtroxxNova-B33.3.jar`（102,048,603 B，含最小运行期依赖） |
 | JVM 校验 | Java 8 隔离 classpath（仅 mod jar + MC/Forge 库）加载 ok=8243 / other=0；缺失 35 项全为外部平台 API（launchwrapper/FML/Bukkit/Bungee/Sponge/Velocity），无项目类缺失 |
 | 未验证 | 无图形环境，未跑真实 Forge 客户端 / Android(Pojav) / Windows / Linux |
+
+## 2026-12-13 — 移植：Local Lightning（RavenB4 Weather 的闪电部分）+ 模块数 643（B33.3）
+
+**新模块 `LocalLightningRavenB4`（RENDER）**
+
+在客户端本地世界里随机生成闪电特效（纯视觉，服务器与其他玩家看不到，也不产生伤害/点燃）。频率可调（Uncommon/Common/Frequent/Intense/Chaotic）。移植自 RavenB4 `WeatherModule` 的闪电部分——其时间与下雨功能本客户端 `Ambience` 已覆盖，故只补"本地打雷"这一独有功能，避免重复。
+
+**实现要点**
+
+- 反射读 `World` 的 SRG 字段（`field_72993_I`=activeChunkSet，`field_73005_l`=updateLCG）：运行时类被 merged-mc 替换成 SRG 名，MCP 名在混淆环境不存在。已确认两个字段名都存在于 `axtroxx/merged-mc/.../World.bin`。
+- 反射失败（不同版本映射）时只报一次并停止尝试，**不擅自关闭用户模块**（原 Raven 实现静默吞异常）。
+- 只在 `PreMotionEvent`（主线程）里写世界，不跨线程。
+
+**验证**
+
+- Java 8 隔离 classpath：`ok=8242 / other=0`；`check_jar` 643 注册 / 0 缺失，18 道门禁全 0。
 
 ## 2026-12-13 — 移植：Sumo Fences（RavenB4）+ 模块数 642（B33.2）
 
