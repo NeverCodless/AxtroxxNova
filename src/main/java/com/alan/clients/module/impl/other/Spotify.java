@@ -107,6 +107,9 @@ public class Spotify extends Module {
     public String artworkUrl;
     public String progress = "1:43";
     public String length = "2:56";
+    // 进度/总长显示只精确到秒；毫秒值每帧都变，按秒号缓存 String.format
+    private int lastProgressSec = -1;
+    private int lastLengthSec = -1;
     public String songAtEnable;
     private String trackId = "";
     public int durationMs = 1;
@@ -204,8 +207,16 @@ public class Spotify extends Module {
 
         int j = i + b0;
         this.updateCurrentLine(j);
-        this.progress = String.format("%d:%02d", i / 1000 / 60, i / 1000 % 60);
-        this.length = String.format("%d:%02d", this.durationMs / 1000 / 60, this.durationMs / 1000 % 60);
+        int progressSec = i / 1000;
+        if (progressSec != this.lastProgressSec) {
+            this.lastProgressSec = progressSec;
+            this.progress = String.format("%d:%02d", progressSec / 60, progressSec % 60);
+        }
+        int lengthSec = this.durationMs / 1000;
+        if (lengthSec != this.lastLengthSec) {
+            this.lastLengthSec = lengthSec;
+            this.length = String.format("%d:%02d", lengthSec / 60, lengthSec % 60);
+        }
         boolean flag = this.showLyricsSpotify.wo() && this.lyricsAvailable;
         boolean flag1 = flag && this.currentLineIndex < 0;
         float f = flag1 ? 18.0F : 18.0F;

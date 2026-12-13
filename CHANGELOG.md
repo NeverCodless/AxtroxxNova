@@ -4,13 +4,20 @@
 
 | 项 | 值 |
 |---|---|
-| 版本 | `AxtroxxNova-B32.0`（小版本 0~9，满 10 归 0 且大版本 +1） |
+| 版本 | `AxtroxxNova-B32.1`（小版本 0~9，满 10 归 0 且大版本 +1） |
 | 注册模块 | 641（Forge；Nova 已冻结在 633） |
 | Nova 构建 | `./gradlew compileJava`（JDK21 / Gradle 9.6）通过 |
 | Forge 构建 | `./gradlew bundleForgeJar`（JDK17 / Gradle 7.6.4）通过 |
 | 产物 | `build/libs/AxtroxxNova-B25.3.jar`（102,035,729 B，含最小运行期依赖） |
 | JVM 校验 | Java 8 隔离 classpath（仅 mod jar + MC/Forge 库）加载 ok=8243 / other=0；缺失 35 项全为外部平台 API（launchwrapper/FML/Bukkit/Bungee/Sponge/Velocity），无项目类缺失 |
 | 未验证 | 无图形环境，未跑真实 Forge 客户端 / Android(Pojav) / Windows / Linux |
+
+## 2026-12-13 — 优化：药水时间与 Spotify 进度每帧格式化（B32.1）
+
+- `PotionHUDBase` 每个生效药水的剩余时间原先每帧 `String.format`；duration 只在每 tick 变化，改为按 duration（tick）缓存格式化结果，切换世界时清空。
+- `Spotify` 的进度/总长显示只精确到秒，但每帧都对毫秒值 `String.format`；改为按"秒号"缓存，秒不变就复用。
+- 顺带复核了剩余 Render2D 的 `String.format`：`Clock`/`Memory`/`PlayTime` 已有时间缓存，`CompassHUD`/`BreakIndicator`/`Hunger`/`TargetHUD`/`BridgeInfo` 已有键缓存。
+- Java 8 隔离 classpath：`ok=8243 / other=0`；`check_jar` 641/0，十六道门禁全通过。
 
 ## 2026-12-13 — 汇总 B31.1–B31.9（B32.0，大版本）
 

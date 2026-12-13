@@ -39,6 +39,8 @@ public abstract class PotionHUDBase extends Module {
 
     /** I18n.format 有资源查找开销，按 potion|amplifier 缓存显示名，避免每帧重复本地化。 */
     private final java.util.Map<String, String> nameCache = new java.util.HashMap<>();
+    /** duration 只在每 tick 变化，按 tick 值缓存格式化结果，避免每帧重复走 Formatter。 */
+    private final java.util.Map<Integer, String> timeCache = new java.util.HashMap<>();
     private ModeValue style;
     private ColorValue color;
 
@@ -95,7 +97,21 @@ public abstract class PotionHUDBase extends Module {
                 this.nameCache.put(cacheKey, name);
             }
             boolean infinite = effect.getIsPotionDurationMax();
-            String time = infinite ? "∞" : String.format("%.1fs", effect.getDuration() / 20.0F);
+            String time;
+            if (infinite) {
+                time = "∞";
+            } else {
+                int durationTicks = effect.getDuration();
+                String cachedTime = this.timeCache.get(durationTicks);
+                if (cachedTime == null) {
+                    if (this.timeCache.size() > 256) {
+                        this.timeCache.clear();
+                    }
+                    cachedTime = String.format("%.1fs", durationTicks / 20.0F);
+                    this.timeCache.put(durationTicks, cachedTime);
+                }
+                time = cachedTime;
+            }
             if ("Timeline".equals(style)) {
                 int duration = effect.getDuration();
                 int maximum = this.maxDurations.getOrDefault(effect, duration);
@@ -139,6 +155,7 @@ public abstract class PotionHUDBase extends Module {
     public final Listener<WorldChangeEvent> onWorldChange = event -> {
         this.maxDurations.clear();
         this.activeEffects.clear();
+        this.timeCache.clear();
     };
 
     private String roman(int value) {
