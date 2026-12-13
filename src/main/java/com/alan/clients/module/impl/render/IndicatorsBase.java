@@ -63,7 +63,9 @@ public abstract class IndicatorsBase extends Module {
             float width = 40.0F;
             float x = (float) (rect.x + (rect.z - rect.x) / 2.0) - width / 2.0F;
             float y = (float) rect.y - 12.0F;
-            float health = Math.max(0.0F, Math.min(1.0F, entity.getHealth() / entity.getMaxHealth()));
+            // getMaxHealth() 对个别自定义实体可能为 0：除零会得到 NaN 宽度，整个血条画不出来
+            float maxHealth = entity.getMaxHealth();
+            float health = maxHealth <= 0.0F ? 0.0F : Math.max(0.0F, Math.min(1.0F, entity.getHealth() / maxHealth));
 
             RenderUtil.d(x - 1.0, y - 1.0, width + 2.0, 5.0, HEALTH_BG);
             RenderUtil.d(x, y,
