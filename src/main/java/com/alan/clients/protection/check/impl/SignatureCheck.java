@@ -11,6 +11,7 @@ import com.alan.clients.util.vector.Vector2f;
 import com.alan.clients.protection.check.ProtectionCheck;
 import com.alan.clients.protection.check.api.McqBFVadWB;
 import com.alan.clients.util.JarHashUtil;
+import com.alan.clients.util.ThreadUtil;
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -39,7 +40,8 @@ extends ProtectionCheck {
         if (OfflineMode.offline()) {
             return false;
         }
-        new Thread(() -> {
+        // 启动即发远程校验请求，必须守护线程：网络卡住时不能拖住 JVM 退出
+        ThreadUtil.daemonThread("Axtroxx-SignatureCheck", () -> {
             URL uRL;
             String string = "https://raw.githubusercontent.com/axtroxxllc/Signatures/main/list";
             String string2 = JarHashUtil.tZ();

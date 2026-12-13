@@ -4,6 +4,7 @@ import com.alan.clients.Client;
 import com.alan.clients.command.Command;
 import com.alan.clients.compat.NetworkToggles;
 import com.alan.clients.script.ScriptManager;
+import com.alan.clients.util.ThreadUtil;
 import com.alan.clients.util.file.FileType;
 import com.alan.clients.util.file.config.ConfigFile;
 import com.alan.clients.util.chat.ChatUtil;
@@ -121,7 +122,8 @@ public final class Script extends Command {
                             return;
                         }
 
-                        new Thread(
+                        // 远程下载放守护线程，避免 HTTP 卡住时 JVM 退不出去
+                        ThreadUtil.daemonThread("Axtroxx-ScriptDownload",
                                 () -> {
                                     try {
                                         HttpURLConnection httpurlconnection = (HttpURLConnection)new URL("http://165.22.2.247/getscript?id=" + var1[2])

@@ -13,6 +13,7 @@ import com.alan.clients.script.api.wrapper.impl.ScriptModule;
 import com.alan.clients.script.api.wrapper.impl.vector.ScriptVector2f;
 import com.alan.clients.script.api.wrapper.impl.vector.ScriptVector3d;
 import com.alan.clients.script.util.ScriptModuleInfo;
+import com.alan.clients.util.ThreadUtil;
 import com.alan.clients.util.vector.Vector2f;
 import com.alan.clients.util.chat.ChatUtil;
 import com.alan.clients.util.interfaces.ExecutorAccess;
@@ -197,7 +198,8 @@ public class AxtroxxAPI {
             throw new ScriptException("Not a function!");
         }
 
-        new Thread(() -> jsObject.call(null)).start();
+        // 脚本自建线程可能长跑，守护线程避免脚本卡死拖住退出
+        ThreadUtil.daemonThread("Axtroxx-ScriptThread", () -> jsObject.call(null)).start();
     }
 
     public String translate(String var1) {

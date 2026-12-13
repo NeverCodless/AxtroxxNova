@@ -4,13 +4,39 @@
 
 | 项 | 值 |
 |---|---|
-| 版本 | `AxtroxxNova-B32.8`（小版本 0~9，满 10 归 0 且大版本 +1） |
+| 版本 | `AxtroxxNova-B32.9`（小版本 0~9，满 10 归 0 且大版本 +1） |
 | 注册模块 | 641（Forge；Nova 已冻结在 633） |
 | Nova 构建 | `./gradlew compileJava`（JDK21 / Gradle 9.6）通过 |
 | Forge 构建 | `./gradlew bundleForgeJar`（JDK17 / Gradle 7.6.4）通过 |
-| 产物 | `build/libs/AxtroxxNova-B25.3.jar`（102,035,729 B，含最小运行期依赖） |
+| 产物 | `build/libs/AxtroxxNova-B32.9.jar`（102,045,923 B，含最小运行期依赖） |
 | JVM 校验 | Java 8 隔离 classpath（仅 mod jar + MC/Forge 库）加载 ok=8243 / other=0；缺失 35 项全为外部平台 API（launchwrapper/FML/Bukkit/Bungee/Sponge/Velocity），无项目类缺失 |
 | 未验证 | 无图形环境，未跑真实 Forge 客户端 / Android(Pojav) / Windows / Linux |
+
+## 2026-12-13 — 修复：4 处后台线程未设守护 + 门禁 11-16 不参与退出码（B32.9）
+
+**非守护线程（关游戏后 java 进程退不出去）**
+
+Minecraft 1.8.9 退出不走 `System.exit`，只要还有一个非守护线程活着，JVM 就挂在那里。以下 4 处在网络卡住时会一直阻塞：
+
+- `SignatureCheck`：客户端初始化时拉 GitHub 签名列表，`URL.openStream()` 无超时，非守护 → 关游戏进程不退。改 `ThreadUtil.daemonThread("Axtroxx-SignatureCheck", ...)`。
+- `Script` 命令的远程脚本下载（明文 HTTP 到裸 IP）：同样改守护线程 `Axtroxx-ScriptDownload`。
+- `AxtroxxAPI.thread()`：脚本通过 API 起的线程可能是死循环，非守护 → 退不出去。改守护 `Axtroxx-ScriptThread`。
+- `CapeComponent.loadTextures()`：每个披风 URL 一个下载线程，全部非守护。改守护 `Axtroxx-CapeDownload`。
+
+`ThreadUtil` 新增统一入口 `daemonThread(name, runnable)`，`daemon(name)` 的 ThreadFactory 复用它。
+
+**门禁修复（真实问题）**
+
+`check_jar.py` 的第 11-16 道门禁（`mode_no_tostring`/`enable_player_deref`/`static_visibility`/`desc_mismatch`/`gl_unbalanced`/`gl_state_leak`）此前**只打印、不参与退出码**，即使报错也返回 0，等于没设门禁。现在全部纳入失败判定。
+
+**新增门禁 17：`non_daemon_threads`**
+
+扫描 `src/main/java` 下所有 `new Thread(`，若其后 2000 字符窗口内既无 `setDaemon` 也无 `ThreadUtil.daemonThread` 则报错。负向测试：注入一个裸 `new Thread(...).start()` 能命中并 `exit=1`，移除后归零。
+
+**验证**
+
+- Java 8 隔离 classpath：`ok=8243 / other=0`（missing=35 全为外部平台 API）。
+- `check_jar`：641 注册 / 0 缺失，17 道门禁全 0。
 
 ## 2026-12-13 — 修复：Scaffold 准星判定空指针（B32.8）
 

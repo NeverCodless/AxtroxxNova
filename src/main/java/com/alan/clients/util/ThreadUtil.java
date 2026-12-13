@@ -16,10 +16,13 @@ public class ThreadUtil {
      * 只要有一个非守护池线程活着，关掉游戏后 java 进程就不会结束。
      */
     public static java.util.concurrent.ThreadFactory daemon(String name) {
-        return runnable -> {
-            Thread thread = new Thread(runnable, name);
-            thread.setDaemon(true);
-            return thread;
-        };
+        return runnable -> daemonThread(name, runnable);
+    }
+
+    /** 一次性后台任务统一入口：守护线程 + 可读线程名。 */
+    public static Thread daemonThread(String name, Runnable runnable) {
+        Thread thread = new Thread(runnable, name);
+        thread.setDaemon(true);
+        return thread;
     }
 }

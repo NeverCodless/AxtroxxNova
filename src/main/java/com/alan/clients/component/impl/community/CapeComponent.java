@@ -1,6 +1,7 @@
 package com.alan.clients.component.impl.community;
 
 import com.alan.clients.component.Component;
+import com.alan.clients.util.ThreadUtil;
 import java.util.HashMap;
 import java.util.Iterator;
 import java.util.Map.Entry;
@@ -44,7 +45,7 @@ public class CapeComponent extends Component {
                         String s1 = astring[i];
                         ResourceLocation resourcelocation = new ResourceLocation("capes/" + s + "/" + j);
                         TextureManager texturemanager = Minecraft.getMinecraft().getTextureManager();
-                        new Thread(() -> {
+                        ThreadUtil.daemonThread("Axtroxx-CapeDownload", () -> {
                             try {
                                 Thread.sleep(100L);
                                 ThreadDownloadImageData threaddownloadimagedata = new ThreadDownloadImageData(null, s1, null, null);

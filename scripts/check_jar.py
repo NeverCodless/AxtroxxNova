@@ -470,6 +470,27 @@ def main() -> None:
                 if missing:
                     gl_state_leak.append(f"{f}: {missing}")
 
+    # 门禁 17：任何 new Thread( 都必须设守护线程。MC 1.8.9 退出不走 System.exit，
+    # 一个非守护线程卡在 HTTP/DNS 上，关游戏后 java 进程就退不出去。
+    non_daemon = []
+    JAVA_SRC = os.path.join(ROOT, "src", "main", "java")
+    for dirpath, _, filenames in os.walk(JAVA_SRC):
+        for f in filenames:
+            if not f.endswith(".java"):
+                continue
+            text = open(os.path.join(dirpath, f), encoding="utf-8", errors="ignore").read()
+            sites = [m.start() for m in re.finditer(r"new\s+Thread\s*\(", text)]
+            if not sites:
+                continue
+            if text.count("setDaemon") >= len(sites):
+                continue  # 每个线程都有 setDaemon，整文件跳过
+            for pos in sites:
+                window = text[pos:pos + 2000]
+                if "setDaemon" in window or "ThreadUtil.daemonThread" in window:
+                    continue
+                line = text.count("\n", 0, pos) + 1
+                non_daemon.append(f"{f}:{line}")
+
     print(f"registered={len(registered)} missing_in_jar={len(missing)} impl_classes_in_jar={impl_count} "
           f"aliases={len(aliases)} duplicate_aliases={len(dup)} bad_bounds={len(num_bad)} bad_mode_default={len(mode_bad)} "
           f"missing_module_info={len(missing_info)} netty_player_writes={len(netty_writes)} "
@@ -478,7 +499,7 @@ def main() -> None:
           f"missing_category={len(missing_category)} mode_no_tostring={len(mode_no_tostring)} "
           f"enable_player_deref={len(enable_deref)} static_visibility={len(static_vis)} "
           f"desc_mismatch={len(desc_mismatch)} gl_unbalanced={len(gl_unbalanced)} "
-          f"gl_state_leak={len(gl_state_leak)}")
+          f"gl_state_leak={len(gl_state_leak)} non_daemon_threads={len(non_daemon)}")
     if missing:
         print("MISSING: " + ", ".join(missing[:30]))
     for d in dup[:10]:
@@ -509,7 +530,14 @@ def main() -> None:
         print("BAD_CATEGORY: " + d)
     for d in hud_no_hidegui[:15]:
         print("HUD_NO_HIDEGUI: " + d)
-    if missing or dup or num_bad or mode_bad or missing_info or netty_writes or dup_setting or bad_step or dup_first or missing_desc or missing_locale or missing_category or dead_settings or bad_category or hud_no_hidegui:
+    for d in non_daemon[:10]:
+        print("NON_DAEMON_THREAD: " + d)
+    # 门禁 11-17 之前只打印不参与退出码，等于没设门禁；这里全部纳入
+    if (missing or dup or num_bad or mode_bad or missing_info or netty_writes or dup_setting
+            or bad_step or dup_first or missing_desc or missing_locale or missing_category
+            or dead_settings or bad_category or hud_no_hidegui or mode_no_tostring
+            or enable_deref or static_vis or desc_mismatch or gl_unbalanced or gl_state_leak
+            or non_daemon):
         raise SystemExit(1)
 
 
