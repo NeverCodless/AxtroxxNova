@@ -4,13 +4,36 @@
 
 | 项 | 值 |
 |---|---|
-| 版本 | `AxtroxxNova-B32.9`（小版本 0~9，满 10 归 0 且大版本 +1） |
+| 版本 | `AxtroxxNova-B33.0`（小版本 0~9，满 10 归 0 且大版本 +1） |
 | 注册模块 | 641（Forge；Nova 已冻结在 633） |
 | Nova 构建 | `./gradlew compileJava`（JDK21 / Gradle 9.6）通过 |
 | Forge 构建 | `./gradlew bundleForgeJar`（JDK17 / Gradle 7.6.4）通过 |
-| 产物 | `build/libs/AxtroxxNova-B32.9.jar`（102,045,923 B，含最小运行期依赖） |
+| 产物 | `build/libs/AxtroxxNova-B33.0.jar`（102,046,439 B，含最小运行期依赖） |
 | JVM 校验 | Java 8 隔离 classpath（仅 mod jar + MC/Forge 库）加载 ok=8243 / other=0；缺失 35 项全为外部平台 API（launchwrapper/FML/Bukkit/Bungee/Sponge/Velocity），无项目类缺失 |
 | 未验证 | 无图形环境，未跑真实 Forge 客户端 / Android(Pojav) / Windows / Linux |
+
+## 2026-12-13 — 修复：ServerFinder 并发缺陷 + 大版本汇总（B33.0）
+
+**ServerFinder（多人游戏 → 扫描服务器）多处并发缺陷**
+
+- `servers` 是普通 `ArrayList`，被线程池里最多 N 个线程同时 `add`，同时主线程遍历 → 并发写 ArrayList 会丢元素、数组扩容时可能抛 `ArrayIndexOutOfBoundsException`。改为 `Collections.synchronizedList`，收尾时在锁内快照。
+- `done` 非 `volatile`，工作线程读不到主线程的停止标记，停止后仍会继续扫描。
+- `stop()` 由多个工作线程并发触发（每个线程扫完最后一个端口都会调），会重复写服务器列表、重复 `saveServerList()`。改为 `AtomicBoolean` 抢占，只收尾一次。
+- `stop()` 在工作线程里直接改 GUI 按钮文字和 `GuiMultiplayer.savedServerList` → 跨线程改 GUI，改为 `MainThreadUtil.run` 回主线程。
+- 线程数输入 `0` 会让 `newFixedThreadPool` 直接抛 `IllegalArgumentException`（整个扫描崩），`9999` 会创建近万线程。clamp 到 1..64。
+- 线程池从不 shutdown，停止扫描后线程一直挂着。`stop()` 里 `shutdownNow()`，并对已关闭池的 `execute` 捕获 `RejectedExecutionException`。
+
+**B32.1 – B32.9 汇总（本大版本周期修复）**
+
+- B32.9：4 处后台线程（签名校验、远程脚本下载、脚本 API 线程、披风下载）改守护线程；`check_jar` 第 11–16 道门禁纳入退出码；新增门禁 17 `non_daemon_threads`。
+- B32.8 / B32.7：Scaffold 准星判定与 telly 角度计算的空指针。
+- B32.6：6 个 TargetInfo 模式血条除零。
+- 其余轮次：配置保存/模式丢失、除零、Look 向量镜像、鼠标键号、C09 切槽发包、Blink 扣包释放、线程可见性、i18n 键补全等。
+
+**验证**
+
+- Java 8 隔离 classpath：`ok=8243 / other=0`（missing=35 全为外部平台 API）。
+- `check_jar`：641 注册 / 0 缺失，17 道门禁全 0。
 
 ## 2026-12-13 — 修复：4 处后台线程未设守护 + 门禁 11-16 不参与退出码（B32.9）
 

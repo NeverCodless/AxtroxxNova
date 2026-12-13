@@ -3,12 +3,16 @@ package com.alan.clients.ui.menu.impl.serverfinder;
 import com.alan.clients.ui.menu.Menu;
 import com.alan.clients.ui.menu.impl.main.MainMenu;
 import com.alan.clients.ui.menu.impl.serverfinder.ServerIP;
+import com.alan.clients.util.MainThreadUtil;
 import com.alan.clients.util.ThreadUtil;
 import com.alan.clients.util.player.ServerUtil;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.concurrent.Executors;
+import java.util.concurrent.RejectedExecutionException;
 import java.util.concurrent.ThreadPoolExecutor;
+import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import net.minecraft.client.gui.GuiButton;
@@ -22,9 +26,13 @@ public final class ServerFinder
 extends Menu {
     private final Pattern aCK = Pattern.compile("((25[0-5]|2[0-4][0-9]|[0-1][0-9]{2}|[1-9][0-9]|[1-9])\\.(25[0-5]|2[0-4][0-9]|[0-1][0-9]{2}|[1-9][0-9]|[1-9]|0)\\.(25[0-5]|2[0-4][0-9]|[0-1][0-9]{2}|[1-9][0-9]|[1-9]|0)\\.(25[0-5]|2[0-4][0-9]|[0-1][0-9]{2}|[1-9][0-9]|[0-9]))");
     private final Pattern aCL = Pattern.compile("([1-9][0-9]{0,3}|[1-5][0-9]{4}|6[0-4][0-9]{3}|65[0-4][0-9]{2}|655[0-2][0-9]|6553[0-5])");
-    private final List<ServerData> servers = new ArrayList<ServerData>();
+    // 扫描工作线程并发写入，必须线程安全容器
+    private final List<ServerData> servers = Collections.synchronizedList(new ArrayList<ServerData>());
     private ThreadPoolExecutor executor = null;
-    private boolean done;
+    // 工作线程读、主线程写，必须可见
+    private volatile boolean done;
+    // stop() 会被多个工作线程同时触发，只允许收尾一次
+    private final AtomicBoolean stopped = new AtomicBoolean(false);
     private GuiTextField aCO;
     private GuiTextField aCP;
     private GuiTextField aCQ;
@@ -79,11 +87,13 @@ extends Menu {
             this.stop();
             return;
         }
-        int n4 = Integer.parseInt(string);
+        // 输入 0 会让 newFixedThreadPool 直接抛 IllegalArgumentException，9999 又会打爆线程
+        int n4 = Math.max(1, Math.min(64, Integer.parseInt(string)));
         this.executor = (ThreadPoolExecutor)Executors.newFixedThreadPool(n4, ThreadUtil.daemon("Axtroxx-ServerFinder"));
         System.out.println("Started with " + n4 + " threads");
         this.servers.clear();
         this.done = false;
+        this.stopped.set(false);
         this.a(ServerIP.min(adt3, adt2), ServerIP.max(adt3, adt2), Math.min(n3, n2), Math.max(n3, n2));
     }
 
@@ -96,38 +106,59 @@ extends Menu {
                 int n4 = n2;
                 while (n4 <= n3) {
                     int n5 = n4++;
-                    this.executor.execute(() -> {
-                        if (this.done) {
-                            return;
-                        }
-                        System.out.println("CHECKING " + String.valueOf(adt5) + ":" + n5);
-                        ServerData serverData = ServerUtil.isOnline(adt5.toString(), n5, 500);
-                        if (serverData != null) {
-                            this.servers.add(serverData);
-                        }
-                        if (adt5.toString().equals(adt3.toString()) && n5 == n3) {
-                            this.stop();
-                        }
-                    });
+                    ThreadPoolExecutor pool = this.executor;
+                    if (pool == null) {
+                        return;
+                    }
+                    try {
+                        pool.execute(() -> {
+                            if (this.done) {
+                                return;
+                            }
+                            ServerData serverData = ServerUtil.isOnline(adt5.toString(), n5, 500);
+                            if (serverData != null) {
+                                this.servers.add(serverData);
+                            }
+                            if (adt5.toString().equals(adt3.toString()) && n5 == n3) {
+                                this.stop();
+                            }
+                        });
+                    } catch (RejectedExecutionException rejected) {
+                        // 扫描被中途停止时线程池已 shutdown，丢弃剩余任务
+                        return;
+                    }
                 }
             }
         }
     }
 
     private void stop() {
-        this.servers.removeIf(serverData -> {
-            if (serverData.populationInfo != null) return false;
-            return true;
-        });
-        System.out.println(this.servers.size() + " servers found");
-        for (ServerData serverData2 : this.servers) {
-            GuiMultiplayer.bph = true;
-            GuiMultiplayer.savedServerList.loadServerList();
-            GuiMultiplayer.savedServerList.addServerData(serverData2);
-            GuiMultiplayer.savedServerList.saveServerList();
+        // 可能从任意工作线程触发，且会并发触发多次：先原子抢占收尾权
+        if (!this.stopped.compareAndSet(false, true)) {
+            return;
         }
-        ((GuiButton)this.buttonList.get((int)0)).displayString = "Start";
         this.done = true;
+        ThreadPoolExecutor pool = this.executor;
+        this.executor = null;
+        if (pool != null) {
+            pool.shutdownNow();
+        }
+        // GUI 与服务器列表只能在主线程改
+        MainThreadUtil.run(() -> {
+            List<ServerData> found;
+            synchronized (this.servers) {
+                this.servers.removeIf(serverData -> serverData.populationInfo == null);
+                found = new ArrayList<ServerData>(this.servers);
+            }
+            System.out.println(found.size() + " servers found");
+            for (ServerData serverData2 : found) {
+                GuiMultiplayer.bph = true;
+                GuiMultiplayer.savedServerList.loadServerList();
+                GuiMultiplayer.savedServerList.addServerData(serverData2);
+                GuiMultiplayer.savedServerList.saveServerList();
+            }
+            ((GuiButton)this.buttonList.get((int)0)).displayString = "Start";
+        });
     }
 
     public void updateScreen() {
