@@ -4,13 +4,20 @@
 
 | 项 | 值 |
 |---|---|
-| 版本 | `AxtroxxNova-B32.1`（小版本 0~9，满 10 归 0 且大版本 +1） |
+| 版本 | `AxtroxxNova-B32.2`（小版本 0~9，满 10 归 0 且大版本 +1） |
 | 注册模块 | 641（Forge；Nova 已冻结在 633） |
 | Nova 构建 | `./gradlew compileJava`（JDK21 / Gradle 9.6）通过 |
 | Forge 构建 | `./gradlew bundleForgeJar`（JDK17 / Gradle 7.6.4）通过 |
 | 产物 | `build/libs/AxtroxxNova-B25.3.jar`（102,035,729 B，含最小运行期依赖） |
 | JVM 校验 | Java 8 隔离 classpath（仅 mod jar + MC/Forge 库）加载 ok=8243 / other=0；缺失 35 项全为外部平台 API（launchwrapper/FML/Bukkit/Bungee/Sponge/Velocity），无项目类缺失 |
 | 未验证 | 无图形环境，未跑真实 Forge 客户端 / Android(Pojav) / Windows / Linux |
+
+## 2026-12-13 — 修复：AutoClicker 抖动除零（B32.2）
+
+- `AutoClicker` 的 jitter 用 `Minecraft.getDebugFPS()` 做除数。`debugFPS` 每 1 秒才刷新，进服第一秒仍是 0 → 除零算出 `Infinity`，直接写进 `EntityRenderer.bIp/bIq`（摄像机偏移），后续矩阵运算会得到 NaN，画面可能整体扭曲。
+- 改为 `Math.max(1, fps)` 兜底。
+- 顺带核对了其余 `getDebugFPS()` 使用点：`RotationUtil` 已有 `Math.max(1, ...)`；`Performance`/`Debugger`/`VisionHud`/`FPSCounter`/`WaterMark` 只做显示或阈值比较，不参与除法。
+- Java 8 隔离 classpath：`ok=8243 / other=0`；`check_jar` 641/0，十六道门禁全通过。
 
 ## 2026-12-13 — 优化：药水时间与 Spotify 进度每帧格式化（B32.1）
 

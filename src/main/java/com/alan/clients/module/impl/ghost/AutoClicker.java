@@ -36,8 +36,10 @@ public class AutoClicker extends Module {
         // leftClickCounter=-1 会跳过原版的"按住左键延迟破坏"，属于持久字段，关闭时必须复位
         aEg.leftClickCounter = -1;
         if (!this.stopWatch.T(100L) && this.jitter.wo() && aEg.gameSettings.cgK.isKeyDown()) {
-            EntityRenderer.bIp = (float)((Math.random() - 0.5) * 400.0 / Minecraft.getDebugFPS() * this.directionX);
-            EntityRenderer.bIq = (float)((Math.random() - 0.5) * 400.0 / Minecraft.getDebugFPS() * this.directionY);
+            // 进服第一秒 getDebugFPS() 还是 0：除零会得到 Infinity 并写进摄像机偏移，必须先兜下限
+            float fps = Math.max(1.0F, (float) Minecraft.getDebugFPS());
+            EntityRenderer.bIp = (float)((Math.random() - 0.5) * 400.0 / fps * this.directionX);
+            EntityRenderer.bIq = (float)((Math.random() - 0.5) * 400.0 / fps * this.directionY);
         }
     };
 
