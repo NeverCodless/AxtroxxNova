@@ -1498,6 +1498,7 @@ public class Scaffold extends Module {
                     if (this.readyToPlace
                         && !aEg.gameSettings.keyBindPickBlock.isKeyDown()
                         && aib != null
+                        && aEg.objectMouseOver != null
                         && (aEg.objectMouseOver.sideHit != aib.getEnumFacing() || !aEg.objectMouseOver.getBlockPos().equals(this.blockFace))) {
                         this.D(name);
                     }
