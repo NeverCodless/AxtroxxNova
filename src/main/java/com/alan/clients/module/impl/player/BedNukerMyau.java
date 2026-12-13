@@ -49,6 +49,9 @@ public final class BedNukerMyau extends Module {
     private int breakStage;
     private int tickCounter;
     private float breakProgress;
+    /** 当前外壳方块连续挖掘时长；超过阈值说明挖不动（如只有剑没镐），放弃外壳直接挖床。 */
+    private long surroundingStart;
+    private BlockPos surroundingTarget;
     private int savedSlot = -1;
     private long lastSearch;
 
@@ -143,6 +146,8 @@ public final class BedNukerMyau extends Module {
         this.breakStage = 0;
         this.tickCounter = 0;
         this.breakProgress = 0.0F;
+        this.surroundingStart = 0L;
+        this.surroundingTarget = null;
     }
 
     private void restoreSlot() {
@@ -193,9 +198,18 @@ public final class BedNukerMyau extends Module {
         if (this.surroundings.wo()) {
             BlockPos side = this.weakestSurrounding(bed);
             if (side != null) {
-                if (!this.toolCheck.wo() || this.hasProperTool(aEg.theWorld.getBlockState(side).getBlock())) {
+                // 同一个外壳方块连续挖超过 3 秒还挖不动（多半是没对应工具/硬度太高），放弃外壳直接挖床
+                boolean stuck = side.equals(this.surroundingTarget)
+                        && System.currentTimeMillis() - this.surroundingStart > 3000L;
+                if (!stuck && (!this.toolCheck.wo() || this.hasProperTool(aEg.theWorld.getBlockState(side).getBlock()))) {
+                    if (!side.equals(this.surroundingTarget)) {
+                        this.surroundingTarget = side;
+                        this.surroundingStart = System.currentTimeMillis();
+                    }
                     return side;
                 }
+                this.surroundingTarget = null;
+                this.surroundingStart = 0L;
             }
         }
         return bed;
@@ -224,9 +238,11 @@ public final class BedNukerMyau extends Module {
         if (material != Material.iron && material != Material.anvil && material != Material.rock) {
             return true;
         }
+        // 必须是“能采下该方块”的工具，而不是任意 ItemTool：
+        // 只有铲子时挖石头外壳永远挖不动，原判定会一直返回 true 导致卡死。
         for (int i = 0; i < 9; i++) {
             ItemStack stack = aEg.thePlayer.inventory.getStackInSlot(i);
-            if (stack != null && stack.getItem() instanceof ItemTool) {
+            if (stack != null && stack.getItem() instanceof ItemTool && stack.canHarvestBlock(block)) {
                 return true;
             }
         }

@@ -4,13 +4,26 @@
 
 | 项 | 值 |
 |---|---|
-| 版本 | `AxtroxxNova-B33.3`（小版本 0~9，满 10 归 0 且大版本 +1） |
+| 版本 | `AxtroxxNova-B33.4`（小版本 0~9，满 10 归 0 且大版本 +1） |
 | 注册模块 | 641（Forge；Nova 已冻结在 633） |
 | Nova 构建 | `./gradlew compileJava`（JDK21 / Gradle 9.6）通过 |
 | Forge 构建 | `./gradlew bundleForgeJar`（JDK17 / Gradle 7.6.4）通过 |
-| 产物 | `build/libs/AxtroxxNova-B33.3.jar`（102,048,603 B，含最小运行期依赖） |
+| 产物 | `build/libs/AxtroxxNova-B33.4.jar`（102,048,775 B，含最小运行期依赖） |
 | JVM 校验 | Java 8 隔离 classpath（仅 mod jar + MC/Forge 库）加载 ok=8243 / other=0；缺失 35 项全为外部平台 API（launchwrapper/FML/Bukkit/Bungee/Sponge/Velocity），无项目类缺失 |
 | 未验证 | 无图形环境，未跑真实 Forge 客户端 / Android(Pojav) / Windows / Linux |
+
+## 2026-12-13 — 修复：BedNuker 挖不动外壳时卡死（B33.4）
+
+`BedNuker - Myau` 在 `Surroundings` 开启时会先挖床外围的实心方块。原实现有两个缺陷会让它永远拆不掉被围住的床：
+
+- `hasProperTool` 只判断背包里有没有**任意** `ItemTool`，不判断该工具能否采下目标方块。只带铲子挖石头外壳时，判定恒为 `true`，模块会一直尝试挖一个永远挖不动的方块，床永远暴露不出来。改为 `stack.canHarvestBlock(block)`，必须是对应工具才算数。
+- 即便工具判定为真，方块硬度太高（黑曜石等）也可能长时间挖不动。补一个 3 秒超时兜底：同一个外壳方块连续挖超过 3 秒仍未破坏，就放弃外壳直接挖床本体，避免整局卡在挖外壳上。
+
+顺带把 `tickCounter` 等从未参与判定的死状态纳入 `resetBreaking` 统一清理，避免切世界/关闭后残留。
+
+**验证**
+
+- Java 8 隔离 classpath：`ok=8242 / other=0`；`check_jar` 643 注册 / 0 缺失，18 道门禁全 0。
 
 ## 2026-12-13 — 移植：Local Lightning（RavenB4 Weather 的闪电部分）+ 模块数 643（B33.3）
 
