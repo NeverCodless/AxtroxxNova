@@ -4,13 +4,19 @@
 
 | 项 | 值 |
 |---|---|
-| 版本 | `AxtroxxNova-B32.3`（小版本 0~9，满 10 归 0 且大版本 +1） |
+| 版本 | `AxtroxxNova-B32.4`（小版本 0~9，满 10 归 0 且大版本 +1） |
 | 注册模块 | 641（Forge；Nova 已冻结在 633） |
 | Nova 构建 | `./gradlew compileJava`（JDK21 / Gradle 9.6）通过 |
 | Forge 构建 | `./gradlew bundleForgeJar`（JDK17 / Gradle 7.6.4）通过 |
 | 产物 | `build/libs/AxtroxxNova-B25.3.jar`（102,035,729 B，含最小运行期依赖） |
 | JVM 校验 | Java 8 隔离 classpath（仅 mod jar + MC/Forge 库）加载 ok=8243 / other=0；缺失 35 项全为外部平台 API（launchwrapper/FML/Bukkit/Bungee/Sponge/Velocity），无项目类缺失 |
 | 未验证 | 无图形环境，未跑真实 Forge 客户端 / Android(Pojav) / Windows / Linux |
+
+## 2026-12-13 — 修复：RenderUtil.E 空目标致 NPE（B32.4）
+
+- `KillAura.getAttackDelay()` 在 "1.9+ / 1.9+ With 1.8 Animations" 模式下会调用 `RenderUtil.E(this.jE)` 来做挥动画；而调用方 `isAttackReady()` 是**先调 getAttackDelay 再判 `jE != null`**，目标为空时仍会以 null 走进 `RenderUtil.E`。玩家正在下落（`fallDistance > 0`）时 `onCriticalHit(null)` 直接 NPE。
+- 在 `RenderUtil.E` 里给 `onCriticalHit` 补 `living != null` 判断（挥动画部分对空目标无害，保持）。
+- Java 8 隔离 classpath：`ok=8243 / other=0`；`check_jar` 641/0，十六道门禁全通过。
 
 ## 2026-12-13 — 修复：Indicators 血条除零（B32.3）
 

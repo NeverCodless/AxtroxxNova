@@ -106,7 +106,9 @@ public final class RenderUtil implements InstanceAccess {
             aEg.thePlayer.isSwingInProgress = true;
         }
 
-        if (aEg.thePlayer.fallDistance > 0.0F) {
+        // 调用方（如 KillAura.getAttackDelay）可能在没有目标时仍进来打一个"挥空"，
+        // onCriticalHit(null) 会 NPE，这里必须兜住
+        if (living != null && aEg.thePlayer.fallDistance > 0.0F) {
             aEg.thePlayer.onCriticalHit(living);
         }
     }
