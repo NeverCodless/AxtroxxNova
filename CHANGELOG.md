@@ -4,13 +4,20 @@
 
 | 项 | 值 |
 |---|---|
-| 版本 | `AxtroxxNova-B32.4`（小版本 0~9，满 10 归 0 且大版本 +1） |
+| 版本 | `AxtroxxNova-B32.5`（小版本 0~9，满 10 归 0 且大版本 +1） |
 | 注册模块 | 641（Forge；Nova 已冻结在 633） |
 | Nova 构建 | `./gradlew compileJava`（JDK21 / Gradle 9.6）通过 |
 | Forge 构建 | `./gradlew bundleForgeJar`（JDK17 / Gradle 7.6.4）通过 |
 | 产物 | `build/libs/AxtroxxNova-B25.3.jar`（102,035,729 B，含最小运行期依赖） |
 | JVM 校验 | Java 8 隔离 classpath（仅 mod jar + MC/Forge 库）加载 ok=8243 / other=0；缺失 35 项全为外部平台 API（launchwrapper/FML/Bukkit/Bungee/Sponge/Velocity），无项目类缺失 |
 | 未验证 | 无图形环境，未跑真实 Forge 客户端 / Android(Pojav) / Windows / Linux |
+
+## 2026-12-13 — 修复：.chat 别名吞消息首字母（B32.5）
+
+- `Say` 命令用 `String.join(" ", args).substring(3)` 剥前缀：命令名 `say` 恰好 3 字符没问题，但它的别名是 **`chat`（4 字符）**，`.chat hello` 实际发出的是 `t hello`——首字母被吞。
+- 改为跳过 `args[0]`（命令名本身）再拼接，别名长度无关。
+- 顺带核对了其他命令实现，无同类"按固定长度切前缀"的写法。
+- Java 8 隔离 classpath：`ok=8243 / other=0`；`check_jar` 641/0，十六道门禁全通过。
 
 ## 2026-12-13 — 修复：RenderUtil.E 空目标致 NPE（B32.4）
 

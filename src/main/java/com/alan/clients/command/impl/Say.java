@@ -13,7 +13,16 @@ public final class Say extends Command {
         if (var1.length <= 1) {
             this.error(String.format(".%s <message>", var1[0]));
         } else {
-            ChatUtil.send(String.join(" ", var1).substring(3).trim());
+            // var1[0] 是命令名（say/chat），长度不固定；之前硬切前 3 个字符，
+            // 用 4 字符别名 "chat" 时会把消息首字母吞掉
+            StringBuilder message = new StringBuilder();
+            for (int i = 1; i < var1.length; i++) {
+                if (message.length() > 0) {
+                    message.append(' ');
+                }
+                message.append(var1[i]);
+            }
+            ChatUtil.send(message.toString().trim());
             ChatUtil.b("command.say.sent");
         }
     }
