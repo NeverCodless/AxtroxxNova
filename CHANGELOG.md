@@ -4,13 +4,30 @@
 
 | 项 | 值 |
 |---|---|
-| 版本 | `AxtroxxNova-B33.1`（小版本 0~9，满 10 归 0 且大版本 +1） |
+| 版本 | `AxtroxxNova-B33.2`（小版本 0~9，满 10 归 0 且大版本 +1） |
 | 注册模块 | 641（Forge；Nova 已冻结在 633） |
 | Nova 构建 | `./gradlew compileJava`（JDK21 / Gradle 9.6）通过 |
 | Forge 构建 | `./gradlew bundleForgeJar`（JDK17 / Gradle 7.6.4）通过 |
-| 产物 | `build/libs/AxtroxxNova-B33.1.jar`（102,040,503 B，含最小运行期依赖） |
+| 产物 | `build/libs/AxtroxxNova-B33.2.jar`（102,045,057 B，含最小运行期依赖） |
 | JVM 校验 | Java 8 隔离 classpath（仅 mod jar + MC/Forge 库）加载 ok=8243 / other=0；缺失 35 项全为外部平台 API（launchwrapper/FML/Bukkit/Bungee/Sponge/Velocity），无项目类缺失 |
 | 未验证 | 无图形环境，未跑真实 Forge 客户端 / Android(Pojav) / Windows / Linux |
+
+## 2026-12-13 — 移植：Sumo Fences（RavenB4）+ 模块数 642（B33.2）
+
+**新模块 `SumoFencesRavenB4`（PLAYER）**
+
+Hypixel Sumo 决斗里，场地边缘的围栏被服务器隐藏（客户端看到空气），掉出场地即判负。本模块在本地把围栏方块补回客户端世界，可配置层数与材质（橡木栅栏/树叶/玻璃/屏障），并在站在围栏上误点左右键时拦截点击，避免把自己脚下的方块打掉。移植自 RavenB4 的 `SumoFencesModule`。
+
+**相对原实现的修正（移植时一并修掉）**
+
+- 原实现用 `new Timer()`（非守护线程）每 500ms 在后台线程直接写 `theWorld`：Minecraft 的 `World.setBlockState` 非线程安全，且退出时线程残留。改为在主线程 `PreMotionEvent` 里 500ms 节流执行，彻底不起线程。
+- 原 `onDisable` 不判 `theWorld`，在主菜单关闭会 NPE。补判空。
+- 原 `onDisable` 会把该位置所有等于目标状态的方块都删掉（含服务器本来就在的真实围栏）。改为只删除本模块自己写入过的坐标（`placed` 集合），切世界时清空。
+- 判定当前是否在 Sumo 复用 `ServerUtil.vu()`（侧边栏文本）与 `ServerUtil.vm()`（是否 Hypixel），不重复造轮子。
+
+**验证**
+
+- Java 8 隔离 classpath：`ok=8241 / other=0`；`check_jar` 642 注册 / 0 缺失，18 道门禁全 0。
 
 ## 2026-12-13 — 清理：删除从未注册的死组件 + 新增门禁 18（B33.1）
 
