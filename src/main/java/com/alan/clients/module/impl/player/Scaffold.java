@@ -199,7 +199,8 @@ public class Scaffold extends Module {
 
     public void D(int var1) {
         EnumFacingOffset aib = this.enumFacing != null ? this.enumFacing : this.lastEnumFacing;
-        if (aib != null) {
+        // 调用方只判了 readyToPlace/aib；targetBlock 为空时下面会直接 NPE
+        if (aib != null && this.targetBlock != null) {
             if (this.watchdogPrediction.wo()) {
                 ArrayList arraylist = new ArrayList();
                 EntityPlayerSP entityplayersp1 = aEg.thePlayer;
