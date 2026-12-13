@@ -4,13 +4,20 @@
 
 | 项 | 值 |
 |---|---|
-| 版本 | `AxtroxxNova-B33.0`（小版本 0~9，满 10 归 0 且大版本 +1） |
+| 版本 | `AxtroxxNova-B33.1`（小版本 0~9，满 10 归 0 且大版本 +1） |
 | 注册模块 | 641（Forge；Nova 已冻结在 633） |
 | Nova 构建 | `./gradlew compileJava`（JDK21 / Gradle 9.6）通过 |
 | Forge 构建 | `./gradlew bundleForgeJar`（JDK17 / Gradle 7.6.4）通过 |
-| 产物 | `build/libs/AxtroxxNova-B33.0.jar`（102,046,439 B，含最小运行期依赖） |
+| 产物 | `build/libs/AxtroxxNova-B33.1.jar`（102,040,503 B，含最小运行期依赖） |
 | JVM 校验 | Java 8 隔离 classpath（仅 mod jar + MC/Forge 库）加载 ok=8243 / other=0；缺失 35 项全为外部平台 API（launchwrapper/FML/Bukkit/Bungee/Sponge/Velocity），无项目类缺失 |
 | 未验证 | 无图形环境，未跑真实 Forge 客户端 / Android(Pojav) / Windows / Linux |
+
+## 2026-12-13 — 清理：删除从未注册的死组件 + 新增门禁 18（B33.1）
+
+- `EntityPositionComponent` 自 B20.0 起就没有在 `ComponentManager.init()` 里注册，全项目也没有任何地方引用它。它的 `PacketReceiveEvent` 监听器永远不派发，是一整块死代码（位置追踪功能实际由 `BackTrackBase` 自己实现）。
+- 其配套的 `EntityPositionPacket`（7 种收包映射）与 `EntityPositionSnapshot` 也只被它引用，一并删除。
+- 新增门禁 18 `unregistered_components`：`component/impl` 下所有 `extends *Component` 的非抽象类必须在 `ComponentManager` 中 `new` 出来，否则报错。ESP 渲染子类与工具类不受影响。负向测试：注入一个未注册组件能命中并 `exit=1`，移除后归零。
+- Java 8 隔离 classpath：`ok=8240 / other=0`（比上轮少 3，正是删掉的三个类）；`check_jar` 641 注册 / 0 缺失，18 道门禁全 0。
 
 ## 2026-12-13 — 修复：ServerFinder 并发缺陷 + 大版本汇总（B33.0）
 

@@ -491,6 +491,44 @@ def main() -> None:
                 line = text.count("\n", 0, pos) + 1
                 non_daemon.append(f"{f}:{line}")
 
+    # 门禁 18：component/impl 下的非抽象组件必须在 ComponentManager 注册，否则监听器永不派发（死组件）
+    unregistered_components = []
+    CM = os.path.join(ROOT, "src", "main", "java", "com", "alan", "clients",
+                      "component", "ComponentManager.java")
+    COMP_IMPL = os.path.join(ROOT, "src", "main", "java", "com", "alan", "clients",
+                             "component", "impl")
+    if os.path.isfile(CM) and os.path.isdir(COMP_IMPL):
+        cm_text = open(CM, encoding="utf-8", errors="ignore").read()
+        cm_registered = set(re.findall(r"new\s+(\w+)\s*\(\s*\)", cm_text))
+        # 收集全项目源码文本，用于判断未注册类是否被其它地方 new/引用
+        all_src = {}
+        for dirpath, _, filenames in os.walk(JAVA_SRC):
+            for f in filenames:
+                if not f.endswith(".java"):
+                    continue
+                all_src[f] = open(os.path.join(dirpath, f), encoding="utf-8", errors="ignore").read()
+        for dirpath, _, filenames in os.walk(COMP_IMPL):
+            for f in filenames:
+                if not f.endswith(".java"):
+                    continue
+                cls = f[:-5]
+                if cls in cm_registered:
+                    continue
+                text = all_src.get(f, "")
+                # 只审计真正的 Component 子类；工具/渲染类（implements X）不算
+                if not re.search(r"class\s+" + re.escape(cls) + r"\s+extends\s+\w*Component\b", text):
+                    continue
+                if re.search(r"\babstract\s+class\s+" + re.escape(cls) + r"\b", text):
+                    continue
+                refs = 0
+                for other, otext in all_src.items():
+                    if other == f:
+                        continue
+                    if re.search(r"\b" + re.escape(cls) + r"\b", otext):
+                        refs += 1
+                if refs == 0:
+                    unregistered_components.append(f)
+
     print(f"registered={len(registered)} missing_in_jar={len(missing)} impl_classes_in_jar={impl_count} "
           f"aliases={len(aliases)} duplicate_aliases={len(dup)} bad_bounds={len(num_bad)} bad_mode_default={len(mode_bad)} "
           f"missing_module_info={len(missing_info)} netty_player_writes={len(netty_writes)} "
@@ -499,7 +537,8 @@ def main() -> None:
           f"missing_category={len(missing_category)} mode_no_tostring={len(mode_no_tostring)} "
           f"enable_player_deref={len(enable_deref)} static_visibility={len(static_vis)} "
           f"desc_mismatch={len(desc_mismatch)} gl_unbalanced={len(gl_unbalanced)} "
-          f"gl_state_leak={len(gl_state_leak)} non_daemon_threads={len(non_daemon)}")
+          f"gl_state_leak={len(gl_state_leak)} non_daemon_threads={len(non_daemon)} "
+          f"unregistered_components={len(unregistered_components)}")
     if missing:
         print("MISSING: " + ", ".join(missing[:30]))
     for d in dup[:10]:
@@ -532,12 +571,14 @@ def main() -> None:
         print("HUD_NO_HIDEGUI: " + d)
     for d in non_daemon[:10]:
         print("NON_DAEMON_THREAD: " + d)
+    for d in unregistered_components[:10]:
+        print("UNREGISTERED_COMPONENT: " + d)
     # 门禁 11-17 之前只打印不参与退出码，等于没设门禁；这里全部纳入
     if (missing or dup or num_bad or mode_bad or missing_info or netty_writes or dup_setting
             or bad_step or dup_first or missing_desc or missing_locale or missing_category
             or dead_settings or bad_category or hud_no_hidegui or mode_no_tostring
             or enable_deref or static_vis or desc_mismatch or gl_unbalanced or gl_state_leak
-            or non_daemon):
+            or non_daemon or unregistered_components):
         raise SystemExit(1)
 
 
