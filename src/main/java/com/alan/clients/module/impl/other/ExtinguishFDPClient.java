@@ -45,27 +45,31 @@ public final class ExtinguishFDPClient extends Module {
 
     private final List<BlockPos> fireBlocks = new ArrayList<>();
     private long lastBreak;
+    /** 每 3 tick 重扫一次火方块：11³~15³ 次 getBlockState 每 tick 全跑会明显掉帧，ESP 与拆火共用扫描结果。 */
+    private int scanTicks;
 
     @EventLink
     public final Listener<PreUpdateEvent> onPreUpdate = event -> {
         if (aEg.thePlayer == null || aEg.theWorld == null) {
             return;
         }
-        this.fireBlocks.clear();
-        int r = this.range.wo().intValue() + 1;
-        double maxSq = this.range.wo().doubleValue() * this.range.wo().doubleValue();
-        BlockPos origin = new BlockPos(aEg.thePlayer.posX, aEg.thePlayer.posY, aEg.thePlayer.posZ);
-        for (int x = -r; x <= r; x++) {
-            for (int y = -r; y <= r; y++) {
-                for (int z = -r; z <= r; z++) {
-                    BlockPos pos = origin.add(x, y, z);
-                    if (aEg.thePlayer.getDistanceSq(pos) > maxSq) {
-                        continue;
+        if (this.scanTicks++ % 3 == 0) {
+            this.fireBlocks.clear();
+            int r = this.range.wo().intValue() + 1;
+            double maxSq = this.range.wo().doubleValue() * this.range.wo().doubleValue();
+            BlockPos origin = new BlockPos(aEg.thePlayer.posX, aEg.thePlayer.posY, aEg.thePlayer.posZ);
+            for (int x = -r; x <= r; x++) {
+                for (int y = -r; y <= r; y++) {
+                    for (int z = -r; z <= r; z++) {
+                        BlockPos pos = origin.add(x, y, z);
+                        if (aEg.thePlayer.getDistanceSq(pos) > maxSq) {
+                            continue;
+                        }
+                        if (!aEg.theWorld.isBlockLoaded(pos) || aEg.theWorld.getBlockState(pos).getBlock() != Blocks.fire) {
+                            continue;
+                        }
+                        this.fireBlocks.add(pos);
                     }
-                    if (!aEg.theWorld.isBlockLoaded(pos) || aEg.theWorld.getBlockState(pos).getBlock() != Blocks.fire) {
-                        continue;
-                    }
-                    this.fireBlocks.add(pos);
                 }
             }
         }
@@ -116,5 +120,6 @@ public final class ExtinguishFDPClient extends Module {
     public void onDisable() {
         this.fireBlocks.clear();
         this.lastBreak = 0L;
+        this.scanTicks = 0;
     }
 }

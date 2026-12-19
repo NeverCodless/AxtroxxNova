@@ -4,13 +4,29 @@
 
 | 项 | 值 |
 |---|---|
-| 版本 | `AxtroxxNova-B33.4`（小版本 0~9，满 10 归 0 且大版本 +1） |
+| 版本 | `AxtroxxNova-B33.5`（小版本 0~9，满 10 归 0 且大版本 +1） |
 | 注册模块 | 641（Forge；Nova 已冻结在 633） |
 | Nova 构建 | `./gradlew compileJava`（JDK21 / Gradle 9.6）通过 |
 | Forge 构建 | `./gradlew bundleForgeJar`（JDK17 / Gradle 7.6.4）通过 |
-| 产物 | `build/libs/AxtroxxNova-B33.4.jar`（102,048,775 B，含最小运行期依赖） |
+| 产物 | `build/libs/AxtroxxNova-B33.5.jar`（102,048,820 B，含最小运行期依赖） |
 | JVM 校验 | Java 8 隔离 classpath（仅 mod jar + MC/Forge 库）加载 ok=8243 / other=0；缺失 35 项全为外部平台 API（launchwrapper/FML/Bukkit/Bungee/Sponge/Velocity），无项目类缺失 |
 | 未验证 | 无图形环境，未跑真实 Forge 客户端 / Android(Pojav) / Windows / Linux |
+
+## 2026-12-19 — 性能修复：Extinguish 每 tick 全量扫描火方块（B33.5）
+
+`Extinguish`（FDPClient 移植）在 `PreUpdateEvent`（每 tick）里做 3 层嵌套循环扫描周围火方块：`range` 默认 4.5 会被取整成半径 5，即 11³ = 1331 次 `getBlockState` 每 tick，`range` 拉到 6 时 15³ = 3375 次；全量重扫没有任何节流，开着模块常驻掉帧。
+
+- 改为每 3 tick 重扫一次（`scanTicks++ % 3 == 0`），ESP 渲染与拆火逻辑共用同一份 `fireBlocks` 结果，拆火延迟判定（`lastBreak`）仍每 tick 检查，不影响实际拆火速度。
+- `onDisable` 同步重置 `scanTicks`。
+- 同时核对同类扫描模块：`BedDefenderAirClient` 已有 `% 5` 节流、`BedBreakerBase` `% 10`、`BedESPBase` `% 100`、`BlockESPAugustus` 有 `scanDelay` 可配，均无此问题。
+
+**其它**
+
+- `VerifyIso2` 验证器源码存入 `scripts/VerifyIso2.java`（原来只存在 `/tmp`，系统清理后会丢失）。
+
+**验证**
+
+- Java 8 隔离 classpath：`ok=8242 / missing=35 / other=0`；`check_jar` 643 注册 / 0 缺失，18 道门禁全 0。
 
 ## 2026-12-13 — 修复：BedNuker 挖不动外壳时卡死（B33.4）
 
