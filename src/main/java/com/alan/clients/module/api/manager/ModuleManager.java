@@ -210,6 +210,7 @@ import com.alan.clients.module.impl.player.InventoryClicker;
 import com.alan.clients.module.impl.player.FlagDetector;
 import com.alan.clients.module.impl.player.MCF;
 import com.alan.clients.module.impl.player.SumoFencesRavenB4;
+import com.alan.clients.module.impl.player.DuelsStatsRavenB4;
 import com.alan.clients.module.impl.player.AutoRespawn;
 import com.alan.clients.module.impl.player.Tweaks;
 import com.alan.clients.module.impl.player.DrinkingAlert;
@@ -770,6 +771,7 @@ public class ModuleManager {
         this.register(FlagDetector.class, new FlagDetector());
         this.register(MCF.class, new MCF());
         this.register(SumoFencesRavenB4.class, new SumoFencesRavenB4());
+        this.register(DuelsStatsRavenB4.class, new DuelsStatsRavenB4());
         this.register(AutoRespawn.class, new AutoRespawn());
         this.register(Tweaks.class, new Tweaks());
         this.register(DrinkingAlert.class, new DrinkingAlert());

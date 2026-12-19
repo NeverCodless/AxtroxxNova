@@ -4,13 +4,30 @@
 
 | 项 | 值 |
 |---|---|
-| 版本 | `AxtroxxNova-B34.5`（小版本 0~9，满 10 归 0 且大版本 +1） |
-| 注册模块 | 644（Forge；Nova 已冻结在 633） |
+| 版本 | `AxtroxxNova-B34.6`（小版本 0~9，满 10 归 0 且大版本 +1） |
+| 注册模块 | 645（Forge；Nova 已冻结在 633） |
 | Nova 构建 | `./gradlew compileJava`（JDK21 / Gradle 9.6）通过 |
 | Forge 构建 | `./gradlew bundleForgeJar`（JDK17 / Gradle 7.6.4）通过 |
-| 产物 | `build/libs/AxtroxxNova-B34.5.jar`（102,053,968 B，含最小运行期依赖） |
+| 产物 | `build/libs/AxtroxxNova-B34.6.jar`（102,060,821 B，含最小运行期依赖） |
 | JVM 校验 | Java 8 隔离 classpath（仅 mod jar + MC/Forge 库）加载 ok=8243 / other=0；缺失 35 项全为外部平台 API（launchwrapper/FML/Bukkit/Bungee/Sponge/Velocity），无项目类缺失 |
 | 未验证 | 无图形环境，未跑真实 Forge 客户端 / Android(Pojav) / Windows / Linux |
+
+## 2026-12-19 — 移植：Duels Stats（RavenB4）+ 模块数 645（B34.6）
+
+**新模块 `DuelsStatsRavenB4`（PLAYER）**
+
+Hypixel 决斗开局收到 "  Opponent: xxx" 聊天行时，抓 `plancke.io` 上该对手对应模式的胜负场，聊天栏显示 `Wins / Losses / WLR`（含缓存时间），可选附带威胁等级评估（VERY LOW→VERY HIGH）和发送队伍聊天。支持 Overall / Bridge / Classic / OP / SkyWars / Sumo / UHC 七种模式。移植自 RavenB4 `DuelsStatsModule`。
+
+**实现要点 / 相对原实现的修正**
+
+- 参考源的 `get()` 是空桩（返回 `""`），这里用 `HttpURLConnection` 完整实现，带 connect 5s / read 8s 超时 + 单次响应码校验。
+- 抓取放在守护线程 `Axtroxx-DuelsStats`（原源用 `newCachedThreadPool()` 非守护池），结果经 `ChatUtil` 自动回主线程显示；`/pc` 发包在主线程 `PreMotionEvent` 发。
+- 缓存与 `pendingPartyMessage` 用 `ConcurrentHashMap`/`volatile`，避免 Netty/后台线程与主线程竞争。
+- 解析失败/网络异常统一返回错误，不把异常抛到线程池外。
+
+**验证**
+
+- Java 8 隔离 classpath：`ok=8245 / missing=35 / other=0`；`check_jar` **645** 注册 / 0 缺失，19 道门禁全 0。
 
 ## 2026-12-19 — 修复：2 条玩法提示被 ChatUtil.c 空实现吞掉（B34.5）
 
