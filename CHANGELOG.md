@@ -4,13 +4,26 @@
 
 | 项 | 值 |
 |---|---|
-| 版本 | `AxtroxxNova-B34.4`（小版本 0~9，满 10 归 0 且大版本 +1） |
+| 版本 | `AxtroxxNova-B34.5`（小版本 0~9，满 10 归 0 且大版本 +1） |
 | 注册模块 | 644（Forge；Nova 已冻结在 633） |
 | Nova 构建 | `./gradlew compileJava`（JDK21 / Gradle 9.6）通过 |
 | Forge 构建 | `./gradlew bundleForgeJar`（JDK17 / Gradle 7.6.4）通过 |
-| 产物 | `build/libs/AxtroxxNova-B34.4.jar`（102,053,963 B，含最小运行期依赖） |
+| 产物 | `build/libs/AxtroxxNova-B34.5.jar`（102,053,968 B，含最小运行期依赖） |
 | JVM 校验 | Java 8 隔离 classpath（仅 mod jar + MC/Forge 库）加载 ok=8243 / other=0；缺失 35 项全为外部平台 API（launchwrapper/FML/Bukkit/Bungee/Sponge/Velocity），无项目类缺失 |
 | 未验证 | 无图形环境，未跑真实 Forge 客户端 / Android(Pojav) / Windows / Linux |
+
+## 2026-12-19 — 修复：2 条玩法提示被 ChatUtil.c 空实现吞掉（B34.5）
+
+`ChatUtil.c` 在当前构建里是空实现（用于屏蔽各模块的调试输出），但有两处把**给玩家的用法提示**误写成了 `.c`，玩家开启/关闭模块时永远看不到：
+
+- `KillAura.onDisable`（Watchdog 1.8 Autoblock 分支）："for Autoblock to work best keep Killaura enabled unless it's necessary to turn off"；
+- `WatchdogPredictionFullBlockPhase.onEnable`："collide with a block and wait until the server clips you down"。
+
+两处改为 `ChatUtil.b`（各只触发一次，不会刷屏）。其余 50+ 处 `ChatUtil.c` 均为调试数字/状态日志（`tickCounter`、`motionY`、`"dispatched"` 等），保持空实现静默。
+
+**验证**
+
+- Java 8 隔离 classpath：`ok=8243 / missing=35 / other=0`；`check_jar` 644 注册 / 0 缺失，19 道门禁全 0。
 
 ## 2026-12-19 — 清理：5 处残留调试输出打裸数字到聊天栏（B34.4）
 

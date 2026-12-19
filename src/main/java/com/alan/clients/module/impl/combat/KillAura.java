@@ -2239,7 +2239,7 @@ public class KillAura extends Module {
       this.lastDebugTick = -1;
       this.resetAdvancedState();
       if (this.lV.wo().getName().equals("Watchdog 1.8") && blocking) {
-         ChatUtil.c("for Autoblock to work best keep Killaura enabled unless it's necessary to turn off");
+         ChatUtil.b("for Autoblock to work best keep Killaura enabled unless it's necessary to turn off");
       }
 
       if (this.isDualSword()) {

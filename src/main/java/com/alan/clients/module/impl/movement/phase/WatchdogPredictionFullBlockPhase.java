@@ -104,7 +104,7 @@ public class WatchdogPredictionFullBlockPhase extends Mode<Phase> {
 
     @Override
     public void onEnable() {
-        ChatUtil.c("collide with a block and wait until the server clips you down");
+        ChatUtil.b("collide with a block and wait until the server clips you down");
         this.waitingForSetback = false;
     }
 
