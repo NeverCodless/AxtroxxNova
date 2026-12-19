@@ -11,6 +11,7 @@ import com.google.gson.JsonParser;
 import com.alan.clients.ui.menu.component.button.MenuButton;
 import com.alan.clients.ui.menu.component.button.impl.MenuTextButton;
 import com.alan.clients.util.MouseUtil;
+import com.alan.clients.util.MainThreadUtil;
 import com.alan.clients.util.account.auth.SessionIdLogin;
 import com.alan.clients.util.font.Font;
 import com.alan.clients.util.gui.textbox.TextAlign;
@@ -46,7 +47,8 @@ public class AddSessionIDScreen extends GuiScreen implements InstanceAccess {
     private static TextBox sessionBox;
     private static GuiScreen reference;
     private Animation animation;
-    private static String statusMessage = "Enter Session- or Refresh-Token";
+    // 后台登录线程写、渲染线程读
+    private static volatile String statusMessage = "Enter Session- or Refresh-Token";
     private static final Runnable FOCUS_BOX = () -> sessionBox.setSelected(true);
     private static final Runnable CANCEL = () -> aEg.displayGuiScreen(new AccountManagerScreen(reference));
     private static final Runnable LOGIN = () -> daemon("Session Login Thread", () -> {
@@ -79,7 +81,8 @@ public class AddSessionIDScreen extends GuiScreen implements InstanceAccess {
             } catch (InterruptedException interruptedexception) {
             }
 
-            CANCEL.run();
+            // 当前在后台登录线程，切界面必须回主线程
+            MainThreadUtil.run(CANCEL);
         }
     }).start();
     private static final Runnable PASTE_AND_LOGIN = () -> {

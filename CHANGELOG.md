@@ -4,13 +4,31 @@
 
 | 项 | 值 |
 |---|---|
-| 版本 | `AxtroxxNova-B34.6`（小版本 0~9，满 10 归 0 且大版本 +1） |
+| 版本 | `AxtroxxNova-B34.7`（小版本 0~9，满 10 归 0 且大版本 +1） |
 | 注册模块 | 645（Forge；Nova 已冻结在 633） |
 | Nova 构建 | `./gradlew compileJava`（JDK21 / Gradle 9.6）通过 |
 | Forge 构建 | `./gradlew bundleForgeJar`（JDK17 / Gradle 7.6.4）通过 |
-| 产物 | `build/libs/AxtroxxNova-B34.6.jar`（102,060,821 B，含最小运行期依赖） |
+| 产物 | `build/libs/AxtroxxNova-B34.7.jar`（102,060,468 B，含最小运行期依赖） |
 | JVM 校验 | Java 8 隔离 classpath（仅 mod jar + MC/Forge 库）加载 ok=8243 / other=0；缺失 35 项全为外部平台 API（launchwrapper/FML/Bukkit/Bungee/Sponge/Velocity），无项目类缺失 |
 | 未验证 | 无图形环境，未跑真实 Forge 客户端 / Android(Pojav) / Windows / Linux |
+
+## 2026-12-19 — 修复：账号登录界面凭证打印与后台线程切界面（B34.7）
+
+**凭证泄露到控制台（严重）**
+
+- `AddCookieScreen` 登录成功时 `System.out.println("Name: ..., AccessToken: " + e.access_token)` 把 **Minecraft access token 明文**打进日志；还有 `System.out.println(stringbuilder1)` 把从 cookie 文件提取出的 **live.com 认证 Cookie 串**打印出来；格式异常行还打印了原始 cookie 行。
+- `MicrosoftLogin.extractRefreshTokenFromCookies` 的 `[DEBUG]` 打印把 OAuth 重定向 Location 前 80 字符打进日志（URL 里含 `code=` 授权码）。
+- 以上全部移除；`AddCookieScreen` 请求头里写错的 `Accept-Encoding: <脏话>` 改为标准 `identity`。
+
+**后台线程直接操作 GUI**
+
+- `AddCookieScreen` 登录线程成功后直接 `AccountManagerScreen.addAccount(...)` + `displayGuiScreen(...)`；文件选择线程直接改 `TextBox` 文本与状态字符串。
+- `AddSessionIDScreen` 登录线程结束后直接 `CANCEL.run()` → `displayGuiScreen`。
+- 以上统一走 `MainThreadUtil.run` 回主线程；`text_to_render` / `cookie_string` / `statusMessage` 改 `volatile`（后台线程写、渲染线程读）。
+
+**验证**
+
+- Java 8 隔离 classpath：`ok=8245 / missing=35 / other=0`；`check_jar` 645 注册 / 0 缺失，19 道门禁全 0。
 
 ## 2026-12-19 — 移植：Duels Stats（RavenB4）+ 模块数 645（B34.6）
 

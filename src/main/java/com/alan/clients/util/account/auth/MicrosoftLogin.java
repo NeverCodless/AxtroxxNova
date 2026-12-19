@@ -86,18 +86,16 @@ public class MicrosoftLogin {
             String string4 = httpsURLConnection.getHeaderField("Location");
             string2 = string4 == null ? "" : MicrosoftLogin.queryParam(string4, "code");
             if (string2.isEmpty()) {
-                System.out.println("[DEBUG] Cookie->refresh got no code (HTTP " + httpsURLConnection.getResponseCode() + ", location=" + (string4 == null ? "null" : string4.substring(0, Math.min(80, string4.length()))) + ")");
+                // 不要把 Location 打进日志：redirect URL 里带 OAuth code
                 return "";
             }
             AuthTokenResponse authTokenResponse = gson.fromJson(Browser.postExternal("https://login.live.com/oauth20_token.srf", "client_id=ba89e6e0-8490-4a26-8746-f389a0d3ccc7&code=" + string2 + "&client_secret=" + formValue(CLIENT_SECRET) + "&grant_type=authorization_code&redirect_uri=http://localhost:8247", false), AuthTokenResponse.class);
             if (authTokenResponse == null || authTokenResponse.refresh_token == null || authTokenResponse.refresh_token.isEmpty()) {
-                System.out.println("[DEBUG] Cookie->refresh code exchange returned no refresh_token");
                 return "";
             }
             return authTokenResponse.refresh_token;
         }
         catch (Exception exception) {
-            System.out.println("[DEBUG] Cookie->refresh threw: " + String.valueOf(exception));
             return "";
         }
     }

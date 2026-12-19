@@ -8,6 +8,7 @@ import com.alan.clients.util.animation.Animation;
 import com.alan.clients.util.animation.Easing;
 import com.alan.clients.util.interfaces.InstanceAccess;
 import com.alan.clients.util.render.RenderUtil;
+import com.alan.clients.util.MainThreadUtil;
 import com.alan.clients.util.vector.Vector2d;
 import com.google.gson.Gson;
 import com.alan.clients.ui.menu.component.button.MenuButton;
@@ -47,8 +48,9 @@ public class AddCookieScreen extends GuiScreen implements InstanceAccess {
     private final MenuButton[] menuButtons = new MenuButton[4];
     private static TextBox usernameBox;
     private static GuiScreen reference;
-    private static String text_to_render = "Select file";
-    private static String[] cookie_string;
+    // 后台登录线程写、渲染线程读，必须 volatile 才能看到变化
+    private static volatile String text_to_render = "Select file";
+    private static volatile String[] cookie_string;
     private Animation animation;
     private static final Gson gson = new Gson();
     private static final Runnable TEXT_BOX_RUNNABLE = () -> usernameBox.setSelected(true);
@@ -75,9 +77,14 @@ public class AddCookieScreen extends GuiScreen implements InstanceAccess {
                 }
 
                 scanner.close();
-                usernameBox.bW(filedialog.getFile());
-                text_to_render = "Selected file!";
-                cookie_string = stringbuilder.toString().split("\n");
+                final String[] lines = stringbuilder.toString().split("\n");
+                final String fileName = filedialog.getFile();
+                cookie_string = lines;
+                // UI 控件只能在主线程改
+                MainThreadUtil.run(() -> {
+                    usernameBox.bW(fileName);
+                    text_to_render = "Selected file!";
+                });
             } catch (IOException ioexception) {
                 text_to_render = "Error (read)";
             }
@@ -95,7 +102,7 @@ public class AddCookieScreen extends GuiScreen implements InstanceAccess {
                         for (String s : cookie_string) {
                             String[] astring = s.split("\t");
                             if (astring.length < 7) {
-                                System.out.println("[DEBUG] Skipping malformed cookie line: " + s);
+                                // 格式不对的 cookie 行直接跳过
                             } else {
                                 String s1 = astring[0].startsWith(".") ? astring[0].substring(1) : astring[0];
                                 if ((s1.equals("live.com") || s1.endsWith(".live.com")) && !arraylist.contains(astring[5])) {
@@ -106,7 +113,6 @@ public class AddCookieScreen extends GuiScreen implements InstanceAccess {
                         }
 
                         StringBuilder stringbuilder1 = new StringBuilder(stringbuilder.substring(0, stringbuilder.length() - 2));
-                        System.out.println(stringbuilder1);
                         HttpsURLConnection httpsurlconnection = (HttpsURLConnection)new URL(
                                 "https://sisu.xboxlive.com/connect/XboxLive/?state=login&cobrandId=8058f65d-ce06-4c30-9559-473c9275a65d&tid=896928775&ru=https%3A%2F%2Fwww.minecraft.net%2Fen-us%2Flogin&aid=1142970254"
                             )
@@ -118,7 +124,7 @@ public class AddCookieScreen extends GuiScreen implements InstanceAccess {
                             "Accept",
                             "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7"
                         );
-                        httpsurlconnection.setRequestProperty("Accept-Encoding", "niggas");
+                        httpsurlconnection.setRequestProperty("Accept-Encoding", "identity");
                         httpsurlconnection.setRequestProperty("Accept-Language", "en-US;q=0.8");
                         httpsurlconnection.setRequestProperty(
                             "User-Agent", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/112.0.0.0 Safari/537.36"
@@ -185,14 +191,14 @@ public class AddCookieScreen extends GuiScreen implements InstanceAccess {
 
                         String s9 = MicrosoftLogin.extractRefreshTokenFromCookies(stringbuilder1.toString());
                         MicrosoftAccount aep = new MicrosoftAccount(f.name, f.aEZ, e.access_token, s9);
-                        System.out.println("Name: " + f.name + ", UUID: " + f.aEZ + ", AccessToken: " + e.access_token);
                         aep.se();
-                        System.out.println("[DEBUG] Proceeding to CANCEL_RUNNABLE");
-                        AccountManagerScreen.addAccount(aep);
-                        CANCEL_RUNNABLE.run();
+                        // 登录成功后的账号列表/切界面操作回主线程（当前在后台登录线程）
+                        MainThreadUtil.run(() -> {
+                            AccountManagerScreen.addAccount(aep);
+                            CANCEL_RUNNABLE.run();
+                        });
                     }
                 } catch (Exception exception) {
-                    System.out.println("[DEBUG] Exception during login: " + exception.getMessage());
                     text_to_render = "Invalid Account";
                 }
             }
