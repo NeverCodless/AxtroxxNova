@@ -94,7 +94,6 @@ public class Watchdog2LongJump extends Mode<LongJump>
             final double n2 = aEg.thePlayer.posY - this.startY;
             final double n3 = aEg.thePlayer.posZ - this.startZ;
             final double sqrt = Math.sqrt(n * n + n2 * n2 + n3 * n3);
-            ChatUtil.b(aEg.thePlayer.ae, new Object[0]);
             ChatUtil.c("Distance traveled: " + sqrt, new Object[0]);
             if (aEg.thePlayer.onGround) {
                 MoveUtil.stop();

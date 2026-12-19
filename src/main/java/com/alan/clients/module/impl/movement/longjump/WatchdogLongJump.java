@@ -112,7 +112,6 @@ public class WatchdogLongJump extends Mode<LongJump> {
                 } else if (aEg.thePlayer.isPotionActive(Potion.moveSpeed) && aEg.thePlayer.getActivePotionEffect(Potion.moveSpeed).amplifier + 1 == 1) {
                     MoveUtil.strafe(0.395);
                 } else {
-                    ChatUtil.b(MoveUtil.speed());
                     MoveUtil.strafe();
                 }
             }

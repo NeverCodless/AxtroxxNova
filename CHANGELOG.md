@@ -4,13 +4,28 @@
 
 | 项 | 值 |
 |---|---|
-| 版本 | `AxtroxxNova-B34.3`（小版本 0~9，满 10 归 0 且大版本 +1） |
+| 版本 | `AxtroxxNova-B34.4`（小版本 0~9，满 10 归 0 且大版本 +1） |
 | 注册模块 | 644（Forge；Nova 已冻结在 633） |
 | Nova 构建 | `./gradlew compileJava`（JDK21 / Gradle 9.6）通过 |
 | Forge 构建 | `./gradlew bundleForgeJar`（JDK17 / Gradle 7.6.4）通过 |
-| 产物 | `build/libs/AxtroxxNova-B34.3.jar`（102,054,103 B，含最小运行期依赖） |
+| 产物 | `build/libs/AxtroxxNova-B34.4.jar`（102,053,963 B，含最小运行期依赖） |
 | JVM 校验 | Java 8 隔离 classpath（仅 mod jar + MC/Forge 库）加载 ok=8243 / other=0；缺失 35 项全为外部平台 API（launchwrapper/FML/Bukkit/Bungee/Sponge/Velocity），无项目类缺失 |
 | 未验证 | 无图形环境，未跑真实 Forge 客户端 / Android(Pojav) / Windows / Linux |
+
+## 2026-12-19 — 清理：5 处残留调试输出打裸数字到聊天栏（B34.4）
+
+`ChatUtil.b` 会直接以客户端前缀打印到玩家聊天栏。5 处模块把调试数值写成了 `ChatUtil.b(...)`，每跳/关闭模块都会在聊天里刷一行裸数字（`ChatUtil.c` 已是空实现、`ChatUtil.d` 也有前缀，这几处却是 `b`）：
+
+- `VulcanLongJump`：`case 40` / `case 62` 各 `ChatUtil.b(aEg.thePlayer.motionY)`，每次跳跃弹两个浮点数；
+- `WatchdogLongJump`：tR==1 时 `ChatUtil.b(MoveUtil.speed())`；
+- `Watchdog6TickSpeed.onDisable`：`ChatUtil.b(aEg.thePlayer.ae)`（关闭时打一个数字）；
+- `Watchdog2LongJump.onDisable`：`ChatUtil.b(aEg.thePlayer.ae, new Object[0])`。
+
+全部移除。核对 `ChatUtil.b` 其余调用：`AxtroxxBalanceTimerAbuseDisabler` 的 `Balance:` 有 `display` 开关控制、`FlagDetector`/`StrongholdFinder` 等为功能提示，保留。
+
+**验证**
+
+- Java 8 隔离 classpath：`ok=8243 / missing=35 / other=0`；`check_jar` 644 注册 / 0 缺失，19 道门禁全 0。
 
 ## 2026-12-19 — 修复：3 个模块的静态标志关闭时不复位（B34.3）
 

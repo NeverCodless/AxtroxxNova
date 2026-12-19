@@ -44,11 +44,9 @@ public final class VulcanLongJump extends Mode<LongJump> {
                 aEg.thePlayer.motionY += 0.04;
                 break;
             case 40:
-                ChatUtil.b(aEg.thePlayer.motionY);
                 aEg.thePlayer.motionY = -0.09800000190735147;
                 break;
             case 62:
-                ChatUtil.b(aEg.thePlayer.motionY);
                 var1x.setOnGround(true);
                 aEg.thePlayer.onGround = true;
                 aEg.thePlayer.jump();

@@ -292,7 +292,6 @@ public class Watchdog6TickSpeed extends Mode<Speed> {
             double d1 = aEg.thePlayer.posY - this.startPosY;
             double d2 = aEg.thePlayer.posZ - this.startPosZ;
             double d3 = Math.sqrt(d0 * d0 + d1 * d1 + d2 * d2);
-            ChatUtil.b(aEg.thePlayer.ae);
             ChatUtil.c("Distance traveled: " + d3);
             if (aEg.thePlayer.onGround) {
                 MoveUtil.stop();
