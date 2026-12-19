@@ -111,6 +111,8 @@ public class AddCookieScreen extends GuiScreen implements InstanceAccess {
                                 "https://sisu.xboxlive.com/connect/XboxLive/?state=login&cobrandId=8058f65d-ce06-4c30-9559-473c9275a65d&tid=896928775&ru=https%3A%2F%2Fwww.minecraft.net%2Fen-us%2Flogin&aid=1142970254"
                             )
                             .openConnection();
+                        httpsurlconnection.setConnectTimeout(5000);
+                        httpsurlconnection.setReadTimeout(8000);
                         httpsurlconnection.setRequestMethod("GET");
                         httpsurlconnection.setRequestProperty(
                             "Accept",
@@ -125,6 +127,8 @@ public class AddCookieScreen extends GuiScreen implements InstanceAccess {
                         httpsurlconnection.connect();
                         String s2 = httpsurlconnection.getHeaderField("Location").replaceAll(" ", "%20");
                         HttpsURLConnection httpsurlconnection1 = (HttpsURLConnection)new URL(s2).openConnection();
+                        httpsurlconnection1.setConnectTimeout(5000);
+                        httpsurlconnection1.setReadTimeout(8000);
                         httpsurlconnection1.setRequestMethod("GET");
                         httpsurlconnection1.setRequestProperty(
                             "Accept",
@@ -140,6 +144,8 @@ public class AddCookieScreen extends GuiScreen implements InstanceAccess {
                         httpsurlconnection1.connect();
                         String s3 = httpsurlconnection1.getHeaderField("Location");
                         HttpsURLConnection httpsurlconnection2 = (HttpsURLConnection)new URL(s3).openConnection();
+                        httpsurlconnection2.setConnectTimeout(5000);
+                        httpsurlconnection2.setReadTimeout(8000);
                         httpsurlconnection2.setRequestMethod("GET");
                         httpsurlconnection2.setRequestProperty(
                             "Accept",

@@ -4,13 +4,28 @@
 
 | 项 | 值 |
 |---|---|
-| 版本 | `AxtroxxNova-B34.0`（小版本 0~9，满 10 归 0 且大版本 +1） |
+| 版本 | `AxtroxxNova-B34.1`（小版本 0~9，满 10 归 0 且大版本 +1） |
 | 注册模块 | 644（Forge；Nova 已冻结在 633） |
 | Nova 构建 | `./gradlew compileJava`（JDK21 / Gradle 9.6）通过 |
 | Forge 构建 | `./gradlew bundleForgeJar`（JDK17 / Gradle 7.6.4）通过 |
-| 产物 | `build/libs/AxtroxxNova-B34.0.jar`（102,053,305 B，含最小运行期依赖） |
+| 产物 | `build/libs/AxtroxxNova-B34.1.jar`（102,053,987 B，含最小运行期依赖） |
 | JVM 校验 | Java 8 隔离 classpath（仅 mod jar + MC/Forge 库）加载 ok=8243 / other=0；缺失 35 项全为外部平台 API（launchwrapper/FML/Bukkit/Bungee/Sponge/Velocity），无项目类缺失 |
 | 未验证 | 无图形环境，未跑真实 Forge 客户端 / Android(Pojav) / Windows / Linux |
+
+## 2026-12-19 — 修复：13 处网络请求缺超时会永久阻塞线程（B34.1）
+
+`HttpURLConnection`/`HttpsURLConnection` 默认 connect/read timeout 都是 **0（无限等待）**。域名被墙/丢包/对端不响应时，调用线程会一直卡在连接或读取上：
+
+- 账号界面（`AddCookieScreen` 3 处）是 daemon 线程，但界面会一直停在“加载中”；
+- `MicrosoftLogin` / `MicrosoftCookieAuth` / `DynamicAccountApi` / `UsernameGenerator` / `SkinUtil` 的登录/换肤请求失败后无法进入错误分支；
+- `NetworkUtil.requestLine` / `NetworkUtil.aY` / `Browser.postExternal` / `Browser.getBearerResponse` 是所有 HTTP 工具函数的入口，卡住会连带阻塞调用方；
+- `Script` 远程下载、`SignatureCheck` 启动校验（`URL.openStream()` 同样无超时）此前只修了守护线程，线程仍会永远滞留。
+
+统一补 `setConnectTimeout(5000)` + `setReadTimeout(8000)`（`SignatureCheck` 改为先 `openConnection()` 设置再 `getInputStream()`）。修复后全仓再无裸 `openConnection()`；Spotify 模块原有 4000/6000 超时保持不变。
+
+**验证**
+
+- Java 8 隔离 classpath：`ok=8243 / missing=35 / other=0`；`check_jar` 644 注册 / 0 缺失，19 道门禁全 0。
 
 ## 2026-12-19 — 修复：血条百分比除零 + 大版本汇总（B34.0）
 

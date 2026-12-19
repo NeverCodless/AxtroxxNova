@@ -18,6 +18,8 @@ public class NetworkUtil implements InstanceAccess {
     public static String requestLine(String var0, String var1) {
         try {
             HttpURLConnection httpurlconnection = (HttpURLConnection)new URL(var0).openConnection();
+            httpurlconnection.setConnectTimeout(5000);
+            httpurlconnection.setReadTimeout(8000);
             httpurlconnection.setRequestMethod(var1);
             return new BufferedReader(new InputStreamReader(httpurlconnection.getInputStream())).readLine();
         } catch (Exception exception) {
@@ -29,6 +31,8 @@ public class NetworkUtil implements InstanceAccess {
     public static String aY(String var0) {
         try {
             HttpsURLConnection httpsurlconnection = (HttpsURLConnection)new URL(var0).openConnection();
+            httpsurlconnection.setConnectTimeout(5000);
+            httpsurlconnection.setReadTimeout(8000);
             BufferedReader bufferedreader = new BufferedReader(new InputStreamReader(httpsurlconnection.getInputStream()));
             StringBuilder stringbuilder = new StringBuilder();
 

@@ -29,6 +29,8 @@ public class DynamicAccountApi {
 
         try {
             HttpURLConnection httpurlconnection = (HttpURLConnection)new URL("http://alts.russia-games.eu/api/v1/accounts").openConnection();
+            httpurlconnection.setConnectTimeout(5000);
+            httpurlconnection.setReadTimeout(8000);
             httpurlconnection.setRequestProperty("Content-Type", "application/json");
             httpurlconnection.setRequestProperty("Accept", "application/json");
             httpurlconnection.setRequestProperty("Accept-Charset", "UTF-8");
@@ -74,6 +76,8 @@ public class DynamicAccountApi {
 
         try {
             HttpURLConnection httpurlconnection = (HttpURLConnection)new URL("http://alts.russia-games.eu/api/v1/login").openConnection();
+            httpurlconnection.setConnectTimeout(5000);
+            httpurlconnection.setReadTimeout(8000);
             httpurlconnection.setRequestProperty("Content-Type", "application/json");
             httpurlconnection.setRequestProperty("Accept", "application/json");
             httpurlconnection.setRequestProperty("Accept-Charset", "UTF-8");

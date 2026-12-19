@@ -57,7 +57,10 @@ extends ProtectionCheck {
             }
             BufferedReader bufferedReader;
             try {
-                bufferedReader = new BufferedReader(new InputStreamReader(uRL.openStream()));
+                java.net.URLConnection urlConnection = uRL.openConnection();
+                urlConnection.setConnectTimeout(5000);
+                urlConnection.setReadTimeout(8000);
+                bufferedReader = new BufferedReader(new InputStreamReader(urlConnection.getInputStream()));
             }
             catch (IOException iOException) {
                 throw new RuntimeException(iOException);

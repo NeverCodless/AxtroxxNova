@@ -15,6 +15,8 @@ public class Browser {
     public static String postExternal(String var0, String var1, boolean var2) {
         try {
             HttpsURLConnection httpsurlconnection = (HttpsURLConnection)new URL(var0).openConnection();
+            httpsurlconnection.setConnectTimeout(5000);
+            httpsurlconnection.setReadTimeout(8000);
             httpsurlconnection.addRequestProperty(
                 "User-Agent", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/102.0.0.0 Safari/537.36"
             );
@@ -57,6 +59,8 @@ public class Browser {
     public static String getBearerResponse(String var0, String var1) {
         try {
             HttpsURLConnection httpsurlconnection = (HttpsURLConnection)new URL(var0).openConnection();
+            httpsurlconnection.setConnectTimeout(5000);
+            httpsurlconnection.setReadTimeout(8000);
             httpsurlconnection.addRequestProperty(
                 "User-Agent", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/102.0.0.0 Safari/537.36"
             );

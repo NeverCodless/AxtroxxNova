@@ -175,6 +175,8 @@ public final class MicrosoftCookieAuth {
 
     private static HttpsURLConnection w(String var0, String var1) throws java.io.IOException {
         HttpsURLConnection httpsurlconnection = (HttpsURLConnection)new URL(var0).openConnection();
+        httpsurlconnection.setConnectTimeout(5000);
+        httpsurlconnection.setReadTimeout(8000);
         httpsurlconnection.setRequestMethod("GET");
         httpsurlconnection.setRequestProperty("Accept", "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8");
         httpsurlconnection.setRequestProperty("User-Agent", "Mozilla/5.0");

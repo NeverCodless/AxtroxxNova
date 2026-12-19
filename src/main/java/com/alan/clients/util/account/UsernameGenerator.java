@@ -83,6 +83,8 @@ public class UsernameGenerator {
         try {
             HttpsURLConnection httpsurlconnection = (HttpsURLConnection)new URL("https://raw.githubusercontent.com/jeanphorn/wordlist/master/usernames.txt")
                 .openConnection();
+            httpsurlconnection.setConnectTimeout(5000);
+            httpsurlconnection.setReadTimeout(8000);
             httpsurlconnection.addRequestProperty("User-Agent", "Mozilla/5.0");
             int i = httpsurlconnection.getResponseCode();
             boolean flag = i / 100 != 2 && i / 100 != 3;

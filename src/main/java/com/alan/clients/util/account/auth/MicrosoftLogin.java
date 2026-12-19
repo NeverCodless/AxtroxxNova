@@ -76,6 +76,8 @@ public class MicrosoftLogin {
         try {
             String string2;
             HttpsURLConnection httpsURLConnection = (HttpsURLConnection)new URL("https://login.live.com/oauth20_authorize.srf?client_id=ba89e6e0-8490-4a26-8746-f389a0d3ccc7&client_secret=" + formValue(CLIENT_SECRET) + "&response_type=code&redirect_uri=http://localhost:8247&scope=XboxLive.signin%20offline_access&prompt=none").openConnection();
+            httpsURLConnection.setConnectTimeout(5000);
+            httpsURLConnection.setReadTimeout(8000);
             httpsURLConnection.setRequestMethod("GET");
             httpsURLConnection.setRequestProperty("User-Agent", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/112.0.0.0 Safari/537.36");
             httpsURLConnection.setRequestProperty("Cookie", string);
