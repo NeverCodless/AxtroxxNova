@@ -4,13 +4,25 @@
 
 | 项 | 值 |
 |---|---|
-| 版本 | `AxtroxxNova-B33.5`（小版本 0~9，满 10 归 0 且大版本 +1） |
+| 版本 | `AxtroxxNova-B33.6`（小版本 0~9，满 10 归 0 且大版本 +1） |
 | 注册模块 | 641（Forge；Nova 已冻结在 633） |
 | Nova 构建 | `./gradlew compileJava`（JDK21 / Gradle 9.6）通过 |
 | Forge 构建 | `./gradlew bundleForgeJar`（JDK17 / Gradle 7.6.4）通过 |
-| 产物 | `build/libs/AxtroxxNova-B33.5.jar`（102,048,820 B，含最小运行期依赖） |
+| 产物 | `build/libs/AxtroxxNova-B33.6.jar`（102,048,852 B，含最小运行期依赖） |
 | JVM 校验 | Java 8 隔离 classpath（仅 mod jar + MC/Forge 库）加载 ok=8243 / other=0；缺失 35 项全为外部平台 API（launchwrapper/FML/Bukkit/Bungee/Sponge/Velocity），无项目类缺失 |
 | 未验证 | 无图形环境，未跑真实 Forge 客户端 / Android(Pojav) / Windows / Linux |
+
+## 2026-12-19 — 修复：UserLookupComponent 跨线程写与字符串引用比较（B33.6）
+
+`UserLookupComponent` 的玩家名查询队列有三个真实缺陷：
+
+- `aZ()`（主线程 TickEvent 调用）在发包后把 `pending` 重置成 `new ArrayList<>()`，但收包监听器在 **Netty 线程**仍会往 `pending` 里 `add`（`c()` 的 else 分支）。原来的 `CopyOnWriteArrayList` 被换成普通 `ArrayList` 后，跨线程读写不再安全。重置仍用 `CopyOnWriteArrayList`，并在 `aZ()` 里取快照引用后再遍历/替换。
+- `pending.get(0) != ""` 是字符串**引用比较**（恒为真，空串判定的意图完全失效）。改为 `!snapshot.get(0).isEmpty()`。
+- `dc`/`known`/`pending` 均会在主线程（切服/清队列）重新赋值、被 Netty 线程读取，字段缺 `volatile`，可能读到旧引用。三个字段补 `volatile`。
+
+**验证**
+
+- Java 8 隔离 classpath：`ok=8242 / missing=35 / other=0`；`check_jar` 643 注册 / 0 缺失，18 道门禁全 0。
 
 ## 2026-12-19 — 性能修复：Extinguish 每 tick 全量扫描火方块（B33.5）
 

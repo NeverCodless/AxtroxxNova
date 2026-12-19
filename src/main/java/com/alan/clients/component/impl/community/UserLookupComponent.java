@@ -25,9 +25,11 @@ import rip.vantage.commons.packet.impl.server.community.S2CPacketUserData;
 import rip.vantage.network.core.VantageNetwork;
 
 public class UserLookupComponent extends Component implements InstanceAccess {
-    public static java.util.concurrent.ConcurrentHashMap<String, ClientUser> dc = new java.util.concurrent.ConcurrentHashMap<>();
-    public static Set<String> known = java.util.concurrent.ConcurrentHashMap.newKeySet();
-    public static List<String> pending = new java.util.concurrent.CopyOnWriteArrayList<>();
+    /** 主线程（切服）重赋值、Netty 线程读；必须 volatile 保证可见性。 */
+    public static volatile java.util.concurrent.ConcurrentHashMap<String, ClientUser> dc = new java.util.concurrent.ConcurrentHashMap<>();
+    public static volatile Set<String> known = java.util.concurrent.ConcurrentHashMap.newKeySet();
+    /** Netty 线程（收包监听器）add、主线程（TickEvent）消费并重赋值；重赋值后仍须是线程安全列表。 */
+    public static volatile List<String> pending = new java.util.concurrent.CopyOnWriteArrayList<>();
     @EventLink
     public final Listener<ServerJoinEvent> onServerJoin = var0 -> {
         dc = new java.util.concurrent.ConcurrentHashMap<>();
@@ -143,10 +145,12 @@ public class UserLookupComponent extends Component implements InstanceAccess {
     }
 
     public static void aZ() {
-        if (!pending.isEmpty() && pending.get(0) != "") {
-            String s1 = "[\"" + String.join("\", \"", pending) + "\"]";
+        List<String> snapshot = pending;
+        if (!snapshot.isEmpty() && !snapshot.get(0).isEmpty()) {
+            String s1 = "[\"" + String.join("\", \"", snapshot) + "\"]";
             VantageNetwork.aKB().aKK().sendMessage(new C2SPacketUserLookup(s1).aJk());
-            pending = new ArrayList<>();
+            // 不能换回普通 ArrayList：收包监听器在 Netty 线程仍会往 pending 里 add
+            pending = new java.util.concurrent.CopyOnWriteArrayList<>();
         }
     }
 
