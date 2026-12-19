@@ -7,12 +7,13 @@ import com.alan.clients.util.file.account.AccountFile;
 import com.alan.clients.util.account.AltAccount;
 import com.alan.clients.util.account.localts.LocaltsOrderStore;
 import java.io.File;
-import java.util.ArrayList;
 import java.util.List;
+import java.util.concurrent.CopyOnWriteArrayList;
 
 public class AltManager {
     public static final File ALT_DIRECTORY = new File(FileManager.DIRECTORY, "alts");
-    private final List<AltAccount> accounts = new ArrayList<>();
+    // 账号列表会被后台登录线程遍历（MicrosoftCookieAuth），同时主线程在增删：普通 ArrayList 会并发 CME
+    private final List<AltAccount> accounts = new CopyOnWriteArrayList<>();
 
     public AltManager() {
     }

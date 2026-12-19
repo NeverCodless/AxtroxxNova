@@ -4,13 +4,27 @@
 
 | 项 | 值 |
 |---|---|
-| 版本 | `AxtroxxNova-B34.7`（小版本 0~9，满 10 归 0 且大版本 +1） |
+| 版本 | `AxtroxxNova-B34.8`（小版本 0~9，满 10 归 0 且大版本 +1） |
 | 注册模块 | 645（Forge；Nova 已冻结在 633） |
 | Nova 构建 | `./gradlew compileJava`（JDK21 / Gradle 9.6）通过 |
 | Forge 构建 | `./gradlew bundleForgeJar`（JDK17 / Gradle 7.6.4）通过 |
-| 产物 | `build/libs/AxtroxxNova-B34.7.jar`（102,060,468 B，含最小运行期依赖） |
+| 产物 | `build/libs/AxtroxxNova-B34.8.jar`（102,060,858 B，含最小运行期依赖） |
 | JVM 校验 | Java 8 隔离 classpath（仅 mod jar + MC/Forge 库）加载 ok=8243 / other=0；缺失 35 项全为外部平台 API（launchwrapper/FML/Bukkit/Bungee/Sponge/Velocity），无项目类缺失 |
 | 未验证 | 无图形环境，未跑真实 Forge 客户端 / Android(Pojav) / Windows / Linux |
+
+## 2026-12-19 — 修复：Localts 订单自动登录跨线程改会话/账号列表（B34.8）
+
+`AddLocaltsScreen` 的 `openDelivery` 在 Localts 守护线程（"Localts latest order thread"）里调用 `MicrosoftCookieAuth.a(...)`，后者直接做了三件只能在主线程做的事：
+
+- `Minecraft.getMinecraft().setSession(new Session(...))` —— 跨线程切会话；
+- `AccountManagerScreen.addAccount(...)` —— 跨线程改账号列表并触发保存；
+- 遍历 `AltManager.getAccounts()`（普通 `ArrayList`），同时主线程可能在增删账号 → 并发 `ConcurrentModificationException`。
+
+修复：`MicrosoftCookieAuth` 里 `setSession` 与 `addAccount` 包 `MainThreadUtil.run` 回主线程（网络请求仍留在后台，不影响界面）；`AltManager.accounts` 改为 `CopyOnWriteArrayList`（兼容现有 clear/add/迭代写法），后台遍历不再与主线程写冲突。
+
+**验证**
+
+- Java 8 隔离 classpath：`ok=8245 / missing=35 / other=0`；`check_jar` 645 注册 / 0 缺失，19 道门禁全 0。
 
 ## 2026-12-19 — 修复：账号登录界面凭证打印与后台线程切界面（B34.7）
 

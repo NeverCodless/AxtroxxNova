@@ -13,6 +13,7 @@ import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.alan.clients.util.account.AltAccount;
+import com.alan.clients.util.MainThreadUtil;
 import java.net.URL;
 import java.net.URLDecoder;
 import java.nio.charset.StandardCharsets;
@@ -52,7 +53,9 @@ public final class MicrosoftCookieAuth {
                         LoginData d = flag ? bs(s1) : MicrosoftLogin.loginMarketplaceRefreshToken(s2);
                         if (d != null && d.sm()) {
                             if (s.isEmpty()) {
-                                Minecraft.getMinecraft().setSession(new Session(d.aCj, d.aEL, d.aEX, "mojang"));
+                                // 调用方可能是后台线程（Localts 订单线程），切会话与加账号必须回主线程
+                                final Session newSession = new Session(d.aCj, d.aEL, d.aEX, "mojang");
+                                MainThreadUtil.run(() -> Minecraft.getMinecraft().setSession(newSession));
                                 s = d.aCj;
                             }
 
@@ -60,7 +63,8 @@ public final class MicrosoftCookieAuth {
                             if (s3.isEmpty() || hashset.add(s3)) {
                                 String s4 = flag ? d.aCj : v(bq(s1), d.aCj);
                                 String s5 = flag ? (d.aEY == null ? "" : d.aEY) : s2;
-                                AccountManagerScreen.addAccount(new MicrosoftAccount(s4, d.aEL, d.aEX, s5));
+                                final MicrosoftAccount newAccount = new MicrosoftAccount(s4, d.aEL, d.aEX, s5);
+                                MainThreadUtil.run(() -> AccountManagerScreen.addAccount(newAccount));
                                 i++;
                             }
                         }
