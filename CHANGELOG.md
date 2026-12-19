@@ -4,13 +4,36 @@
 
 | 项 | 值 |
 |---|---|
-| 版本 | `AxtroxxNova-B34.9`（小版本 0~9，满 10 归 0 且大版本 +1） |
+| 版本 | `AxtroxxNova-B35.0`（小版本 0~9，满 10 归 0 且大版本 +1） |
 | 注册模块 | 645（Forge；Nova 已冻结在 633） |
 | Nova 构建 | `./gradlew compileJava`（JDK21 / Gradle 9.6）通过 |
 | Forge 构建 | `./gradlew bundleForgeJar`（JDK17 / Gradle 7.6.4）通过 |
-| 产物 | `build/libs/AxtroxxNova-B34.9.jar`（102,060,960 B，含最小运行期依赖） |
+| 产物 | `build/libs/AxtroxxNova-B35.0.jar`（102,060,960 B，含最小运行期依赖） |
 | JVM 校验 | Java 8 隔离 classpath（仅 mod jar + MC/Forge 库）加载 ok=8243 / other=0；缺失 35 项全为外部平台 API（launchwrapper/FML/Bukkit/Bungee/Sponge/Velocity），无项目类缺失 |
 | 未验证 | 无图形环境，未跑真实 Forge 客户端 / Android(Pojav) / Windows / Linux |
+
+## 2026-12-19 — 大版本汇总（B35.0）
+
+本周期（B34.1–B34.9）主要修账号/网络链路的安全与线程问题，并补了一个移植模块。**当前 645 注册模块、19 道门禁**。
+
+**凭证外泄修复**
+- B34.7：`AddCookieScreen` 移除 **access token 明文**、live.com 认证 Cookie 串、DEBUG 打印；`MicrosoftLogin` 移除含 OAuth `code` 的 Location 日志；改正错误 `Accept-Encoding` 头。
+
+**账号/网络线程安全**
+- B34.8：`MicrosoftCookieAuth` 的 `setSession`/`addAccount` 走 `MainThreadUtil.run`；`AltManager.accounts` 改 `CopyOnWriteArrayList`。
+- B34.9：`AddCrackedScreen` 用户名生成线程改 UI 走主线程；`AddLocaltsScreen` `isPurchasing` 主线程占位消除重复下单竞态。
+- B34.7：`AddCookieScreen`/`AddSessionIDScreen` 后台线程切界面回主线程，`text_to_render`/`cookie_string`/`statusMessage` 改 volatile。
+
+**功能/健壮性**
+- B34.1：13 处 `openConnection()` 补 connect 5s / read 8s 超时（账号、皮肤、HTTP 工具、Script 下载、SignatureCheck）。
+- B34.2：IRC 服务端 `product` 字段越界索引 `VantageClient.values()` 导致消息丢失。
+- B34.3：WatchdogSpeed/WatchdogBypass/WatchdogDisabler 静态标志关闭不复位（跨模块泄露）。
+- B34.4：清理 5 处 `ChatUtil.b` 裸数字调试输出。
+- B34.5：2 条玩法提示被 `ChatUtil.c` 空实现吞掉，改 `ChatUtil.b`。
+- 验证：`check_jar` 645 注册 / 0 缺失，19 道门禁全 0；Java 8 隔离 classpath `ok=8245 / other=0`。
+
+**B34.1 – B34.9 移植**
+- B34.6：**Duels Stats（RavenB4）** → `DuelsStatsRavenB4`：决斗开局查对手 plancke 战绩（7 种模式、威胁等级、可发队伍聊天）；参考源 `get()` 是空桩，补了带超时的 HTTP 实现与守护线程抓取。模块数 644 → **645**。
 
 ## 2026-12-19 — 修复：AddCrackedScreen 后台线程改 UI + Localts 重复下单竞态（B34.9）
 
