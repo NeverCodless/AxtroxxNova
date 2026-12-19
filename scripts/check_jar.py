@@ -529,6 +529,48 @@ def main() -> None:
                 if refs == 0:
                     unregistered_components.append(f)
 
+    # 门禁 19：PacketReceive/Send 监听器在 Netty 线程派发，直接 add/put/clear 非并发集合字段会并发损坏
+    netty_plain_collections = []
+    plain_field = re.compile(r'(?:private|protected|public)\s+(?:static\s+)?(?:final\s+)?(ArrayList|HashMap|HashSet|LinkedList|List|Map|Set)<[^>]*>\s+(\w+)\s*=')
+    packet_listener = re.compile(r'Listener<\s*Packet(?:Receive|Send)Event\s*>\s+\w+\s*=\s*\w+\s*->\s*\{')
+    for scan_root in (IMPL, COMPONENTS):
+        for dirpath, _, filenames in os.walk(scan_root):
+            for f in filenames:
+                if not f.endswith(".java"):
+                    continue
+                text = open(os.path.join(dirpath, f), encoding="utf-8", errors="ignore").read()
+                if "PacketReceiveEvent" not in text and "PacketSendEvent" not in text:
+                    continue
+                names = []
+                for fm in plain_field.finditer(text):
+                    decl_end = text.find(";", fm.start())
+                    decl = text[fm.start():decl_end + 1 if decl_end >= 0 else len(text)]
+                    if "Concurrent" in decl or "synchronized" in decl:
+                        continue
+                    names.append(fm.group(2))
+                if not names:
+                    continue
+                for lm in packet_listener.finditer(text):
+                    pos = text.find("{", lm.end() - 1)
+                    if pos < 0:
+                        continue
+                    depth = 0
+                    j = pos
+                    while j < len(text):
+                        if text[j] == "{":
+                            depth += 1
+                        elif text[j] == "}":
+                            depth -= 1
+                            if depth == 0:
+                                break
+                        j += 1
+                    body = text[pos:j]
+                    if "MainThreadUtil.run" in body:
+                        continue
+                    for name in names:
+                        if re.search(r'(?:this\.)?' + re.escape(name) + r'\.(?:add|put|remove|clear|removeIf)\s*\(', body):
+                            netty_plain_collections.append(f"{f}: {name}")
+
     print(f"registered={len(registered)} missing_in_jar={len(missing)} impl_classes_in_jar={impl_count} "
           f"aliases={len(aliases)} duplicate_aliases={len(dup)} bad_bounds={len(num_bad)} bad_mode_default={len(mode_bad)} "
           f"missing_module_info={len(missing_info)} netty_player_writes={len(netty_writes)} "
@@ -538,7 +580,8 @@ def main() -> None:
           f"enable_player_deref={len(enable_deref)} static_visibility={len(static_vis)} "
           f"desc_mismatch={len(desc_mismatch)} gl_unbalanced={len(gl_unbalanced)} "
           f"gl_state_leak={len(gl_state_leak)} non_daemon_threads={len(non_daemon)} "
-          f"unregistered_components={len(unregistered_components)}")
+          f"unregistered_components={len(unregistered_components)} "
+          f"netty_plain_collections={len(netty_plain_collections)}")
     if missing:
         print("MISSING: " + ", ".join(missing[:30]))
     for d in dup[:10]:
@@ -573,12 +616,14 @@ def main() -> None:
         print("NON_DAEMON_THREAD: " + d)
     for d in unregistered_components[:10]:
         print("UNREGISTERED_COMPONENT: " + d)
+    for d in netty_plain_collections[:10]:
+        print("NETTY_PLAIN_COLLECTION: " + d)
     # 门禁 11-17 之前只打印不参与退出码，等于没设门禁；这里全部纳入
     if (missing or dup or num_bad or mode_bad or missing_info or netty_writes or dup_setting
             or bad_step or dup_first or missing_desc or missing_locale or missing_category
             or dead_settings or bad_category or hud_no_hidegui or mode_no_tostring
             or enable_deref or static_vis or desc_mismatch or gl_unbalanced or gl_state_leak
-            or non_daemon or unregistered_components):
+            or non_daemon or unregistered_components or netty_plain_collections):
         raise SystemExit(1)
 
 

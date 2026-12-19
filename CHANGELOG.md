@@ -4,13 +4,31 @@
 
 | 项 | 值 |
 |---|---|
-| 版本 | `AxtroxxNova-B33.6`（小版本 0~9，满 10 归 0 且大版本 +1） |
+| 版本 | `AxtroxxNova-B33.7`（小版本 0~9，满 10 归 0 且大版本 +1） |
 | 注册模块 | 641（Forge；Nova 已冻结在 633） |
 | Nova 构建 | `./gradlew compileJava`（JDK21 / Gradle 9.6）通过 |
 | Forge 构建 | `./gradlew bundleForgeJar`（JDK17 / Gradle 7.6.4）通过 |
-| 产物 | `build/libs/AxtroxxNova-B33.6.jar`（102,048,852 B，含最小运行期依赖） |
+| 产物 | `build/libs/AxtroxxNova-B33.7.jar`（102,049,174 B，含最小运行期依赖） |
 | JVM 校验 | Java 8 隔离 classpath（仅 mod jar + MC/Forge 库）加载 ok=8243 / other=0；缺失 35 项全为外部平台 API（launchwrapper/FML/Bukkit/Bungee/Sponge/Velocity），无项目类缺失 |
 | 未验证 | 无图形环境，未跑真实 Forge 客户端 / Android(Pojav) / Windows / Linux |
+
+## 2026-12-19 — 修复：AntiBotAugustus 集合跨线程写 + 新增门禁 19（B33.7）
+
+`AntiBotAugustus` 的 7 个判定集合（`bots`/`temporaryBots`/`grounded`/`swung`/`soundPlayers`/`heldItems`/`armored`）都是普通 `HashSet`，但：
+
+- `PacketReceiveEvent` 监听器在 **Netty 线程**往 `soundPlayers` 里 `add`，收到 `S07PacketRespawn` 时还直接 `clear()` 全部集合；
+- 主线程 `PreUpdateEvent` 每 5 tick 遍历、`add`/`removeIf` 这些集合；
+- 静态 `isBot()` 还会被 KillAura 等模块从任意线程 `contains`。
+
+并发读写普通 `HashSet` 会抛 `ConcurrentModificationException`，重则把桶链表写坏。全部改为 `ConcurrentHashMap.newKeySet()`；Netty 线程里的 `getClosestPlayer`（遍历 `playerEntities`）与 `clear()` 也改走 `MainThreadUtil.run` 回主线程执行。
+
+**新增门禁 19：`netty_plain_collections`**
+
+扫描 `module/impl` 与 `component/impl`：收包监听器块体内若直接 `add/put/remove/clear/removeIf` 非并发集合字段（声明未含 `Concurrent`/`synchronized` 且未包 `MainThreadUtil.run`）即报错。负向测试：注入临时模块能命中并 `exit=1`，移除后归零。首跑全 0（另 3 个候选字段确认初始化本就是并发集合）。
+
+**验证**
+
+- Java 8 隔离 classpath：`ok=8242 / missing=35 / other=0`；`check_jar` 643 注册 / 0 缺失，**19 道门禁**全 0。
 
 ## 2026-12-19 — 修复：UserLookupComponent 跨线程写与字符串引用比较（B33.6）
 
