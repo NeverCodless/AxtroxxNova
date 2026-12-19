@@ -342,6 +342,9 @@ extends Mode<InventoryMove> {
 
     @Override
     public void onDisable() {
+        // 静态标志会被 WatchdogSpeed 跨模块读取：半路关闭时不清会一直当成“正在点背包”
+        inventoryClicking = false;
+        chestOpenConfirmed = false;
         // 打开背包时会强制松开疾跑/跳跃键，关闭时按物理输入还原
         if (aEg.gameSettings != null) {
             if (aEg.gameSettings.cgG != null) {

@@ -4,13 +4,27 @@
 
 | 项 | 值 |
 |---|---|
-| 版本 | `AxtroxxNova-B34.2`（小版本 0~9，满 10 归 0 且大版本 +1） |
+| 版本 | `AxtroxxNova-B34.3`（小版本 0~9，满 10 归 0 且大版本 +1） |
 | 注册模块 | 644（Forge；Nova 已冻结在 633） |
 | Nova 构建 | `./gradlew compileJava`（JDK21 / Gradle 9.6）通过 |
 | Forge 构建 | `./gradlew bundleForgeJar`（JDK17 / Gradle 7.6.4）通过 |
-| 产物 | `build/libs/AxtroxxNova-B34.2.jar`（102,054,071 B，含最小运行期依赖） |
+| 产物 | `build/libs/AxtroxxNova-B34.3.jar`（102,054,103 B，含最小运行期依赖） |
 | JVM 校验 | Java 8 隔离 classpath（仅 mod jar + MC/Forge 库）加载 ok=8243 / other=0；缺失 35 项全为外部平台 API（launchwrapper/FML/Bukkit/Bungee/Sponge/Velocity），无项目类缺失 |
 | 未验证 | 无图形环境，未跑真实 Forge 客户端 / Android(Pojav) / Windows / Linux |
+
+## 2026-12-19 — 修复：3 个模块的静态标志关闭时不复位（B34.3）
+
+`public static` 标志被其它模块跨模块读取，模块半路关闭时停在旧值会一直影响别的模块：
+
+- `WatchdogSpeed`：`damageBoostEnabled` / `damageStrafeEnabled` 只在 `PreMotionEvent` 里按设置覆写，`onDisable` 不复位；`WatchdogVelocity` / `VulcanVelocity` 读这两个标志决定击退处理。关闭 WatchdogSpeed 后若停在 `true`，速度模块会一直按 damageBoost 分支走。`pendingToggle` 同理。三个标志在 `onDisable` 清 false。
+- `WatchdogBypass`：`inventoryClicking` 被 `WatchdogSpeed` 跨模块读取（判断“是否正在点背包”）。开着背包点击时切换/关闭模块，`inventoryClicking` 永远停在 `true`，WatchdogSpeed 一直当成背包打开状态。`onDisable` 补清 `inventoryClicking` / `chestOpenConfirmed`。
+- `WatchdogDisabler`：`onDisable` 是个空的 `if (this.motionTicks != 1) {}`，`jumpExploitActive` / `shouldJump` / `sentPlacement` / 计数都不复位，半路关闭后重开状态错乱。全部清零。
+
+同批扫出的其余静态字段（`SQRT3/5`、`cachedOpacity`、`moveTicks` 等）确认为常量或已在别处复位，不动。
+
+**验证**
+
+- Java 8 隔离 classpath：`ok=8243 / missing=35 / other=0`；`check_jar` 644 注册 / 0 缺失，19 道门禁全 0。
 
 ## 2026-12-19 — 修复：IRC 服务端 product 字段越界导致消息丢失（B34.2）
 

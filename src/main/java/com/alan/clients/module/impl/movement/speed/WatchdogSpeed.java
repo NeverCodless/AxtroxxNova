@@ -937,6 +937,11 @@ public class WatchdogSpeed extends Mode<Speed> {
         if (aEg.thePlayer != null) {
             aEg.thePlayer.bjQ = false;
         }
+        // 这两个静态标志被 WatchdogVelocity / VulcanVelocity 读取：PreMotion 每 tick 覆写，
+        // 关闭瞬间若停在 true 会让速度模块以为还在 damageBoost 状态，必须清掉
+        damageBoostEnabled = false;
+        damageStrafeEnabled = false;
+        pendingToggle = false;
     }
 
     public static void simulateStrafe(MoveEvent moveEvent, double var1, float var3, float var4, float var5) {
