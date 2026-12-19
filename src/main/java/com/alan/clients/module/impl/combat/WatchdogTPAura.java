@@ -124,7 +124,8 @@ extends Module {
             ScaledResolution scaledResolution = render2DEvent.getScaledResolution();
             String string = this.target.getName();
             float f2 = this.target.getHealth();
-            float f3 = this.target.getMaxHealth();
+            // 被服务端插件调过最大生命的实体可能为 0，直接除会得到 Infinity/NaN 的百分比
+            float f3 = Math.max(0.1F, this.target.getMaxHealth());
             int n2 = (int)(f2 / f3 * 100.0f);
             // 每帧 String.format 有 Formatter 开销；目标名+百分比不变时复用
             int key = string.hashCode() * 31 + n2;

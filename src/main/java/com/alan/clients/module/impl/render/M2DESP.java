@@ -133,12 +133,12 @@ extends Module {
                     {
                         Color color4 = BLACK_180;
                         RenderUtil.d(d2 - 2.5, d3 - 0.5, 1.5, d7 + 1.5, color4);
-                        f3 = MathHelper.clamp_float((float)(f2 / entityLivingBase.getMaxHealth()), (float)0.0f, (float)1.0f);
+                        f3 = MathHelper.clamp_float(f2 / Math.max(0.1F, entityLivingBase.getMaxHealth()), (float)0.0f, (float)1.0f);
                         d8 = (d5 - d3 - 2.0) * (double)(1.0f - f3);
                         String string2 = ((Mode)this.healthBarMode.wo()).getName();
                         switch (string2) {
                             case "Health": {
-                                int n6 = Color.HSBtoRGB(f2 / entityLivingBase.getMaxHealth() / 3.0f, 1.0f, 1.0f);
+                                int n6 = Color.HSBtoRGB(f2 / Math.max(0.1F, entityLivingBase.getMaxHealth()) / 3.0f, 1.0f, 1.0f);
                                 RenderUtil.d(d2 - 2.0, d3 + d8, 0.5, d5 - d3 - d8 + 0.5, new Color(n6));
                                 this.b(ShaderQueueType.BLOOM).c(() -> this.glowHealthColorBar(d2, d3, d8, d5, n6));
                                 break block72;

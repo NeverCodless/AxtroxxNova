@@ -4,13 +4,38 @@
 
 | 项 | 值 |
 |---|---|
-| 版本 | `AxtroxxNova-B33.9`（小版本 0~9，满 10 归 0 且大版本 +1） |
+| 版本 | `AxtroxxNova-B34.0`（小版本 0~9，满 10 归 0 且大版本 +1） |
 | 注册模块 | 644（Forge；Nova 已冻结在 633） |
 | Nova 构建 | `./gradlew compileJava`（JDK21 / Gradle 9.6）通过 |
 | Forge 构建 | `./gradlew bundleForgeJar`（JDK17 / Gradle 7.6.4）通过 |
-| 产物 | `build/libs/AxtroxxNova-B33.9.jar`（102,053,245 B，含最小运行期依赖） |
+| 产物 | `build/libs/AxtroxxNova-B34.0.jar`（102,053,305 B，含最小运行期依赖） |
 | JVM 校验 | Java 8 隔离 classpath（仅 mod jar + MC/Forge 库）加载 ok=8243 / other=0；缺失 35 项全为外部平台 API（launchwrapper/FML/Bukkit/Bungee/Sponge/Velocity），无项目类缺失 |
 | 未验证 | 无图形环境，未跑真实 Forge 客户端 / Android(Pojav) / Windows / Linux |
+
+## 2026-12-19 — 修复：血条百分比除零 + 大版本汇总（B34.0）
+
+**3 处 `getMaxHealth()` 除零**
+
+服务端插件可以把实体最大生命改成 0（或极小的值），直接用 `getHealth() / getMaxHealth()` 会得到 `Infinity`/`NaN`：
+
+- `WatchdogTPAura` 的 Render2D HUD 百分比：`f2 / f3 * 100`，`f3` 无下限。改为 `Math.max(0.1F, getMaxHealth())`。
+- `M2DESP` 血条两处：`Health` 模式的 HSB 色相 `f2 / getMaxHealth() / 3.0f` 与进度 `f2 / getMaxHealth()`。同样夹下限。
+
+同批核对 `VisionHud`/`HealthExhibition`/`PointerESPAirClient`/`TargetHUDBased`/`IndicatorsBase` 等其余血条已自带下限保护，无缺口。
+
+**B33.1 – B33.9 本大版本周期汇总**
+
+- **移植**：Sumo Fences（RavenB4，B33.2）、Local Lightning（RavenB4 Weather 闪电部分，B33.3）、Shaders（RavenB4，B33.8）→ 模块数 641 → 644。
+- **清理**：删除从未在 `ComponentManager` 注册的 `EntityPositionComponent`/`EntityPositionPacket`/`EntityPositionSnapshot` 死代码簇（B33.1）。
+- **并发/线程**：UserLookupComponent 跨线程 pending + 字符串引用比较（B33.6）；AntiBotAugustus 7 个 HashSet 跨线程写（B33.7）；ServerFinder 并发写 ArrayList/done 非 volatile/重复收尾/跨线程改 GUI/线程数 clamp（B33.0）。
+- **性能**：Extinguish 每 tick 全量扫描火方块改 3 tick 节流（B33.5）。
+- **功能 bug**：BedNuker 挖不动外壳卡死（B33.4）；BreadCrumbs/JumpCircles/MoveCircles 切服残留旧世界轨迹（B33.9）；3 处血条除零（B34.0）。
+- **门禁**：新增 `unregistered_components`（B33.1）与 `netty_plain_collections`（B33.7）→ 共 **19 道**。
+- **构建工具**：新增 `scripts/clean_artifacts.sh` 每轮清理只留最新版产物；`VerifyIso2` 验证器源码入库（`scripts/VerifyIso2.java`）。
+
+**验证**
+
+- Java 8 隔离 classpath：`ok=8243 / missing=35 / other=0`；`check_jar` 644 注册 / 0 缺失，19 道门禁全 0。
 
 ## 2026-12-19 — 修复：3 个渲染模块切服后残留旧世界轨迹（B33.9）
 
