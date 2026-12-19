@@ -4,13 +4,34 @@
 
 | 项 | 值 |
 |---|---|
-| 版本 | `AxtroxxNova-B33.7`（小版本 0~9，满 10 归 0 且大版本 +1） |
-| 注册模块 | 641（Forge；Nova 已冻结在 633） |
+| 版本 | `AxtroxxNova-B33.8`（小版本 0~9，满 10 归 0 且大版本 +1） |
+| 注册模块 | 644（Forge；Nova 已冻结在 633） |
 | Nova 构建 | `./gradlew compileJava`（JDK21 / Gradle 9.6）通过 |
 | Forge 构建 | `./gradlew bundleForgeJar`（JDK17 / Gradle 7.6.4）通过 |
-| 产物 | `build/libs/AxtroxxNova-B33.7.jar`（102,049,174 B，含最小运行期依赖） |
+| 产物 | `build/libs/AxtroxxNova-B33.8.jar`（102,052,883 B，含最小运行期依赖） |
 | JVM 校验 | Java 8 隔离 classpath（仅 mod jar + MC/Forge 库）加载 ok=8243 / other=0；缺失 35 项全为外部平台 API（launchwrapper/FML/Bukkit/Bungee/Sponge/Velocity），无项目类缺失 |
 | 未验证 | 无图形环境，未跑真实 Forge 客户端 / Android(Pojav) / Windows / Linux |
+
+## 2026-12-19 — 移植：Shaders（RavenB4）+ 模块数 644（B33.8）
+
+**新模块 `ShadersRavenB4`（RENDER）**
+
+在客户端可选的"Super Secret Settings"原版光影列表里指定一个预设并强制生效（原版只能按 F4 循环切换）。预设名从 `EntityRenderer.shaderResourceLocations` 动态读出（如 NOTCH / FXAA / ART / BUMPY / BLOBS / OUTLINE / PHOSPHOR / DESATURATE / SPIDER...），下拉选择；关闭时调用 `stopUseShader()` 恢复。
+
+**实现要点**
+
+- 运行时 `EntityRenderer` 被 merged-mc 换成 SRG 名：`shaderIndex`（`field_147713_ae`）、`shaderResourceLocations`（`field_147712_ad`）、`loadShader`（`func_175069_a`）走反射，优先 SRG 名、回退 MCP 名；三个名字均已确认存在于 merged EntityRenderer.bin。
+- GPU 不支持光影（`OpenGlHelper.shadersSupported == false`）时 `onEnable` 提示并自关，与原实现一致。
+- 只在主线程 `PreUpdateEvent` 里检查/切换 shader，反射失败只报一次，不擅自关闭模块。
+
+**同时确认（非缺陷，避免误改）**
+
+- 反汇编 merged `EntityRenderer.func_175068_a`：`Render3DEvent` 在 `func_78476_b`（renderHand）之后派发，`Render2DEvent` 更晚。所以 `ScaffoldBob` 没法通过现有事件改 `renderArmPitch`（每帧渲染前会被 `updateCameraAndRender` 重置），上轮放弃它是对的。
+- `StopWatch.T(x)` 语义为"距上次 aX() 是否 ≥ x"，调用方用法正确。
+
+**验证**
+
+- Java 8 隔离 classpath：`ok=8243 / missing=35 / other=0`；`check_jar` **644** 注册 / 0 缺失，19 道门禁全 0。
 
 ## 2026-12-19 — 修复：AntiBotAugustus 集合跨线程写 + 新增门禁 19（B33.7）
 

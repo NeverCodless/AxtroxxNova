@@ -545,6 +545,7 @@ import com.alan.clients.module.impl.render.BreakIndicatorAugustus;
 import com.alan.clients.module.impl.render.AntiBlindAugustus;
 import com.alan.clients.module.impl.render.AntiInvisiblesAugustus;
 import com.alan.clients.module.impl.render.AntiShuffleRavenB4;
+import com.alan.clients.module.impl.render.ShadersRavenB4;
 import com.alan.clients.module.impl.render.LocalLightningRavenB4;
 import com.alan.clients.module.impl.render.ArmorStatusAugustus;
 import com.alan.clients.module.impl.render.CoordinatesAugustus;
@@ -1313,6 +1314,7 @@ public class ModuleManager {
         this.register(TowerRavenB4.class, new TowerRavenB4());
         this.register(VpnStatusRavenB4.class, new VpnStatusRavenB4());
         this.register(AntiShuffleRavenB4.class, new AntiShuffleRavenB4());
+        this.register(ShadersRavenB4.class, new ShadersRavenB4());
         this.register(LocalLightningRavenB4.class, new LocalLightningRavenB4());
         this.register(AntiBlindAugustus.class, new AntiBlindAugustus());
         this.register(BreakIndicatorAugustus.class, new BreakIndicatorAugustus());
