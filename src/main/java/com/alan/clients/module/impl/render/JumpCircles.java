@@ -6,6 +6,7 @@ import com.alan.clients.module.api.ModuleInfo;
 import com.alan.clients.newevent.Listener;
 import com.alan.clients.newevent.annotations.EventLink;
 import com.alan.clients.newevent.impl.motion.PostMotionEvent;
+import com.alan.clients.newevent.impl.other.WorldChangeEvent;
 import com.alan.clients.newevent.impl.render.Render3DEvent;
 import com.alan.clients.util.animation.Animation;
 import com.alan.clients.util.animation.Easing;
@@ -106,6 +107,13 @@ public final class JumpCircles extends Module {
             this.circles.clear();
         }
     }
+
+    /** 切服时旧世界的圆圈与空中状态一起清掉，否则会在新世界原地画一圈。 */
+    @EventLink
+    private final Listener<WorldChangeEvent> onWorldChange = event -> {
+        this.circles.clear();
+        this.wasAirborne = false;
+    };
 
     private void ensureCircleColors() {
         long now = System.currentTimeMillis();

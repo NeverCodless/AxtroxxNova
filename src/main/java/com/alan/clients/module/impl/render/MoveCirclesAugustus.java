@@ -6,6 +6,7 @@ import com.alan.clients.module.api.ModuleInfo;
 import com.alan.clients.newevent.Listener;
 import com.alan.clients.newevent.annotations.EventLink;
 import com.alan.clients.newevent.impl.motion.PreUpdateEvent;
+import com.alan.clients.newevent.impl.other.WorldChangeEvent;
 import com.alan.clients.newevent.impl.render.Render3DEvent;
 import com.alan.clients.util.player.MoveUtil;
 import com.alan.clients.util.render.ColorUtil;
@@ -119,6 +120,12 @@ public final class MoveCirclesAugustus extends Module {
         GlStateManager.enableTexture2D();
         GlStateManager.disableBlend();
         GlStateManager.popMatrix();
+    };
+
+    @EventLink
+    public final Listener<WorldChangeEvent> onWorldChange = event -> {
+        this.circles.clear();
+        this.ticksSinceLast = 0;
     };
 
     @Override

@@ -6,6 +6,7 @@ import com.alan.clients.module.api.ModuleInfo;
 import com.alan.clients.newevent.Listener;
 import com.alan.clients.newevent.annotations.EventLink;
 import com.alan.clients.newevent.impl.motion.PreMotionEvent;
+import com.alan.clients.newevent.impl.other.WorldChangeEvent;
 import com.alan.clients.newevent.impl.render.Render3DEvent;
 import com.alan.clients.value.impl.NumberValue;
 import com.alan.clients.module.impl.render.breadcrumbs.BreadCrumb;
@@ -34,6 +35,10 @@ public class BreadCrumbs extends Module {
     };
     @EventLink
     public final Listener<Render3DEvent> onRender3D = var1 -> this.renderCrumbs(this.crumbs);
+
+    /** 轨迹按时间过期（最长 150 秒），切服不清会把旧世界坐标画到新世界里。 */
+    @EventLink
+    public final Listener<WorldChangeEvent> onWorldChange = event -> this.crumbs.clear();
 
     public BreadCrumbs() {
     }

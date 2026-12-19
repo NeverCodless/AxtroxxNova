@@ -4,13 +4,27 @@
 
 | 项 | 值 |
 |---|---|
-| 版本 | `AxtroxxNova-B33.8`（小版本 0~9，满 10 归 0 且大版本 +1） |
+| 版本 | `AxtroxxNova-B33.9`（小版本 0~9，满 10 归 0 且大版本 +1） |
 | 注册模块 | 644（Forge；Nova 已冻结在 633） |
 | Nova 构建 | `./gradlew compileJava`（JDK21 / Gradle 9.6）通过 |
 | Forge 构建 | `./gradlew bundleForgeJar`（JDK17 / Gradle 7.6.4）通过 |
-| 产物 | `build/libs/AxtroxxNova-B33.8.jar`（102,052,883 B，含最小运行期依赖） |
+| 产物 | `build/libs/AxtroxxNova-B33.9.jar`（102,053,245 B，含最小运行期依赖） |
 | JVM 校验 | Java 8 隔离 classpath（仅 mod jar + MC/Forge 库）加载 ok=8243 / other=0；缺失 35 项全为外部平台 API（launchwrapper/FML/Bukkit/Bungee/Sponge/Velocity），无项目类缺失 |
 | 未验证 | 无图形环境，未跑真实 Forge 客户端 / Android(Pojav) / Windows / Linux |
+
+## 2026-12-19 — 修复：3 个渲染模块切服后残留旧世界轨迹（B33.9）
+
+`BreadCrumbs`、`JumpCircles`、`MoveCirclesAugustus` 都把世界里生成的位置/圆环存进列表并按时间或半径慢慢淘汰，但**都没有监听 `WorldChangeEvent`**。切服/换世界后列表里仍是旧世界坐标，会直接画在新世界原地：
+
+- `BreadCrumbs` 默认 15 秒（可调到 150 秒）才过期，最明显；
+- `JumpCircles` 要等半径涨到 2 才移除（每秒只涨 0.004），且 `wasAirborne` 也会跨世界残留导致落地误触发一圈；
+- `MoveCirclesAugustus` 虽然 0.5–1.5 秒就过期，切服瞬间仍会闪一下旧位置。
+
+三个模块各补一个 `WorldChangeEvent` 监听器清空列表（`JumpCircles` 同时复位 `wasAirborne`，`MoveCirclesAugustus` 复位 `ticksSinceLast`）。同批核对的其余 17 个带集合的渲染模块都已有每帧重建/按世界缓存校验或过短生命期，无需改。
+
+**验证**
+
+- Java 8 隔离 classpath：`ok=8243 / missing=35 / other=0`；`check_jar` 644 注册 / 0 缺失，19 道门禁全 0。
 
 ## 2026-12-19 — 移植：Shaders（RavenB4）+ 模块数 644（B33.8）
 
