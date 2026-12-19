@@ -194,6 +194,8 @@ public class AddLocaltsScreen extends GuiScreen implements MenuColors, InstanceA
                 statusColor = Color.YELLOW;
             } else {
                 LocaltsConfig.bv(s);
+                // 先在主线程占位再起线程：否则双击时两次都能通过上面的 isPurchasing 检查
+                isPurchasing = true;
                 daemon("Localts purchase thread", () -> purchase(s, aew, i)).start();
             }
         }

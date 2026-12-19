@@ -1,6 +1,7 @@
 package com.alan.clients.ui.menu.impl.account.impl;
 
 import com.alan.clients.ui.menu.impl.account.AccountManagerScreen;
+import com.alan.clients.util.MainThreadUtil;
 import com.alan.clients.util.animation.Animation;
 import com.alan.clients.util.animation.Easing;
 import com.alan.clients.util.interfaces.InstanceAccess;
@@ -34,7 +35,8 @@ public class AddCrackedScreen extends GuiScreen implements InstanceAccess {
     private static final Runnable GENERATE_RANDOM_RUNNABLE = () -> daemon("Account generation thread", () -> {
         String s = UsernameGenerator.sy();
         if (s != null && validate(s)) {
-            usernameBox.bW(s);
+            // 网络拉取在后台线程；TextBox 是渲染线程控件，必须回主线程改
+            MainThreadUtil.run(() -> usernameBox.bW(s));
         }
     }).start();
     private static final Runnable ADD_RUNNABLE = () -> {

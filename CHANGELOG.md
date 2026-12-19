@@ -4,13 +4,22 @@
 
 | 项 | 值 |
 |---|---|
-| 版本 | `AxtroxxNova-B34.8`（小版本 0~9，满 10 归 0 且大版本 +1） |
+| 版本 | `AxtroxxNova-B34.9`（小版本 0~9，满 10 归 0 且大版本 +1） |
 | 注册模块 | 645（Forge；Nova 已冻结在 633） |
 | Nova 构建 | `./gradlew compileJava`（JDK21 / Gradle 9.6）通过 |
 | Forge 构建 | `./gradlew bundleForgeJar`（JDK17 / Gradle 7.6.4）通过 |
-| 产物 | `build/libs/AxtroxxNova-B34.8.jar`（102,060,858 B，含最小运行期依赖） |
+| 产物 | `build/libs/AxtroxxNova-B34.9.jar`（102,060,960 B，含最小运行期依赖） |
 | JVM 校验 | Java 8 隔离 classpath（仅 mod jar + MC/Forge 库）加载 ok=8243 / other=0；缺失 35 项全为外部平台 API（launchwrapper/FML/Bukkit/Bungee/Sponge/Velocity），无项目类缺失 |
 | 未验证 | 无图形环境，未跑真实 Forge 客户端 / Android(Pojav) / Windows / Linux |
+
+## 2026-12-19 — 修复：AddCrackedScreen 后台线程改 UI + Localts 重复下单竞态（B34.9）
+
+- `AddCrackedScreen` 的随机用户名生成线程（`Account generation thread`）从网络拉到名字后直接 `usernameBox.bW(s)` 改 TextBox 文本，属于跨线程改渲染线程控件。改为 `MainThreadUtil.run(() -> usernameBox.bW(s))`。
+- `AddLocaltsScreen` 购买入口的主线程先检查 `isPurchasing`，但置 true 是在随后启动的 daemon 线程里做的——两次快速点击都能通过检查并各自起线程，导致重复下单/重复扣款。改为在主线程先 `isPurchasing = true` 占位再启动线程（daemon 内 finally 仍负责复位）。
+
+**验证**
+
+- Java 8 隔离 classpath：`ok=8245 / missing=35 / other=0`；`check_jar` 645 注册 / 0 缺失，19 道门禁全 0。
 
 ## 2026-12-19 — 修复：Localts 订单自动登录跨线程改会话/账号列表（B34.8）
 
