@@ -4,13 +4,26 @@
 
 | 项 | 值 |
 |---|---|
-| 版本 | `AxtroxxNova-B34.1`（小版本 0~9，满 10 归 0 且大版本 +1） |
+| 版本 | `AxtroxxNova-B34.2`（小版本 0~9，满 10 归 0 且大版本 +1） |
 | 注册模块 | 644（Forge；Nova 已冻结在 633） |
 | Nova 构建 | `./gradlew compileJava`（JDK21 / Gradle 9.6）通过 |
 | Forge 构建 | `./gradlew bundleForgeJar`（JDK17 / Gradle 7.6.4）通过 |
-| 产物 | `build/libs/AxtroxxNova-B34.1.jar`（102,053,987 B，含最小运行期依赖） |
+| 产物 | `build/libs/AxtroxxNova-B34.2.jar`（102,054,071 B，含最小运行期依赖） |
 | JVM 校验 | Java 8 隔离 classpath（仅 mod jar + MC/Forge 库）加载 ok=8243 / other=0；缺失 35 项全为外部平台 API（launchwrapper/FML/Bukkit/Bungee/Sponge/Velocity），无项目类缺失 |
 | 未验证 | 无图形环境，未跑真实 Forge 客户端 / Android(Pojav) / Windows / Linux |
+
+## 2026-12-19 — 修复：IRC 服务端 product 字段越界导致消息丢失（B34.2）
+
+`S2CPacketChatMessage` 的 `product` 字段来自后端 JSON（`json.getInt("b")`），没有任何范围校验。`IRC` 模块的 `BackendS2CEvent` 监听器直接 `VantageClient.values()[b2.getProduct()]` 取下标：
+
+- `product` 为负数或 ≥ 4（枚举只有 AXTROXX/WEED/PRESTIGE/MONSOON）时抛 `ArrayIndexOutOfBoundsException`；
+- 异常被 EventBus 的 per-listener try/catch 兜住，但这条 IRC 消息就整条丢掉（表现为偶尔收不到聊天）。
+
+改为先判断 `0 <= product < values.length`，越界回退到 `VantageClient.AXTROXX`，消息正常显示。全仓其余 `values()[` 下标均已无此类外部数据索引。
+
+**验证**
+
+- Java 8 隔离 classpath：`ok=8243 / missing=35 / other=0`；`check_jar` 644 注册 / 0 缺失，19 道门禁全 0。
 
 ## 2026-12-19 — 修复：13 处网络请求缺超时会永久阻塞线程（B34.1）
 

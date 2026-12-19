@@ -33,7 +33,10 @@ extends Module {
             return;
         }
         rip.vantage.commons.packet.impl.server.community.S2CPacketChatMessage b2 = (rip.vantage.commons.packet.impl.server.community.S2CPacketChatMessage)er2.dd();
-        VantageClient unused0 = VantageClient.values()[b2.getProduct()];
+        // product 来自后端 JSON，越界/负数直接下标会抛 ArrayIndexOutOfBoundsException 导致这条消息被丢掉
+        VantageClient[] clients = VantageClient.values();
+        int product = b2.getProduct();
+        VantageClient client = product >= 0 && product < clients.length ? clients[product] : VantageClient.AXTROXX;
         String string = b2.getMessage();
         String string2 = "\u00a7" + b2.getAuthor();
         String string3 = String.valueOf(EnumChatFormatting.GRAY) + string;
